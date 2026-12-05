@@ -15,7 +15,7 @@ license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [{ name = "Prashant Mulay" }]
 keywords = [
-    "biomedical", "healthcare", "clinical-ai", "medical-ai", "healthcare-ai",
+    "biomedical", "biomedical-ai", "healthcare", "clinical-ai", "medical-ai", "healthcare-ai",
     "clinical-nlp", "medical-nlp", "biomedical-nlp", "nlp",
     "de-identification", "deidentification", "phi", "phi-redaction", "pii",
     "pseudonymization", "hipaa", "ehr", "emr", "fhir", "fhir-r4", "hl7",

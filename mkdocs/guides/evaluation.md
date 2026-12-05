@@ -1,5 +1,5 @@
 ---
-description: "Evaluate clinical AI pipelines with openbtk: de-identification accuracy, retrieval quality, clinical question answering and groundedness of generated text."
+description: "Evaluate biomedical AI pipelines with openbtk: de-identification accuracy, retrieval quality, clinical question answering and groundedness of generated text."
 ---
 
 # Evaluation

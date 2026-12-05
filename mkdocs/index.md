@@ -1,5 +1,5 @@
 ---
-description: "openbtk: open-source Python library for clinical AI. PHI de-identification, FHIR, HL7 v2 and OMOP ingestion, clinical RAG with citations, LLM guardrails and run provenance."
+description: "openbtk: open-source Python library for biomedical AI. PHI de-identification, FHIR, HL7 v2 and OMOP ingestion, clinical RAG with citations, LLM guardrails and run provenance."
 ---
 
 # Openbtk
