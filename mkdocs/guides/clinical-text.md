@@ -1,3 +1,7 @@
+---
+description: "Clinical text processing with openbtk: load clinical notes, de-identify them, segment sections and chunk for embedding and retrieval."
+---
+
 # Clinical text
 
 The clinical-text modality turns notes into de-identified, section-aware chunks

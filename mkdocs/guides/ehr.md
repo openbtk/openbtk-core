@@ -1,3 +1,7 @@
+---
+description: "Load EHR data in Python with openbtk: FHIR R4 bundles, HL7 v2 messages and OMOP CDM tables into one patient record and timeline."
+---
+
 # EHR
 
 The EHR modality loads FHIR R4, OMOP and HL7 v2 into a single `PatientRecord` schema, so
