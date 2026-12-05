@@ -1828,8 +1828,7 @@ only) — importing it eagerly is safe.</p>
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>src/openbtk/deid/engine.py</code></summary>
-                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 76</span>
-<span class="normal"> 77</span>
+                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"> 77</span>
 <span class="normal"> 78</span>
 <span class="normal"> 79</span>
 <span class="normal"> 80</span>
@@ -1871,7 +1870,8 @@ only) — importing it eagerly is safe.</p>
 <span class="normal">116</span>
 <span class="normal">117</span>
 <span class="normal">118</span>
-<span class="normal">119</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+<span class="normal">119</span>
+<span class="normal">120</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="o">*</span><span class="p">,</span>
     <span class="n">mode</span><span class="p">:</span> <span class="n">DeidMode</span> <span class="o">=</span> <span class="n">DeidMode</span><span class="o">.</span><span class="n">SURROGATE</span><span class="p">,</span>
@@ -2040,8 +2040,7 @@ would risk encoding content into an identifier.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/openbtk/deid/engine.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">200</span>
-<span class="normal">201</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">201</span>
 <span class="normal">202</span>
 <span class="normal">203</span>
 <span class="normal">204</span>
@@ -2085,7 +2084,8 @@ would risk encoding content into an identifier.</p>
 <span class="normal">242</span>
 <span class="normal">243</span>
 <span class="normal">244</span>
-<span class="normal">245</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">deidentify</span><span class="p">(</span>
+<span class="normal">245</span>
+<span class="normal">246</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">deidentify</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">patient_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">document_id</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">DeidResult</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""Detect, merge, filter, transform, and report -- one document.</span>
@@ -2493,7 +2493,7 @@ recognizer can ever populate them:</p>
 <ul>
 <li><code>FULL_FACE_PHOTO</code>: an imaging artefact. Detecting it is out of
   scope for <code>openbtk.deid</code> on text input, and out of scope for Openbtk
-  entirely under the scope gate (CLAUDE.md rule 13) until an imaging
+  entirely under the scope gate until an imaging
   modality ships.</li>
 <li><code>BIOMETRIC_IDENTIFIER</code>: fingerprints, retinal scans, voiceprints --
   likewise not a text-detectable category.</li>
@@ -3744,7 +3744,8 @@ it's constructed (<code>RuleRecognizer</code>). Lets test infrastructure (the
 contract suite, CI) skip exercising <code>detect()</code> for such a recognizer
 unless <code>OPENBTK_SLOW_TESTS=1</code> is set, without needing to know about
 each concrete recognizer by name. Constructing an instance is always
-cheap regardless -- CLAUDE.md rule 11 still applies; this flag is about
+cheap regardless -- the no-I/O-in-constructors rule still applies; this flag is
+about
 <code>detect()</code>, never about <code>__init__</code>.</p>
 
     </div>
@@ -3876,8 +3877,7 @@ was incomplete, not trust an accidentally-short list.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/openbtk/deid/recognizers/base.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">64</span>
-<span class="normal">65</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">65</span>
 <span class="normal">66</span>
 <span class="normal">67</span>
 <span class="normal">68</span>
@@ -3893,7 +3893,8 @@ was incomplete, not trust an accidentally-short list.</p>
 <span class="normal">78</span>
 <span class="normal">79</span>
 <span class="normal">80</span>
-<span class="normal">81</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@abstractmethod</span>
+<span class="normal">81</span>
+<span class="normal">82</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="nd">@abstractmethod</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">detect</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Detection</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Find every PHI span this recognizer can find in ``text``.</span>
 
