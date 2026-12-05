@@ -57,9 +57,10 @@ public spaces.
 
 ## Enforcement
 
-This project does not yet have a dedicated conduct-reporting email. Instances
-of abusive, harassing, or otherwise unacceptable behavior may be reported by:
+Instances of abusive, harassing, or otherwise unacceptable behavior may be
+reported by:
 
+- Emailing [contact@openbtk.ai](mailto:contact@openbtk.ai);
 - Opening a [private security advisory](https://github.com/openbtk/openbtk-core/security/advisories/new)
   on this repository (despite the name, maintainers monitor this channel and
   it supports private, non-public reports); or

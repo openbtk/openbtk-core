@@ -4,7 +4,9 @@
 
 Report privately through
 [GitHub Security Advisories](https://github.com/openbtk/openbtk-core/security/advisories/new)
-on this repository. **Do not open a public issue.**
+on this repository, or by email to
+[contact@openbtk.ai](mailto:contact@openbtk.ai). **Do not open a public issue**,
+and never include real patient data in a report.
 
 Target response: acknowledgement within 48 hours, coordinated disclosure within
 90 days.
