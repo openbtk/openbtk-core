@@ -1,5 +1,8 @@
 site_name: Openbtk
-site_description: The open-source layer between biomedical data and modern AI.
+site_description: >-
+  openbtk is an open-source Python library for clinical AI and biomedical NLP:
+  PHI de-identification, FHIR R4, HL7 v2 and OMOP CDM ingestion, clinical RAG
+  with source attribution, LLM guardrails and a provenance record for every run.
 site_url: https://www.openbtk.ai/openbtk-core/
 repo_url: https://github.com/openbtk/openbtk-core
 repo_name: openbtk/openbtk-core

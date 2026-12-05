@@ -1,3 +1,7 @@
+---
+description: "Use openbtk with LangChain and LangGraph: de-identification, clinical retrieval and guardrails as runnables, retrievers and graph nodes."
+---
+
 # LangChain and LangGraph
 
 Openbtk does not depend on LangChain and does not fork it

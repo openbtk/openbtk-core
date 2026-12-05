@@ -1,3 +1,7 @@
+---
+description: "LLM guardrails for healthcare with openbtk: check model output for PHI leakage and drug doses against limits you supply, and decide what a block means."
+---
+
 # Guardrails
 
 A guardrail checks one payload, usually a model's output, and returns a

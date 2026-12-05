@@ -1,3 +1,7 @@
+---
+description: "Clinical retrieval-augmented generation (RAG) with openbtk: FAISS, Chroma and Qdrant vector stores, hybrid retrieval and answers with source citations."
+---
+
 # Retrieval
 
 `RAGPipeline` retrieves chunks for a question, optionally reranks them, and asks a model
