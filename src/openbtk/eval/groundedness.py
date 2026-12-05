@@ -17,7 +17,7 @@ gets over-trusted:
 overlap with the context; it cannot see a negation, a swapped dose, or a
 paraphrase. Pass a guardrail built with your own ``is_supported`` (an NLI model
 or an LLM judge) for a stronger check. This module publishes no faithfulness
-figure for any model (CLAUDE.md rule 14).
+figure for any model (the no-claim-without-a-benchmark rule).
 
 Reports hold counts only -- never answer or context text.
 """

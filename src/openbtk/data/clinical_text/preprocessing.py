@@ -13,7 +13,7 @@ Two backends:
     construct with zero extras installed.
   - ``"medspacy"``: medspacy's own sectionizer (a spaCy pipeline
     underneath), lazily loaded on first ``process()`` call, never in
-    ``__init__`` (CLAUDE.md rule 11) -- real, trained section detection,
+    ``__init__`` (the no-I/O-in-constructors rule) -- real, trained section detection,
     at the cost of the ``text`` extra and a downloaded spaCy model. NOT
     the default, for the same zero-extras-safety reason
     ``openbtk.deid.recognizers.ner.NERRecognizer`` isn't either.
@@ -117,7 +117,7 @@ _medspacy_pipeline_cache: Language | None = None
 
 def _get_medspacy_pipeline() -> Language:
     """Lazily build and cache a spaCy + medspaCy sectionizer pipeline. Not
-    called from ``__init__`` -- CLAUDE.md rule 11: constructors do no I/O."""
+    called from ``__init__`` -- project rule: constructors do no I/O."""
     global _medspacy_pipeline_cache
     if _medspacy_pipeline_cache is None:
         spacy = require("spacy", extra="text")
@@ -219,7 +219,7 @@ class DeidPreprocessor(BasePreprocessor[ClinicalTextRecord]):
     underlying engine has no modality dependency at all (``openbtk.deid``'s
     own docstring: "cross-modal by design"). Only this ADAPTER currently
     targets ``ClinicalTextRecord`` -- the one modality record shape that
-    exists pre-v0.5 (CLAUDE.md rule 13, the scope gate); a future ``ehr``
+    exists pre-v0.5 (the scope gate); a future ``ehr``
     adapter would be a second, separate registration when that modality
     actually exists, not a generalisation forced onto this one ahead of a
     real second caller.

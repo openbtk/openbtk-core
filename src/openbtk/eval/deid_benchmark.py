@@ -39,7 +39,7 @@ _DATASET_KEYS = {"n2c2": "dataset.clinical_text.n2c2_deid"}
 
 
 def _err(message: str) -> None:
-    # Not print(): CLAUDE.md rule 10 reserves output for structlog, and a CLI's
+    # Not print(): the logging rule reserves output for structlog, and a CLI's
     # own user-facing stream is the one deliberate exception, written directly.
     sys.stderr.write(message + "\n")
 

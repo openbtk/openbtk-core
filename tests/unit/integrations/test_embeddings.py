@@ -56,7 +56,8 @@ class TestEmbeddings:
             revision="0" * 40,
             dimension=8,
         )
-        # Constructor does no I/O (CLAUDE.md rule 11): nothing was downloaded.
+        # Constructor does no I/O (the no-I/O-in-constructors rule): nothing was
+        # downloaded.
         assert emb.provider.registry_key == "embedding.general.huggingface"
         assert emb.provider.dimension == 8
 

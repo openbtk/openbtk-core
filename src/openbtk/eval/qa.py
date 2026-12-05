@@ -5,7 +5,7 @@ This module scores a model on multiple-choice questions and reports accuracy.
 It ships **no dataset and no accuracy figure**: MedQA and MedMCQA are public
 but large, so the readers below take a local file the user already has and
 never download anything, and no number for any model on either benchmark is
-published by this project (CLAUDE.md rule 14: no claim without a harness -- and
+published by this project (project rule: no claim without a harness -- and
 running a real model is the user's to do).
 
 **Formats, as verified against the datasets' Hub cards, not from memory.**

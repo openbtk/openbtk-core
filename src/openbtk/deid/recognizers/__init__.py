@@ -8,7 +8,7 @@ is registered as soon as this package is, with no separate import step --
 safe because ``rule.py`` has zero heavy dependencies (stdlib ``re`` only).
 This is deliberately NOT the pattern for a future NER/LLM-verifier
 recognizer: those carry real optional dependencies and must stay
-unimported until actually requested (CLAUDE.md rule 5), so they will need
+unimported until actually requested (the lazy-import rule), so they will need
 their own lazy registration path rather than an eager import here.
 """
 

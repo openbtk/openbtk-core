@@ -26,7 +26,7 @@ anything more complex than a data pipeline (ADR-0001).
     are executable. No real ``embedding``/``vectorstore`` component exists
     in this repository yet to validate an execution path against --
     building speculative dispatch for them now would repeat exactly the
-    "5,227 lines that never executed" failure CLAUDE.md exists to prevent.
+    "5,227 lines that never executed" failure the project's rules exist to prevent.
     A step of any other category raises ``ConfigError`` naming the
     category, not a silent no-op.
   * ``GuardrailOutcome`` aggregates per (guardrail, attachment point) --

@@ -14,7 +14,8 @@ supply, and a section you leave out reads "Not provided." A card never states so
 Openbtk does not
 know: it does not describe a model's training data, invent limitations or praise it.
 
-**No number without its harness** (CLAUDE.md rule 14). A metric enters a card only
+**No number without its harness** (the no-claim-without-a-benchmark rule). A metric
+enters a card only
 through :meth:`ModelCard.with_evaluation`, which reads it from an ``EvalManifest`` and
 records that manifest's id, kind and input digests beside it. There is no way to type a
 score into a card. A card with no evaluations says so.

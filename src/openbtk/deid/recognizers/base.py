@@ -58,7 +58,8 @@ class BaseRecognizer(Component):
     contract suite, CI) skip exercising ``detect()`` for such a recognizer
     unless ``OPENBTK_SLOW_TESTS=1`` is set, without needing to know about
     each concrete recognizer by name. Constructing an instance is always
-    cheap regardless -- CLAUDE.md rule 11 still applies; this flag is about
+    cheap regardless -- the no-I/O-in-constructors rule still applies; this flag is
+    about
     ``detect()``, never about ``__init__``."""
 
     @abstractmethod

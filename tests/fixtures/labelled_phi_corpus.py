@@ -6,7 +6,7 @@ docs/07_TEST_CHARTER.md section 4 names this fixture explicitly:
 The roadmap calls this task "gating everything else" in M2: without ground
 truth, recognizer/engine accuracy is unmeasurable.
 
-No real PHI, ever (CLAUDE.md rule 3). Every value here comes from ``Faker``
+No real PHI, ever (the no-real-PHI rule). Every value here comes from ``Faker``
 or a hand-built synthetic-format generator, seeded for reproducibility --
 the accuracy baseline in tests/accuracy/ would be meaningless against a
 corpus that changes between runs.

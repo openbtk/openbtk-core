@@ -5,7 +5,7 @@ entity linking. See docs/05_DATA_MODALITY_SPEC.md section 1.
 effect) rather than left for a caller to import explicitly: none of them
 need their optional dependency (``pandas``, for ``MIMICNotesLoader``)
 merely to be *defined* -- only ``require()`` inside ``.load()`` does,
-resolved lazily on first real use (CLAUDE.md rule 5). This differs from
+resolved lazily on first real use (the lazy-import rule). This differs from
 ``openbtk.deid.recognizers``, where ``NERRecognizer`` is deliberately NOT
 imported here: that module's own optional dependency (spaCy) is genuinely
 needed the moment the CONTRACT SUITE calls a generic `.detect()` on

@@ -1,5 +1,6 @@
 """The numbers in ``mkdocs/benchmarks.md`` must be the numbers the harness
-produces now (CLAUDE.md rule 14). The published tables are compared verbatim
+produces now (the no-claim-without-a-benchmark rule). The published tables are compared
+verbatim
 against a fresh run, so a recognizer change that moves a score cannot leave
 the docs quietly claiming the old one.
 """

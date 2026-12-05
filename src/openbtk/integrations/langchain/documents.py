@@ -14,8 +14,8 @@ PHI in them travels into whatever LangChain component receives the Document.
 ``document_to_chunk`` never invents a token count. ``ClinicalTextChunk``
 requires an exact subword count, and a Document that did not come from a chunk
 has none -- so the caller supplies a real ``token_counter`` or the conversion
-fails. Whitespace-splitting "to get a number" is the anti-pattern CLAUDE.md
-names.
+fails. Whitespace-splitting "to get a number" is the anti-pattern the project's rules
+name.
 """
 
 from __future__ import annotations

@@ -6,7 +6,7 @@ ADR-0006's own cited evidence is why: "rules miss novel formats, NER misses
 structured identifiers." A name or a street address has no reliable regex
 shape -- that is precisely the job ``NERRecognizer`` (task 2.4, not yet
 built) exists to do. Claiming rule-based name detection here would be the
-kind of unbenchmarked accuracy claim CLAUDE.md rule 14 forbids.
+kind of unbenchmarked accuracy claim the no-claim-without-a-benchmark rule forbids.
 
 Patterns below match the formats this milestone's synthetic corpus
 generates (tests/fixtures/labelled_phi_corpus.py) plus common real-world

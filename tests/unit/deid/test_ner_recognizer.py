@@ -4,7 +4,7 @@ Split deliberately in two:
 
   * Structural tests (no marker, always run): registration, method/
     requires_model_download classvars, the label map, and -- importantly --
-    that constructing an instance does no I/O (CLAUDE.md rule 11) even
+    that constructing an instance does no I/O (the no-I/O-in-constructors rule) even
     though this module's own docstring says the real model is heavy to
     fetch. These must pass with zero extras installed.
   * Real-detection tests (``@pytest.mark.slow``): actually run spaCy's
@@ -68,7 +68,7 @@ class TestStructure:
 
 class TestConstructionDoesNoIO:
     def test_constructing_an_instance_does_not_load_the_model(self) -> None:
-        """CLAUDE.md rule 11: constructors do no I/O. If __init__ ever
+        """Project rule: constructors do no I/O. If __init__ ever
         starts loading the model, this test starts failing the moment
         _model_cache is set as a side effect of mere construction."""
         NERRecognizer()
