@@ -1,4 +1,4 @@
-"""The v0.5 release gates (docs/02_PRD.md section 7, "v0.5 -- Credibility"),
+"""The v0.5 release gates (the product requirements section 7, "v0.5 -- Credibility"),
 checked mechanically.
 
 The PRD's rule is "a gate is not met until it is demonstrated in CI", so each

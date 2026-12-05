@@ -1,4 +1,4 @@
-"""EHR guardrails (M6 task 7.6, docs/05_DATA_MODALITY_SPEC.md section 2.5):
+"""EHR guardrails (M6 task 7.6, the data modality spec section 2.5):
 code validity, referential integrity, unit plausibility.
 
 **Cohort de-identification (k-anonymity)**, the fourth guardrail section
@@ -7,7 +7,7 @@ first three because choosing quasi-identifiers and a generalisation strategy
 is a feature of its own; that machinery now lives in
 ``openbtk.deid.kanonymity`` and this guardrail is its check over a cohort.
 
-**Guardrails live at L3** (docs/03_ARCHITECTURE.md section 8.3) and may
+**Guardrails live at L3** (the architecture spec section 8.3) and may
 import ``openbtk.data.ehr`` (L2) downward -- these are the first
 guardrails that duck-type against a specific modality's schema shape
 (``PatientRecord``'s own field names), which is fine: "composable across
@@ -108,7 +108,7 @@ class EHRCodeValidityGuardrail(TerminologyValidityGuardrail):
     Genuinely the identical check :class:`TerminologyValidityGuardrail`
     already performs -- ``PatientRecord`` was already one of its
     supported payload shapes. Registered under this separate, modality-
-    scoped key because docs/05_DATA_MODALITY_SPEC.md section 2.5 names
+    scoped key because the data modality spec section 2.5 names
     one explicitly, and a real subclass (not
     ``TERMINOLOGY_REGISTRY.register_alias``, whose own docstring scopes
     it to a deprecation transition for the same class under a renamed
@@ -268,9 +268,10 @@ class CohortKAnonymityGuardrail(BaseGuardrail):
 
     Give it the cohort (any iterable of ``PatientRecord``, consumed once) and it counts
     how many patients share each combination of the chosen attributes. If the smallest
-    group is under ``k`` the result is a ``WARNING`` (per docs/06_SECURITY_COMPLIANCE.md
-    section 3.10) saying how many patients are in a too-small group and how many are
-    unique. The result carries **counts only**, never a value.
+    group is under ``k`` the result is a ``WARNING`` (per the security and
+    compliance policy section 3.10) saying how many patients are in a too-small
+    group and how many are unique. The result carries **counts only**, never a
+    value.
 
     Args:
         k: The smallest acceptable group. ``5`` is a common floor, not a rule; the right

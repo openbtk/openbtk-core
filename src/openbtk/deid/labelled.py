@@ -4,7 +4,7 @@ Lives in ``openbtk.deid`` (not ``openbtk.eval`` or a modality package) so that
 both a dataset adapter (``openbtk.data.clinical_text``, L2) and the benchmark
 harness (``openbtk.eval``, L3) can depend on it without either importing the
 other -- the same "a concept two layers need belongs in a module both already
-depend on downward" reasoning as ``DeidStatus`` (docs/03_ARCHITECTURE.md
+depend on downward" reasoning as ``DeidStatus`` (the architecture spec
 section 2).
 
 Deliberately carries **no substring of the annotated text** in a span (only

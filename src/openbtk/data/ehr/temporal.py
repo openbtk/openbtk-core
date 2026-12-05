@@ -1,5 +1,5 @@
 """``TemporalNormalizer``: encounter-anchored timeline normalisation for a
-``PatientRecord`` (docs/05_DATA_MODALITY_SPEC.md section 2.2).
+``PatientRecord`` (the data modality spec section 2.2).
 
 Two real data-quality problems this addresses, both common in real EHR
 exports:

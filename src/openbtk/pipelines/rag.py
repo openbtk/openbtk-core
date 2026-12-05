@@ -1,6 +1,6 @@
 """``RAGPipeline`` -- retrieve, optionally rerank, then generate, with
 ``SourceRef`` provenance carried from each retrieved chunk through to the
-final answer (task 5.8, docs/03_ARCHITECTURE.md's RAG integration).
+final answer (task 5.8, the architecture spec's RAG integration).
 
 This is deliberately *not* another ``openbtk.pipelines.executor`` step
 type: that streaming DAG executor has no ``embedding``/``vectorstore``/
@@ -82,7 +82,7 @@ class RAGPipeline:
         chunk_id_metadata_key: Metadata key holding the chunk id; falls
             back to the vector store's own result id when absent.
 
-    No I/O happens in ``__init__`` (docs/09_CODING_STANDARDS.md rule 11):
+    No I/O happens in ``__init__`` (the coding standards rule 11):
     every real call happens inside :meth:`ask`.
     """
 

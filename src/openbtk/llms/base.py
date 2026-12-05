@@ -3,7 +3,7 @@ accounting.
 
 ``Message``, ``LLMResponse``, ``TokenUsage`` and ``BaseLLMProvider`` are
 defined in ``core.schemas``/``core.base`` -- every modality-neutral schema
-and abstract base lives there, not per-modality (docs/04_API_DESIGN.md
+and abstract base lives there, not per-modality (the API design spec
 section 3). They are re-exported here so a concrete provider (task 5.2)
 needs one import line -- ``from openbtk.llms.base import (BaseLLMProvider,
 LLMResponse, Message, TokenUsage, retry_with_backoff)`` -- instead of

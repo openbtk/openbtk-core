@@ -1,4 +1,4 @@
-"""Release blocker (docs/07_TEST_CHARTER.md section 3.5): no PHI from the
+"""Release blocker (the test charter section 3.5): no PHI from the
 labelled corpus may survive into a DeidReport or de-identified output text.
 
 Two genuinely different claims, both worth checking separately:

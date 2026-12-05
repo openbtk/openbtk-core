@@ -5,7 +5,7 @@ carries structured, PHI-free context. This is the framework's single error
 surface: modality modules, providers, and the pipeline layer all raise from
 here rather than defining their own hierarchies.
 
-Design contract (docs/04_API_DESIGN.md section 8):
+Design contract (the API design spec section 8):
     - Always chain wrapped exceptions with ``from e``, never swallow silently.
     - ``.context`` holds identifiers only -- a path, a URI, a hashed record id,
       a registry key. It never holds document content, patient data, or any
@@ -129,7 +129,7 @@ class DeidError(OpenBTKError):
     """
 
 
-class GuardrailViolation(OpenBTKError):  # noqa: N818 -- name fixed by docs/04_API_DESIGN.md §8
+class GuardrailViolation(OpenBTKError):  # noqa: N818 -- name fixed by the API design spec §8
     """A guardrail result was severity BLOCK and the pipeline is configured
     to raise rather than continue.
 

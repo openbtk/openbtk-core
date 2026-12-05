@@ -10,7 +10,7 @@ heavy. Reach everything else through submodules::
     from openbtk.deid import DeidEngine
     from openbtk.data.clinical_text import SectionAwareChunker
 
-Public API surface is defined in docs/04_API_DESIGN.md. Registry keys are part
+Public API surface is defined in the API design spec. Registry keys are part
 of that surface and are permanent once released.
 """
 
@@ -23,7 +23,7 @@ from openbtk.core.registry import (
     CHUNKER_REGISTRY,
     DATASET_REGISTRY,
     EMBEDDING_REGISTRY,
-    # FEATURE_EXTRACTOR_REGISTRY is not in docs/04_API_DESIGN.md section 2's
+    # FEATURE_EXTRACTOR_REGISTRY is not in the API design spec section 2's
     # illustrative export list, but BaseFeatureExtractor is a PRD-required
     # base class (FR-C-03) with no principled reason to be less accessible
     # than its siblings. Included for consistency; documented here since it

@@ -1,7 +1,7 @@
 """Shared contract every registered BaseVectorStore must satisfy.
 
 Parametrized over VECTORSTORE_REGISTRY.list_keys() -- no opt-out
-(docs/09_CODING_STANDARDS.md section 12). Task 5.6 added the first three
+(the coding standards section 12). Task 5.6 added the first three
 real stores (FAISS, Chroma, Qdrant); unlike the LLM/embedding contract
 suites, none of the checks here are gated behind OPENBTK_SLOW_TESTS --
 every one of the three wraps a purely local, fast, no-network operation

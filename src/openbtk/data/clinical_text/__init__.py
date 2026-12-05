@@ -1,5 +1,5 @@
 """Clinical text: loaders, section segmentation, chunking, tokenization,
-entity linking. See docs/05_DATA_MODALITY_SPEC.md section 1.
+entity linking. See the data modality spec section 1.
 
 ``loaders`` is imported here (registering all three P0 loaders as a side
 effect) rather than left for a caller to import explicitly: none of them

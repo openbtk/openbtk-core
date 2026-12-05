@@ -67,7 +67,7 @@ def retry_with_backoff(
 
     The retry-on-``RateLimitError`` path is not shown here since a
     successful retry logs a ``provider.rate_limited_retrying`` warning
-    (docs/09_CODING_STANDARDS.md's structlog rule) whose timestamp would
+    (the coding standards's structlog rule) whose timestamp would
     make this doctest non-deterministic; see
     ``tests/unit/core/test_retry.py`` for that behaviour, exercised directly.
     """

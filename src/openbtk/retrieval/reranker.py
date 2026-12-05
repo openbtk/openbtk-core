@@ -1,5 +1,5 @@
 """``ConceptOverlapReranker`` -- reorders search results by shared UMLS
-CUIs between the query and each result (FR-R-03, docs/02_PRD.md).
+CUIs between the query and each result (FR-R-03, the product requirements).
 
 Concept *extraction* (raw text -> a set of UMLS CUIs) is deliberately
 **not** built here: ``openbtk.terminology`` (UMLS/SNOMED/LOINC/RxNorm
@@ -11,7 +11,7 @@ risk far worse than the reranker itself) or blocking this task on
 unrelated, unbuilt infrastructure. This reranker's own, real contribution
 is the overlap-scoring and reordering logic; concept extraction is an
 injected dependency (``extract_concepts: Callable[[str], Iterable[str]]``)
--- "wrap, don't reinvent" (docs/09_CODING_STANDARDS.md section 7) applied
+-- "wrap, don't reinvent" (the coding standards section 7) applied
 to this project's own future terminology work, not just a third-party
 library.
 
@@ -65,7 +65,7 @@ class ConceptOverlapReranker(BaseReranker):
     anywhere degrades gracefully to the original score order rather than
     an arbitrary one.
 
-    No I/O happens in ``__init__`` (docs/09_CODING_STANDARDS.md rule 11):
+    No I/O happens in ``__init__`` (the coding standards rule 11):
     ``extract_concepts`` is only ever called from :meth:`rerank`.
     """
 

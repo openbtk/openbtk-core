@@ -6,7 +6,7 @@ GuardrailResult with ``passed=False``. A guardrail that raises makes
 composition (running several guardrails in sequence, aggregating results)
 impossible; ``GuardrailViolation`` is raised by the pipeline layer after
 inspecting the result, never by the guardrail itself
-(docs/04_API_DESIGN.md section 3).
+(the API design spec section 3).
 """
 
 from __future__ import annotations

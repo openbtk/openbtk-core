@@ -1,6 +1,6 @@
 """``CachedTerminologyService``: a TTL, content-addressed on-disk cache
 wrapping any other ``BaseTerminologyService`` -- "offline operation once
-warmed" (docs/03_ARCHITECTURE.md section 8.2).
+warmed" (the architecture spec section 8.2).
 
 **Not registered in ``TERMINOLOGY_REGISTRY``.** Its entire configuration
 IS another already-registered (or directly constructed) terminology
@@ -39,7 +39,7 @@ class CachedTerminologyService(BaseTerminologyService):
     Args:
         backend: The real terminology service to cache results from.
         cache_dir: Directory for cache files. Created lazily on first
-            real write, not in ``__init__`` (docs/09_CODING_STANDARDS.md
+            real write, not in ``__init__`` (the coding standards
             rule 11).
         ttl_seconds: How long a cached entry stays valid. Default one day.
 

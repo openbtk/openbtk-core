@@ -542,7 +542,7 @@ class TestDataDigest:
     def test_path_kwarg_is_accepted_as_a_fallback_for_source(
         self, tmp_path: Any
     ) -> None:
-        """docs/03_ARCHITECTURE.md section 7.3's own YAML example names the
+        """the architecture spec section 7.3's own YAML example names the
         loader's call argument "path", not "source" -- both spellings must
         resolve to the same thing."""
         note = tmp_path / "notes.txt"

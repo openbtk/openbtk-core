@@ -9,7 +9,21 @@ recorded here.
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+
+- Comments, docstrings and config remarks no longer cite the internal
+  specification files by filename. Those files are untracked, so every such
+  citation pointed at something a reader who clones this repository cannot
+  open; two of them were live 404s on the published documentation site, which
+  linked to an architecture decision record by a URL under a path that is not
+  in the repository. References now name the document in prose and keep the
+  section number, and decision records are cited by their identifier
+  (`ADR-0001`) rather than by a path. 212 references across 101 files.
+  **No behaviour change** -- the only edits under `src/` are comments and
+  docstrings.
+- `.gitignore` now excludes `graphify-out/`, the output directory of a
+  developer-only knowledge-graph tool that is installed globally and is
+  deliberately not a project dependency.
 
 ## [0.7.2] — 2026-12-05
 
@@ -550,7 +564,7 @@ A FHIR R4 Bundle matching Synthea's real default per-patient export shape,
 run through the real `FHIRLoader -> TemporalNormalizer ->
 PatientTimelineSerializer` chain, proves three claims for real rather than
 by construction: (1) those three components genuinely compose; (2) the
-"cross-modal seam" claim (docs/05_DATA_MODALITY_SPEC.md section 2.3) —
+"cross-modal seam" claim (the data modality spec section 2.3) —
 a PHI-shaped value deliberately embedded in a coded event's display text
 is actually redacted by the exact same real `clinical_text` pipeline
 (`PlainTextLoader` -> `DeidPreprocessor` -> `SectionSegmenter` ->
@@ -839,7 +853,7 @@ ClinicalBERT, SapBERT, MedCPT, OpenAI)
 ### Added — M5 (task 5.3 — biomedical LLM presets)
 - `openbtk.llms.presets`: `BIOMEDICAL_LLM_PRESETS`, `list_llm_presets()`,
   `create_llm_preset()`. Explicitly "config, not classes"
-  (docs/10_ROADMAP.md's own wording): MedGemma, Meditron and OpenBioLLM
+  (the roadmap's own wording): MedGemma, Meditron and OpenBioLLM
   are ordinary causal LMs `HuggingFaceLocalProvider` already handles, so
   a preset is a `{"type": ..., "params": {...}}` dict — the same shape
   `Registry.create_from_config` already accepts — not a new provider
@@ -1114,7 +1128,7 @@ its own documented P1/optional status in the roadmap, not newly descoped.
   per (guardrail, attachment point) rather than one entry per record, to
   keep a manifest itself bounded at real corpus scale.
 - `openbtk.pipelines.executor` — the streaming DAG executor
-  (docs/03_ARCHITECTURE.md §7): topologically orders steps, streams records
+  (the architecture spec §7): topologically orders steps, streams records
   through them lazily (`Iterator` composition, no materialisation), and
   always emits a `RunManifest` — success or failure, there is no manifest-off
   switch. Scoped, disclosed rather than silently assumed: a single linear
@@ -1128,7 +1142,7 @@ its own documented P1/optional status in the roadmap, not newly descoped.
   reraise) so an upstream failure is never misattributed downstream.
   Redacts any `key|token|secret|password|credential`-shaped config value
   before embedding the config snapshot in the manifest
-  (docs/06_SECURITY_COMPLIANCE.md §3.7).
+  (the security and compliance policy §3.7).
 - `openbtk.pipelines.pipeline.{Pipeline, Step}` — the public builder API
   (`Pipeline(...).add(Step(...)).guard(...).run()`), plus
   `Pipeline.from_yaml`/`from_config`. Both surfaces converge on the same
@@ -1159,7 +1173,7 @@ its own documented P1/optional status in the roadmap, not newly descoped.
   `DeidMode.REDACT` and `DeidMode.SURROGATE` end to end, and a real
   guardrail `BLOCK` halting the real pipeline.
 - `tests/security/test_phi_in_run_manifest.py`: the adversarial,
-  release-blocker test docs/07_TEST_CHARTER.md §3.5 names directly
+  release-blocker test the test charter §3.5 names directly
   (`test_no_phi_in_run_manifest`), deferred at M1 pending `RunManifest`
   and the executor — both now exist. Runs the full labelled synthetic PHI
   corpus through the real pipeline and asserts none of its planted
@@ -1170,7 +1184,7 @@ its own documented P1/optional status in the roadmap, not newly descoped.
   lives in `deid`, not `clinical_text`, because `ehr` needs it too and the
   layering rule keeps modalities independent of each other.
 - `openbtk.data.clinical_text.schemas`: `ClinicalTextRecord` and
-  `ClinicalTextChunk` (docs/05_DATA_MODALITY_SPEC.md §1.1). `sections` maps
+  `ClinicalTextChunk` (the data modality spec §1.1). `sections` maps
   labels to `TextSpan`s into `text`, not copies of the text itself. A real
   `timestamp` validator rejects naive datetimes at the schema boundary.
 - `openbtk.data.clinical_text.loaders`: `PlainTextLoader`, `JSONLLoader`,
@@ -1187,7 +1201,7 @@ its own documented P1/optional status in the roadmap, not newly descoped.
   genuinely net-new logic. Sentence-then-word-boundary packing with the
   SAME token counter used for both the cut decision and the reported
   `token_count`, closing a v1 defect where the two could disagree. Verified
-  against two Hypothesis properties from docs/07_TEST_CHARTER.md §3.4: no
+  against two Hypothesis properties from the test charter §3.4: no
   chunk exceeds `max_tokens`, and (for any text with at least one
   non-whitespace character) concatenated chunk texts reconstruct the
   source exactly. A chunk that would carry zero real tokens (a

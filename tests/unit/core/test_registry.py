@@ -214,7 +214,7 @@ class TestGetRegistry:
     def test_get_registry_rejects_reserved_and_unknown_categories(
         self, category: str
     ) -> None:
-        """ "finetuner" is reserved in the key grammar (docs/04_API_DESIGN.md
+        """ "finetuner" is reserved in the key grammar (the API design spec
         section 1) but has no backing base class yet -- it must be rejected
         exactly like any other unknown category until BaseFineTuner exists.
         "recognizer" IS backed by a real class (BaseRecognizer,

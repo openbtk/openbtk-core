@@ -36,7 +36,7 @@ installed.
 ``RuleRecognizer``, which is eager because it is dependency-free): the
 whole test suite would otherwise need spaCy and a downloaded model just to
 import ``openbtk.deid``, breaking the zero-extras install/test story
-(docs/07_TEST_CHARTER.md section 3.8). ``DeidEngine`` imports this module
+(the test charter section 3.8). ``DeidEngine`` imports this module
 lazily, only when ``"ner"`` is actually requested.
 """
 

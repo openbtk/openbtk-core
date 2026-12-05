@@ -1,4 +1,4 @@
-"""EHR record schemas (docs/05_DATA_MODALITY_SPEC.md section 2.1).
+"""EHR record schemas (the data modality spec section 2.1).
 
 ``PatientRecord`` is the convergence point FHIR and OMOP both map into, so
 downstream components (``TemporalNormalizer``, ``PatientTimelineSerializer``,
@@ -7,19 +7,19 @@ a config change, not a rewrite.
 
 ``DeidStatus`` lives in ``openbtk.deid.schemas``, not here -- the same
 reasoning as ``openbtk.data.clinical_text.schemas``: both modalities need it,
-and the layering rule (docs/03_ARCHITECTURE.md section 2) keeps them
+and the layering rule (the architecture spec section 2) keeps them
 independent of each other, so a concept both need belongs in a module both
 already depend on downward.
 
 ``CodeSystem`` (``openbtk.core.schemas``) resolves a real documentation
 inconsistency that module's own docstring flagged as "to reconcile when the
-EHR module is built (M6)": docs/05_DATA_MODALITY_SPEC.md's original
+EHR module is built (M6)": the data modality spec's original
 ``CodedEvent.system`` comment listed a different set (SNOMED, ICD10,
-ICD10CM, RXNORM, LOINC, CPT) than docs/11_GLOSSARY.md's authoritative naming
+ICD10CM, RXNORM, LOINC, CPT) than the glossary's authoritative naming
 section (SNOMED, LOINC, ICD10CM, RXNORM, CPT, UCUM). Reconciled here in
 favour of the glossary -- bare "ICD10" dropped (ICD10CM is the system real
 US EHR data actually carries), "UCUM" kept for ``Measurement.unit``-adjacent
-use. docs/05_DATA_MODALITY_SPEC.md section 2.1 is updated in the same change
+use. the data modality spec section 2.1 is updated in the same change
 to stop describing the old, inconsistent set.
 """
 
@@ -46,7 +46,7 @@ def _require_tz_aware(value: datetime | None) -> datetime | None:
     if value is not None and value.tzinfo is None:
         raise ValueError(
             "must be timezone-aware; naive clinical timestamps cause real, "
-            "subtle bugs in timeline construction (docs/05_DATA_MODALITY_SPEC.md "
+            "subtle bugs in timeline construction (the data modality spec "
             "section 2.1)."
         )
     return value
@@ -61,7 +61,7 @@ class Demographics(BaseModel):
     extensions and OMOP's ``race_concept_id``/``ethnicity_concept_id`` both
     ultimately resolve to a categorical value from their own vocabularies
     (OMB categories, in practice), but Openbtk does not bundle either
-    vocabulary (docs/09_CODING_STANDARDS.md section 7 -- ``openbtk.terminology``
+    vocabulary (the coding standards section 7 -- ``openbtk.terminology``
     is the right home for that resolution, and it is not built yet, M7).
     Loaders populate the human-readable display text they already have
     rather than inventing a premature enum.
@@ -96,7 +96,7 @@ class Encounter(BaseModel):
 
     ``encounter_id`` is the join key ``CodedEvent.encounter_ref`` and
     ``Measurement.encounter_ref`` point back to -- loaders are responsible
-    for using the same, bare identifier on both sides (docs/05_DATA_MODALITY_SPEC.md
+    for using the same, bare identifier on both sides (the data modality spec
     section 2.1's own worked timeline example shows every event carrying its
     encounter inline for exactly this reason).
 
@@ -160,7 +160,7 @@ class Measurement(BaseModel):
     common lab data, not an edge case to reject.
 
     ``display`` is a deliberate, disclosed addition beyond
-    docs/05_DATA_MODALITY_SPEC.md section 2.1's original field list (which
+    the data modality spec section 2.1's original field list (which
     otherwise matches exactly) -- ``PatientTimelineSerializer`` (task 6.5)
     needs a human-readable name ("WBC") to render a lab result at all; a
     bare LOINC code is not something a clinician or an LLM reading a

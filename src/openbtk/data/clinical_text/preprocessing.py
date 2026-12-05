@@ -1,5 +1,5 @@
 """``SectionSegmenter`` and ``DeidPreprocessor``
-(docs/05_DATA_MODALITY_SPEC.md section 1.2).
+(the data modality spec section 1.2).
 
 ``SectionSegmenter`` splits a ``ClinicalTextRecord``'s text into labelled
 sections, populating ``sections``.
@@ -227,7 +227,7 @@ class DeidPreprocessor(BasePreprocessor[ClinicalTextRecord]):
     The full ``DeidReport`` (identifiers and counts only, never PHI values
     -- see ``openbtk.deid.schemas``'s own module docstring) is preserved
     under ``record.metadata["deid_report"]`` rather than discarded:
-    docs/04_API_DESIGN.md section 5 says a report is "safe to ... attach to
+    the API design spec section 5 says a report is "safe to ... attach to
     a run manifest", and this preprocessing step is the only place that
     report is ever produced -- a future pipeline stage collecting it into
     a ``RunManifest`` (task 3.7) reads it from there.

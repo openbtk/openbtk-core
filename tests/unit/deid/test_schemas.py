@@ -52,7 +52,7 @@ class TestDeidStatus:
         assert len(DeidStatus) == 4
 
     def test_unknown_is_the_documented_default_sentinel(self) -> None:
-        """docs/05_DATA_MODALITY_SPEC.md section 1.1:
+        """the data modality spec section 1.1:
         deid_status: DeidStatus = DeidStatus.UNKNOWN."""
         assert DeidStatus.UNKNOWN.value == "unknown"
 

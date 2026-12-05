@@ -60,7 +60,7 @@ class TestChunkerContract:
 
     def test_empty_input_yields_nothing_without_raising(self, key: str) -> None:
         """A record below the minimum chunkable length yields zero chunks --
-        that is valid, not an error (docs/04_API_DESIGN.md section 3)."""
+        that is valid, not an error (the API design spec section 3)."""
         chunker = _new_instance(key)
         record = _make_record(key, "")
         chunks = list(chunker.chunk(record))

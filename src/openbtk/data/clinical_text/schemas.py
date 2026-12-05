@@ -1,4 +1,4 @@
-"""Clinical text record and chunk schemas (docs/05_DATA_MODALITY_SPEC.md
+"""Clinical text record and chunk schemas (the data modality spec
 section 1.1).
 
 **``sections`` maps to spans, not strings.** v1 used ``dict[str, str]``,
@@ -7,12 +7,12 @@ PHI to track. Spans index into ``text`` instead.
 
 **``ClinicalTextChunk.span`` is mandatory.** Every chunk knows its exact
 offsets in the parent record, which is what makes a verifiable citation
-possible later (docs/04_API_DESIGN.md section 4's ``GroundednessGuardrail``).
+possible later (the API design spec section 4's ``GroundednessGuardrail``).
 
 **``deid_status`` is explicit, not inferred.** ``DeidStatus`` lives in
 ``openbtk.deid.schemas``, not here -- both ``clinical_text`` and ``ehr``
 need it, and the layering rule keeps the two modalities independent of
-each other (docs/03_ARCHITECTURE.md section 2), so a concept both need
+each other (the architecture spec section 2), so a concept both need
 belongs in a module both already depend on downward. Making PHI state
 part of the type means a pipeline step can refuse to send a ``RAW`` record
 to an off-site provider by checking one field, rather than trusting that
@@ -85,7 +85,7 @@ class ClinicalTextRecord(BaseModel):
             raise ValueError(
                 "timestamp must be timezone-aware; naive clinical timestamps "
                 "cause real, subtle bugs in timeline construction "
-                "(docs/05_DATA_MODALITY_SPEC.md section 1.1)."
+                "(the data modality spec section 1.1)."
             )
         return value
 

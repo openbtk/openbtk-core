@@ -56,7 +56,7 @@ class ChromaVectorStore(BaseVectorStore):
         collection_name: Chroma requires 3-512 characters from
             ``[a-zA-Z0-9._-]``; the default satisfies that on its own.
 
-    No I/O happens in ``__init__`` (docs/09_CODING_STANDARDS.md rule 11):
+    No I/O happens in ``__init__`` (the coding standards rule 11):
     the ``chromadb`` import and the client/collection it builds are
     deferred to first real use.
     """

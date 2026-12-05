@@ -1,7 +1,7 @@
 """Root conftest: fixtures and collection hooks shared across every test
 package.
 
-docs/07_TEST_CHARTER.md section 3.5 uses ``labelled_phi_corpus`` as a
+the test charter section 3.5 uses ``labelled_phi_corpus`` as a
 fixture name directly in its example test signatures
 (``def test_no_phi_in_run_manifest(labelled_phi_corpus): ...``) -- defining
 it here, at the tests/ root, makes it available to every test package

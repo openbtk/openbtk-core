@@ -104,3 +104,8 @@ models/
 
 # Build artefacts
 site/
+
+# Local developer tooling output. graphify is a dev-only knowledge-graph tool
+# installed globally (uv/pipx); it is deliberately NOT a project dependency and
+# must never appear in pyproject.toml or a requirements file.
+graphify-out/

@@ -1,4 +1,4 @@
-"""Subword token counting (docs/05_DATA_MODALITY_SPEC.md section 1.3).
+"""Subword token counting (the data modality spec section 1.3).
 
 Whitespace counting undercounts clinical text by roughly 30% (abbreviations,
 drug names, measurements), so a chunker trusting an approximate count can
@@ -35,7 +35,7 @@ if TYPE_CHECKING:
 
 DEFAULT_EXACT_MODEL = "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract-fulltext"
 """The tokenizer used when a caller does not name one -- PubMedBERT-family,
-matching docs/03_ARCHITECTURE.md section 6.1's named biomedical embedding
+matching the architecture spec section 6.1's named biomedical embedding
 models. A future embedding provider (M5+) may want ITS OWN tokenizer
 instead; `count_tokens_exact(text, model_name=...)` takes any HF model id."""
 
@@ -126,7 +126,7 @@ def count_tokens_approximate(text: str) -> int:
     """Whitespace-based approximation: number of non-whitespace runs.
 
     A documented undercount relative to a real subword tokenizer (roughly
-    30% on clinical text, per docs/05_DATA_MODALITY_SPEC.md section 1.3)
+    30% on clinical text, per the data modality spec section 1.3)
     -- exists as the zero-dependency fallback, never a silent claim of
     exactness.
     """

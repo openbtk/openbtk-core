@@ -1,6 +1,6 @@
 """Shared infrastructure for the contract test suite.
 
-The contract suite (docs/07_TEST_CHARTER.md section 3.1) is designed to
+The contract suite (the test charter section 3.1) is designed to
 parametrize over the LIVE registry (``@pytest.mark.parametrize("key",
 LOADER_REGISTRY.list_keys())``), so that any component registered anywhere
 -- now or in a future modality -- is automatically enrolled with no opt-out.
@@ -162,7 +162,7 @@ def make_exploding_source(first_value: str) -> Iterator[str]:
     """An iterator that yields ``first_value`` once, then raises forever.
 
     The definitive way to test "does this actually stream" behaviourally,
-    per docs/07_TEST_CHARTER.md section 3.1 ("the contract suite asserts
+    per the test charter section 3.1 ("the contract suite asserts
     laziness behaviourally, not structurally"): a loader that internally
     does ``list(source)`` (or otherwise consumes past the first item) hits
     the explosion immediately. A loader that correctly yields one-in,
@@ -191,7 +191,7 @@ class ReferenceLoader(BaseLoader[Iterator[str], FixtureRecord]):
     """Yields one FixtureRecord per line in `source`, lazily.
 
     Raises LoaderError for a non-iterable source, giving the contract suite
-    a genuine, reproducible failure path to test against (docs/07_TEST_CHARTER.md
+    a genuine, reproducible failure path to test against (the test charter
     section 3.1's "raises_loader_error_on_bad_source" / "error_context_contains_no_phi"
     checks) -- an all-permissive reference implementation with no failure
     mode at all would leave those checks untestable.

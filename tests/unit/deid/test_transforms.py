@@ -1,6 +1,6 @@
 """Unit and property tests for openbtk.deid.transforms.Transform.
 
-docs/07_TEST_CHARTER.md section 3.4 names the property this file's
+the test charter section 3.4 names the property this file's
 TestDateShiftIntervalProperty checks directly: "date_shift: date2 - date1
 preserved for any pair within a patient."
 """
@@ -232,7 +232,7 @@ class TestNoDetections:
 
 
 class TestDateShiftIntervalProperty:
-    """docs/07_TEST_CHARTER.md section 3.4: date_shift preserves date2 -
+    """the test charter section 3.4: date_shift preserves date2 -
     date1 for any pair within a patient -- checked via Hypothesis."""
 
     @given(

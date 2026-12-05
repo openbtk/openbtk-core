@@ -18,7 +18,7 @@ core), which the layering rule allows.
 ``RECOGNIZER_REGISTRY`` lives here too, as its own ``Registry`` instance --
 deliberately NOT one of core's 12 global registries or reachable through
 ``get_registry()``: core must never import from ``openbtk.deid``
-(docs/03_ARCHITECTURE.md section 2). ``"recognizer"`` is reserved in
+(the architecture spec section 2). ``"recognizer"`` is reserved in
 ``openbtk.core.registry``'s key grammar for exactly this purpose, the same
 way ``"finetuner"`` is reserved without a backing registry.
 """
@@ -48,7 +48,7 @@ class BaseRecognizer(Component):
 
     method: ClassVar[Literal["rule", "ner", "llm_verifier"]]
     """Stamped onto every ``Detection`` this recognizer produces
-    (docs/04_API_DESIGN.md section 5). ``"ensemble"`` is reserved for
+    (the API design spec section 5). ``"ensemble"`` is reserved for
     ``SpanMerger``'s own output and is never a single recognizer's value."""
 
     requires_model_download: ClassVar[bool] = False

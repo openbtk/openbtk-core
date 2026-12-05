@@ -1,5 +1,5 @@
 """``DeidEngine``: orchestrates recognizers, merging, and a transform into
-one call (docs/04_API_DESIGN.md section 5, ADR-0006).
+one call (the API design spec section 5, ADR-0006).
 
     from openbtk.deid import DeidEngine, DeidMode
 
@@ -9,7 +9,7 @@ one call (docs/04_API_DESIGN.md section 5, ADR-0006).
     result.report    # DeidReport
 
 **``recall_bias`` is an undocumented-beyond-its-type-signature knob**
-(docs/04_API_DESIGN.md section 5 names the three levels; nothing anywhere
+(the API design spec section 5 names the three levels; nothing anywhere
 specifies the actual thresholds). The mapping below
 (``_RECALL_BIAS_THRESHOLDS``) is a documented, reasonable-sounding default,
 **not a benchmarked or tuned value** -- the no-claim-without-a-benchmark rule forbids
@@ -87,7 +87,7 @@ class DeidEngine:
         # (enum construction from an existing member returns that member),
         # and coerces a plain string -- which is exactly what every
         # registry/config-driven construction supplies (StepConfig.params
-        # is JSON-safe only, never a live enum member; docs/03_ARCHITECTURE.md
+        # is JSON-safe only, never a live enum member; the architecture spec
         # section 7.3's own worked YAML example passes `mode: surrogate` as
         # a bare string). Without this, Transform's `self._mode is
         # DeidMode.REDACT`-style identity checks silently never match a
@@ -121,7 +121,7 @@ class DeidEngine:
 
     @staticmethod
     def _resolve_recognizer(name: str) -> BaseRecognizer:
-        """Recognizer short names (docs/04_API_DESIGN.md section 5's
+        """Recognizer short names (the API design spec section 5's
         `recognizers=["rule", "ner"]`) map to `recognizer.general.<name>` --
         every recognizer registered so far uses the "general" scope.
 

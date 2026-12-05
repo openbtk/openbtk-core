@@ -1,8 +1,8 @@
 """Unit and property tests for openbtk.data.clinical_text.chunking.
 
-Each numbered item in chunking.py's own module docstring (docs/05_DATA_MODALITY_SPEC.md
+Each numbered item in chunking.py's own module docstring (the data modality spec
 section 1.3's contract) has at least one test named after it below. The two
-property tests are the ones docs/07_TEST_CHARTER.md section 3.4 names
+property tests are the ones the test charter section 3.4 names
 directly for chunking: "concatenated chunk texts (subset of) source text,
 no character lost within a section" and "token_count <= max_tokens for
 every chunk, for any input."
@@ -201,13 +201,13 @@ class TestTokenCountNeverZero:
 
 
 class TestChunkingProperties:
-    """docs/07_TEST_CHARTER.md section 3.4's named chunking properties."""
+    """the test charter section 3.4's named chunking properties."""
 
     @given(st.text(min_size=0, max_size=200), st.integers(min_value=1, max_value=20))
     def test_concatenated_chunks_reconstruct_the_source_text(
         self, text: str, max_tokens: int
     ) -> None:
-        """docs/07_TEST_CHARTER.md section 3.4's literal wording is
+        """the test charter section 3.4's literal wording is
         "concatenated chunk texts <subset of> source text" -- not exact
         equality. A text with zero real tokens (empty, or pure whitespace
         like "\\r") legitimately yields zero chunks rather than a

@@ -57,7 +57,7 @@ class TestPreprocessorContract:
 
     def test_process_is_stateless_across_calls(self, key: str) -> None:
         """The same input always produces the same output -- no hidden
-        state accumulated between calls (docs/04_API_DESIGN.md section 3)."""
+        state accumulated between calls (the API design spec section 3)."""
         pre = _new_instance(key)
         record = _make_record(key, "r1", "hello")
         first = pre.process(record)

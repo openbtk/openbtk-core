@@ -28,7 +28,7 @@ class TestDatasetAdapterContract:
     def test_license_is_declared(self, key: str) -> None:
         """Every dataset adapter must declare a licence -- an SPDX
         identifier or an access-request URL for restricted data
-        (docs/04_API_DESIGN.md section 3). Never left as the base
+        (the API design spec section 3). Never left as the base
         placeholder in a real implementation."""
         ds = _new_instance(key)
         assert isinstance(ds.license, str) and ds.license
@@ -42,7 +42,7 @@ class TestDatasetAdapterContract:
         credentialed one must instead REFUSE, with a DatasetError that names
         where to register, when given no source -- it must never download,
         fall back to a substitute, or return an empty stand-in
-        (docs/05_DATA_MODALITY_SPEC.md section 1.5: "Credentialed adapters
+        (the data modality spec section 1.5: "Credentialed adapters
         never auto-download")."""
         ds = _new_instance(key)
         if ds.requires_credentials:

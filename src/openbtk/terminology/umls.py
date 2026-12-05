@@ -1,5 +1,5 @@
 """``UMLSRestBackend``: the real UMLS Terminology Services (UTS) REST API
-(docs/03_ARCHITECTURE.md section 8.2), requiring a user's own UMLS
+(the architecture spec section 8.2), requiring a user's own UMLS
 licence and API key -- never bundled, never assumed.
 
 **Real, verified endpoint behaviour, not assumed:**
@@ -38,7 +38,7 @@ own fixed, standard abbreviations, not invented: ``SNOMEDCT_US``, ``LNC``
 deliberately unsupported here -- UCUM is a units-of-measure standard, and
 this project has not confirmed it is loaded as a standard UMLS source
 vocabulary; guessing an abbreviation would risk silently validating
-against the wrong (or no) data, which docs/03_ARCHITECTURE.md section 8.2
+against the wrong (or no) data, which the architecture spec section 8.2
 explicitly warns against ("does not silently return valid").
 """
 
@@ -76,7 +76,7 @@ class UMLSRestBackend(BaseTerminologyService):
         timeout: Per-request timeout, seconds.
 
     No I/O happens in ``__init__`` -- the ``httpx.Client`` is built lazily
-    on first real call (docs/09_CODING_STANDARDS.md rule 11).
+    on first real call (the coding standards rule 11).
     """
 
     sends_data_offsite: ClassVar[bool] = True

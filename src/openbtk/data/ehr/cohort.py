@@ -1,5 +1,5 @@
 """``CohortBuilder``: composable, streaming patient cohort selection
-(docs/05_DATA_MODALITY_SPEC.md section 2.4).
+(the data modality spec section 2.4).
 
 **Not a registered pipeline step** -- the spec's own component table
 already says so explicitly ("-- (not a pipeline step)"), for the same
@@ -9,7 +9,7 @@ either: composing arbitrary boolean predicates over a whole
 ``BaseChunker``/``BaseSegmenter`` shape at all, so there is nothing in
 ``core.base`` this belongs to.
 
-**Scope, disclosed rather than silently assumed:** docs/05_DATA_MODALITY_SPEC.md
+**Scope, disclosed rather than silently assumed:** the data modality spec
 section 2.4's own worked example uses ``before_index=True`` and
 ``.within(encounter_window(days=30))`` -- temporal predicates relative to
 an implicit per-patient "index date" (the date some qualifying event first
@@ -23,7 +23,7 @@ factories (``has_condition``, ``has_medication``, ``has_procedure``,
 ``age_between``) instead -- genuinely useful and fully tested, without
 pretending to solve index-date semantics no one has actually decided on
 yet. A follow-up ADR is the right place to define that concept properly,
-once a real use case needs it. docs/05_DATA_MODALITY_SPEC.md section 2.4's
+once a real use case needs it. the data modality spec section 2.4's
 worked example is updated in the same change to show only what is built.
 """
 

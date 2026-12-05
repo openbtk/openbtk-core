@@ -1,4 +1,4 @@
-"""Transform: turn detected spans into de-identified text (docs/04_API_DESIGN.md
+"""Transform: turn detected spans into de-identified text (the API design spec
 section 5, ``DeidMode``).
 
 Operates on the original document text plus a **non-overlapping**,
@@ -28,7 +28,7 @@ Five modes:
     HMAC of ``(key, patient_id)``, no stored state). Every date belonging
     to the same patient shifts by the same amount, so the *interval*
     between any two of a patient's dates is preserved exactly --
-    docs/07_TEST_CHARTER.md section 3.4's named property.
+    the test charter section 3.4's named property.
     Every non-date identifier found alongside them is redacted (``[REDACTED]``).
 """
 

@@ -1,7 +1,7 @@
 """``PHILeakageGuardrail``: flags PHI in generated output (FR-G-02).
 
 Wraps the real ``openbtk.deid.DeidEngine`` detection machinery rather than
-reinventing PHI detection a second time (docs/09_CODING_STANDARDS.md
+reinventing PHI detection a second time (the coding standards
 section 7, "wrap, don't reinvent" -- applied here to this project's own
 flagship subsystem, not just a third-party library). This guardrail
 never returns or uses ``DeidEngine``'s transformed text: its only job is
@@ -12,7 +12,7 @@ guardrail's own input would defeat the point of checking it.
 ``GuardrailResult.message``/``.details`` never carry the detected text
 itself, only category names and counts -- ``TextSpan`` (in ``.spans``)
 carries only offsets, a label and a confidence, never a substring
-(docs/06_SECURITY_COMPLIANCE.md: never log raw_text).
+(the security and compliance policy: never log raw_text).
 """
 
 from __future__ import annotations

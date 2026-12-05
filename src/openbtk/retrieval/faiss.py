@@ -56,7 +56,7 @@ class FAISSVectorStore(BaseVectorStore):
             *higher means more relevant* regardless of metric: ``"l2"``
             distances are negated, ``"ip"`` scores are used as-is.
 
-    No I/O happens in ``__init__`` (docs/09_CODING_STANDARDS.md rule 11):
+    No I/O happens in ``__init__`` (the coding standards rule 11):
     the ``faiss`` import (and the index it builds) is deferred to first
     real use, so constructing this class -- e.g. while validating a
     pipeline config -- never requires ``faiss-cpu`` to be installed

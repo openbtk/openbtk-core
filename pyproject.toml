@@ -76,7 +76,7 @@ text = [
     # off-the-shelf models target scientific entities, not names/places).
     "spacy>=3.8",
     # openbtk.data.clinical_text.loaders.MIMICNotesLoader: chunked CSV
-    # reading (docs/05_DATA_MODALITY_SPEC.md section 1.2). Also listed
+    # reading (the data modality spec section 1.2). Also listed
     # under `ehr` (its own, larger reason there); duplicated here
     # deliberately since clinical_text must not depend on the ehr extra.
     "pandas>=2.2",
@@ -168,7 +168,7 @@ Changelog = "https://github.com/openbtk/openbtk-core/blob/main/CHANGELOG.md"
 
 # ---------------------------------------------------------------------------
 # Versioning -- derived from git tags. There is no version string to forget
-# to bump, and none that can drift from the tag. See docs/08_CICD_RELEASE.md.
+# to bump, and none that can drift from the tag. See the release policy.
 # ---------------------------------------------------------------------------
 [tool.hatch.version]
 source = "vcs"
@@ -208,7 +208,7 @@ select = [
     "T20",       # flake8-print -- no print() in library code
 ]
 ignore = [
-    "ANN401",    # Any permitted where documented in docs/04_API_DESIGN.md section 11.4
+    "ANN401",    # Any permitted where documented in the API design spec section 11.4
 ]
 
 [tool.ruff.lint.per-file-ignores]
@@ -250,7 +250,7 @@ module = [
 ignore_missing_imports = true
 
 # ---------------------------------------------------------------------------
-# Import boundaries -- makes the layering in docs/03_ARCHITECTURE.md section 2
+# Import boundaries -- makes the layering in the architecture spec section 2
 # executable rather than aspirational.
 # ---------------------------------------------------------------------------
 [tool.importlinter]

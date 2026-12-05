@@ -4,14 +4,14 @@ This is what lets ``import openbtk.data.clinical_text`` succeed with zero
 extras installed, and only fail -- with an actionable message -- when a
 component that actually needs (say) scispaCy is constructed.
 
-Rule (docs/09_CODING_STANDARDS.md section 4): heavy imports live inside
+Rule (the coding standards section 4): heavy imports live inside
 methods or ``__init__``, resolved via :func:`require`, never as a bare
 module-level ``import``. A bare ``import torch`` at module scope breaks the
 zero-extras install for every caller of that module, not just the caller who
 needed torch.
 
 This module is private (leading underscore) -- it is plumbing for component
-authors, not part of the public API in docs/04_API_DESIGN.md.
+authors, not part of the public API in the API design spec.
 """
 
 from __future__ import annotations

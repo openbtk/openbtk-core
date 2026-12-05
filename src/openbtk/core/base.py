@@ -4,7 +4,7 @@ Read this file to understand every way Openbtk can be extended. Third-party
 modalities, providers and guardrails all subclass something defined here and
 register it with a category registry (openbtk.core.registry).
 
-Design decisions worth knowing before extending these (docs/04_API_DESIGN.md
+Design decisions worth knowing before extending these (the API design spec
 section 3, ADR-0007):
 
   * **ABCs, not Protocols.** A registry instantiates classes from string keys
@@ -84,7 +84,7 @@ def _openbtk_version() -> str:
 
 class Component(ABC):  # noqa: B024 -- intentionally abstract-in-spirit only;
     # every concrete role subclass below adds real @abstractmethods. See
-    # docs/04_API_DESIGN.md section 3, which defines Component this way.
+    # the API design spec section 3, which defines Component this way.
     """Root of every Openbtk component. Supplies identity and provenance.
 
     Subclasses are never instantiated directly through this class -- always

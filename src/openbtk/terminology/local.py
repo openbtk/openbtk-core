@@ -1,5 +1,5 @@
 """``LocalVocabBackend``: user-supplied local vocabulary files, fully
-offline, no API key (docs/03_ARCHITECTURE.md section 8.2).
+offline, no API key (the architecture spec section 8.2).
 
 **A deliberately simple, documented interchange format** -- three columns,
 ``code,system,display`` (a CSV header row required) -- not any official
@@ -7,7 +7,7 @@ vocabulary distribution format. Real releases (UMLS's RRF multi-file
 schema, LOINC's own multi-table CSV export, SNOMED CT's RF2 format) are
 complex, versioned, and vocabulary-specific; parsing each natively would
 be a real, ongoing maintenance burden this project does not take on
-(docs/09_CODING_STANDARDS.md section 7 -- "wrap, don't reinvent" cuts both
+(the coding standards section 7 -- "wrap, don't reinvent" cuts both
 ways: reinventing a vocabulary-release parser here would be exactly the
 "net-new code without a clear justification" that rule warns against).
 This backend defines one universal format instead; a user with a real,
@@ -38,7 +38,7 @@ class LocalVocabBackend(BaseTerminologyService):
 
     Args:
         path: Path to the CSV file. Read lazily on first real use
-            (docs/09_CODING_STANDARDS.md rule 11 -- constructors do no I/O),
+            (the coding standards rule 11 -- constructors do no I/O),
             not at construction time.
 
     Example:

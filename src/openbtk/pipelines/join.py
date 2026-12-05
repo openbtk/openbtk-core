@@ -1,7 +1,7 @@
 """Cross-modal joins: attach a patient's structured events to their notes (FR-E-08).
 
 Every clinical note carries an optional ``patient_ref`` and ``encounter_ref`` and every
-``PatientRecord`` has a ``patient_id`` (docs/05_DATA_MODALITY_SPEC.md section 3), so a
+``PatientRecord`` has a ``patient_id`` (the data modality spec section 3), so a
 note can be joined to the codes, medications, procedures and measurements recorded for
 the same patient: *"the discharge summary, plus the labs drawn in the day before it"*.
 

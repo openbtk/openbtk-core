@@ -5,7 +5,7 @@ description: "Use openbtk with LangChain and LangGraph: de-identification, clini
 # LangChain and LangGraph
 
 Openbtk does not depend on LangChain and does not fork it
-([ADR-0001](https://github.com/openbtk/openbtk-core/blob/main/docs/adr/0001-langchain-interop-not-fork.md)).
+(ADR-0001).
 Interoperation is an **optional adapter**, `openbtk.integrations.langchain`,
 which is the only package in Openbtk allowed to import LangChain:
 

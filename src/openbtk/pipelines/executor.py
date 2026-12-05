@@ -1,4 +1,4 @@
-"""The streaming DAG executor (docs/03_ARCHITECTURE.md section 7): topologically
+"""The streaming DAG executor (the architecture spec section 7): topologically
 orders steps, streams records through them, collects provenance, and runs
 guardrails at declared points. Deliberately small -- LangChain/LangGraph handle
 anything more complex than a data pipeline (ADR-0001).
@@ -42,7 +42,7 @@ anything more complex than a data pipeline (ADR-0001).
     ``openbtk.pipelines.pipeline`` to keep this file to just the four
     things it actually claims to do) -- per-step failure attribution and
     PHI-safe secret redaction of the embedded config snapshot are real
-    correctness requirements (ADR-0005, docs/06_SECURITY_COMPLIANCE.md
+    correctness requirements (ADR-0005, the security and compliance policy
     section 3.7), not scope creep, and cost real lines. Disclosed rather
     than trimmed away to hit a round number.
 """
@@ -89,7 +89,7 @@ see DataDigest's own docstring. Reading 100MB to hash it is a bounded,
 one-off cost; reading an arbitrarily large corpus would not be."""
 
 _SECRET_KEY_RE = re.compile(r"(key|token|secret|password|credential)", re.IGNORECASE)
-"""docs/06_SECURITY_COMPLIANCE.md section 3.7's exact pattern: an
+"""the security and compliance policy section 3.7's exact pattern: an
 interpolated ``${OPENAI_API_KEY}``-shaped value must never be written back
 into a serialised manifest."""
 
@@ -507,7 +507,7 @@ class _Executor:
         counts = _Counts()
 
         if category == "loader":
-            # docs/03_ARCHITECTURE.md section 7.3's own worked example flattens
+            # the architecture spec section 7.3's own worked example flattens
             # a loader's ".load(source)" call argument ("path") and its
             # constructor kwargs ("note_type") into one params dict -- a real
             # loader's __init__ does not accept "path"/"source" itself

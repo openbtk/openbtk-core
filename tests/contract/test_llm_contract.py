@@ -2,7 +2,7 @@
 
 Parametrized over LLM_REGISTRY.list_keys() -- registering a provider
 anywhere automatically enrols it here, with no opt-out (the same
-no-exemptions policy as every other contract suite, docs/09_CODING_STANDARDS.md
+no-exemptions policy as every other contract suite, the coding standards
 section 12). Task 5.2 added the first four real providers; three of the
 five checks below (sends_data_offsite, model_identity, provenance) never
 touch the network or a model and so run unconditionally, but

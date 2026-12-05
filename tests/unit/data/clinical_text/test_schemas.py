@@ -68,7 +68,7 @@ class TestClinicalTextRecord:
         assert record.timestamp == aware
 
     def test_rejects_a_naive_timestamp(self) -> None:
-        """docs/05_DATA_MODALITY_SPEC.md section 1.1: naive clinical
+        """the data modality spec section 1.1: naive clinical
         timestamps cause real, subtle bugs in timeline construction --
         verified as a real runtime rejection, not just a ruff DTZ lint
         catching our own code's mistakes."""
@@ -103,7 +103,7 @@ class TestClinicalTextChunk:
             _chunk(token_count=0)
 
     def test_span_is_mandatory(self) -> None:
-        """docs/05_DATA_MODALITY_SPEC.md section 1.1: span is what makes a
+        """the data modality spec section 1.1: span is what makes a
         verifiable citation possible -- there is no default, and omitting
         it must fail loudly."""
         with pytest.raises(ValidationError):

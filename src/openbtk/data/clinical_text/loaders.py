@@ -1,4 +1,4 @@
-"""Clinical text loaders (docs/05_DATA_MODALITY_SPEC.md section 1.2).
+"""Clinical text loaders (the data modality spec section 1.2).
 
 All three P0 loaders are streaming (ADR-0004): each yields one
 ``ClinicalTextRecord`` at a time, never materialising the whole source.

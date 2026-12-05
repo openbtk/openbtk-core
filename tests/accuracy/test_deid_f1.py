@@ -1,4 +1,4 @@
-"""De-identification accuracy regression gate (docs/07_TEST_CHARTER.md
+"""De-identification accuracy regression gate (the test charter
 section 3.6, M2 task 2.10).
 
 Runs ``DeidEngine(recognizers=["rule"])`` -- the only recognizer that
@@ -34,7 +34,7 @@ from openbtk.deid.schemas import PHICategory
 from .evaluate import EvaluationResult, evaluate_deid
 
 _TOLERANCE = 0.005
-"""Per docs/07_TEST_CHARTER.md section 3.6's own template: "tolerance for
+"""Per the test charter section 3.6's own template: "tolerance for
 nondeterminism." Rule-based detection over a fixed-seed corpus is actually
 fully deterministic today -- this exists for forward compatibility with a
 future nondeterministic recognizer (NER, an LLM verifier), not because
@@ -132,7 +132,7 @@ class TestKnownGapIsExplicit:
             f"{category.value} now has nonzero recall -- NERRecognizer "
             "(or something) must have started detecting it. Update "
             "baseline.json deliberately (with a PR stating why, per "
-            "docs/07_TEST_CHARTER.md section 3.6) rather than leaving this "
+            "the test charter section 3.6) rather than leaving this "
             "test broken."
         )
 

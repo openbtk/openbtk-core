@@ -1,4 +1,4 @@
-"""Credentialed clinical-text dataset adapters (docs/05_DATA_MODALITY_SPEC.md
+"""Credentialed clinical-text dataset adapters (the data modality spec
 section 1.5).
 
 ``N2C2DeidDataset`` reads the i2b2/n2c2 2014 de-identification challenge

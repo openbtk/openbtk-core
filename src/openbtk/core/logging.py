@@ -27,7 +27,7 @@ Never do this:
     log.debug("processing", text=record.raw_text)   # PHI in a log line
 
 The redaction processor is a backstop, not permission to be careless
-(docs/06_SECURITY_COMPLIANCE.md section 3.1) -- it exists for the field
+(the security and compliance policy section 3.1) -- it exists for the field
 nobody thought to scrub, not as a substitute for not logging PHI in the
 first place.
 """
@@ -45,7 +45,7 @@ if TYPE_CHECKING:
     from collections.abc import MutableMapping
 
 # ---------------------------------------------------------------------------
-# Redaction policy (docs/06_SECURITY_COMPLIANCE.md section 3.1)
+# Redaction policy (the security and compliance policy section 3.1)
 # ---------------------------------------------------------------------------
 
 _DENY_LIST_KEYS = frozenset(
@@ -197,7 +197,7 @@ def configure_logging(*, allow_phi: bool = False) -> None:
             logger obtained via :func:`get_logger`, past and future --
             checked fresh on each log call, not baked in at logger-creation
             time. Logs a warning immediately, because making the unsafe
-            path loud is the point (docs/06_SECURITY_COMPLIANCE.md section
+            path loud is the point (the security and compliance policy section
             3.1): nobody should be able to end up here by accident.
 
     Example:

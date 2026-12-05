@@ -1,4 +1,4 @@
-"""Integration test (docs/07_TEST_CHARTER.md section 3.3, M3 task 3.8):
+"""Integration test (the test charter section 3.3, M3 task 3.8):
 load -> deid -> segment -> chunk, end-to-end, through the REAL
 ``openbtk.pipelines`` executor and the REAL ``clinical_text`` components --
 not test doubles. Unlike tests/unit/pipelines/test_executor.py (the
@@ -6,20 +6,20 @@ executor's own DAG-walking logic, exercised with small synthetic
 components), this file's job is to prove those real components actually
 compose correctly when driven through the real ``Pipeline``.
 
-docs/03_ARCHITECTURE.md section 7.3's own worked pipeline continues past
+the architecture spec section 7.3's own worked pipeline continues past
 chunk to embed/index -- neither has a real implementation in this
 repository yet (the project's scope gate and the plain absence of any
 concrete `embedding`/`vectorstore` component), so this integration test
 stops exactly where M3's own exit criteria stops: chunk.
 
 ``Pipeline.run()`` returns only a ``RunManifest`` -- never the processed
-records or chunks themselves (docs/04_API_DESIGN.md section 6's own
+records or chunks themselves (the API design spec section 6's own
 `manifest = pipeline.run()`). To verify the REAL de-identification and
 chunking behaviour actually happened (not just that the run reported
 "success"), a small test-local guardrail is attached at "after:chunk" to
 capture chunk text in-process, in Python memory -- never written to the
 manifest itself. This is a legitimate use of the documented guardrail
-attachment mechanism (docs/03_ARCHITECTURE.md section 8.3: guardrails
+attachment mechanism (the architecture spec section 8.3: guardrails
 observe the stream at a declared point), not a special test-only bypass.
 """
 

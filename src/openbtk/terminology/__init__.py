@@ -1,5 +1,5 @@
 """Terminology resolution across SNOMED CT, LOINC, RxNorm, ICD-10-CM and
-UMLS (docs/03_ARCHITECTURE.md section 8.2).
+UMLS (the architecture spec section 8.2).
 
 Licence-aware: never bundles restricted vocabularies. Three backends:
 ``UMLSRestBackend`` (real UMLS UTS REST API, requires a user's own

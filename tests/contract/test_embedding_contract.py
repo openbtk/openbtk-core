@@ -1,7 +1,7 @@
 """Shared contract every registered BaseEmbeddingProvider must satisfy.
 
 Parametrized over EMBEDDING_REGISTRY.list_keys() -- no opt-out
-(docs/09_CODING_STANDARDS.md section 12). Task 5.4 added the first two
+(the coding standards section 12). Task 5.4 added the first two
 real providers; three of the five checks
 (sends_data_offsite/dimension/model_identity/provenance -- four, not
 three; dimension is required to answer without a real model load, see
@@ -124,7 +124,7 @@ class TestEmbeddingContract:
 
     def test_model_identity_default_raises_unless_overridden(self, key: str) -> None:
         """The base default is NotImplementedError, not a fabricated
-        placeholder identity (docs/03_ARCHITECTURE.md section 4.1's
+        placeholder identity (the architecture spec section 4.1's
         reasoning: a wrong default is worse than an explicit failure). A
         provider MAY override this with a real ModelIdentity; both outcomes
         are contract-valid, so this only asserts against a silent, wrong

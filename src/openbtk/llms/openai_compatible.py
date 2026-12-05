@@ -2,7 +2,7 @@
 format without being OpenAI -- self-hosted vLLM, Ollama, LM Studio, and
 most third-party inference providers all implement this exact JSON shape.
 
-Built directly on ``httpx`` (docs/09_CODING_STANDARDS.md's core dependency
+Built directly on ``httpx`` (the coding standards's core dependency
 list) rather than the ``openai`` SDK: the wire format, not OpenAI's
 service, is the actual contract here, and ``httpx`` is already a core
 dependency with nothing else in ``src/`` using it yet -- this is its first
@@ -18,7 +18,7 @@ registry's policy gate checks it before construction -- see
 and a hosted third-party one both construct this same class, and the
 registry cannot tell them apart before ``base_url`` is even known. Treating
 every instance as offsite is the safe default this project always takes
-when it cannot prove otherwise (docs/06_SECURITY_COMPLIANCE.md section
+when it cannot prove otherwise (the security and compliance policy section
 3.3) -- a real, disclosed conservatism, not an oversight.
 """
 
@@ -62,7 +62,7 @@ class OpenAICompatibleProvider(BaseLLMProvider):
             as ``max_attempts`` for rate-limit retries.
         timeout: Per-request timeout in seconds, forwarded to ``httpx``.
 
-    No I/O happens in ``__init__`` (docs/09_CODING_STANDARDS.md rule 11):
+    No I/O happens in ``__init__`` (the coding standards rule 11):
     the ``httpx.Client`` is constructed lazily, on first real call.
     """
 

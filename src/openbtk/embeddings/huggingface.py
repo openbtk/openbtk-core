@@ -1,6 +1,6 @@
 """A local HuggingFace ``transformers`` embedding provider.
 
-Wraps, does not reinvent (docs/09_CODING_STANDARDS.md section 7): one
+Wraps, does not reinvent (the coding standards section 7): one
 generic encoder-embedding implementation, parameterised by model/revision/
 pooling strategy, serves every current biomedical BERT-family embedding
 model (PubMedBERT/BiomedBERT, BioBERT, ClinicalBERT, SapBERT, MedCPT --
@@ -61,7 +61,7 @@ class HuggingFaceEmbeddingProvider(BaseEmbeddingProvider):
         device: Passed to the loaded model's ``.to(...)``.
         max_length: Tokenizer truncation length.
 
-    No I/O happens in ``__init__`` (docs/09_CODING_STANDARDS.md rule 11):
+    No I/O happens in ``__init__`` (the coding standards rule 11):
     the tokenizer and model are downloaded/loaded lazily, on first real
     call.
     """

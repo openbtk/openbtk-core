@@ -1,4 +1,4 @@
-"""Adversarial PHI-safety test, named directly in docs/07_TEST_CHARTER.md
+"""Adversarial PHI-safety test, named directly in the test charter
 section 3.5 (a **release blocker**): every value from a labelled synthetic
 PHI corpus, run through the real end-to-end clinical_text pipeline, must
 never appear anywhere in the serialised ``RunManifest``.

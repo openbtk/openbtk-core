@@ -128,7 +128,7 @@ def test_no_forbidden_package_names() -> None:
 def test_import_time_generous_ceiling() -> None:
     """A gross regression test for cold-import time, not the strict budget.
 
-    docs/04_API_DESIGN.md section 2 requires ``import openbtk`` to complete
+    the API design spec section 2 requires ``import openbtk`` to complete
     in under 500ms with zero extras. That figure was verified manually
     against a genuinely clean install (no dev tooling): steady state came to
     ~330-350ms, with the dominant costs being structlog (~94ms, a declared
@@ -172,7 +172,7 @@ def test_core_dependency_budget() -> None:
     """Core declares at most six dependencies. A seventh requires an ADR.
 
     Guards the promise that reading a clinical note does not pull in an ML
-    framework. See docs/09_CODING_STANDARDS.md section 2 and ADR-0001.
+    framework. See the coding standards section 2 and ADR-0001.
     """
     import tomllib
 

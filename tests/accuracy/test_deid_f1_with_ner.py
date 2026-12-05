@@ -1,6 +1,6 @@
 """De-identification accuracy for the FULL ensemble
 (``recognizers=["rule", "ner"]``) -- the configuration
-docs/04_API_DESIGN.md section 5's own example constructs explicitly.
+the API design spec section 5's own example constructs explicitly.
 
 Requires the real spaCy model (``pip install openbtk[text]`` and
 ``python -m spacy download en_core_web_sm``), so every test here is

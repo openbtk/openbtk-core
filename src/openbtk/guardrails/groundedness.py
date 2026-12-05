@@ -1,7 +1,7 @@
 """``GroundednessGuardrail``: decomposes generated output into claims and
 checks each against retrieved source text, returning unsupported spans
 (FR-G-04) -- what makes "verifiable citations" available as a library
-component (docs/03_ARCHITECTURE.md section 8.3).
+component (the architecture spec section 8.3).
 
 **Real, disclosed scope.** Both claim decomposition and support-checking
 default to small, dependency-free heuristics -- a sentence splitter and a

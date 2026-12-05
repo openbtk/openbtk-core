@@ -20,7 +20,7 @@ resource-by-resource.
    6.2/6.4/6.5) genuinely compose: a real loaded ``PatientRecord``, run
    through the real streaming ``Pipeline``/executor for the loader+
    normalizer stages, serializes to a real ``ClinicalTextRecord``.
-2. **The "cross-modal seam" claim** (docs/05_DATA_MODALITY_SPEC.md section
+2. **The "cross-modal seam" claim** (the data modality spec section
    2.3: "the output is a normal ClinicalTextRecord, so it inherits
    de-identification, chunking and guardrails for free -- no new
    machinery") is verified, not just asserted: the serialized timeline is

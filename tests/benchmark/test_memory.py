@@ -1,5 +1,5 @@
-"""Memory benchmark (docs/07_TEST_CHARTER.md section 3.7, NFR-01,
-docs/02_PRD.md section 5.1): "Stream 10M notes in < 4 GB RSS." Nightly
+"""Memory benchmark (the test charter section 3.7, NFR-01,
+the product requirements section 5.1): "Stream 10M notes in < 4 GB RSS." Nightly
 only -- ``@pytest.mark.benchmark``, skipped by default (see
 tests/conftest.py's ``pytest_collection_modifyitems``).
 

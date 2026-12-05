@@ -1,4 +1,4 @@
-"""Release blocker (docs/06_SECURITY_COMPLIANCE.md section 3.2, T2): scan
+"""Release blocker (the security and compliance policy section 3.2, T2): scan
 committed test source for realistic-looking identifiers.
 
 There is no tests/fixtures/ directory yet -- no modality has been built past
@@ -28,7 +28,7 @@ _TESTS_DIR = _REPO_ROOT / "tests"
 _EXEMPT_DIRS = {_TESTS_DIR / "security"}
 _SUPPRESSION_MARKER = "phi-fixture-ok"
 
-# Deliberately narrower than a general PII scanner: docs/06_SECURITY_COMPLIANCE.md
+# Deliberately narrower than a general PII scanner: the security and compliance policy
 # section 3.2 names three concrete shapes ("valid SSN checksums, real-looking
 # MRNs, plausible DOB clusters"). SSN and MRN shapes are checked here; DOB
 # "clustering" requires a corpus of many records to detect a cluster against,

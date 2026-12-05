@@ -1,4 +1,4 @@
-"""``Step`` and ``Pipeline``: the public builder API (docs/04_API_DESIGN.md
+"""``Step`` and ``Pipeline``: the public builder API (the API design spec
 section 6). Both the programmatic (``Pipeline(...).add(Step(...))``) and
 declarative (``Pipeline.from_yaml(...)``) surfaces converge on the same
 ``PipelineConfig``, so ``openbtk.pipelines.executor`` has exactly one shape

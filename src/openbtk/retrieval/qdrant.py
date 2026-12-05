@@ -84,7 +84,7 @@ class QdrantVectorStore(BaseVectorStore):
             uses ``":memory:"``.
         collection_name: The Qdrant collection to use.
 
-    No I/O happens in ``__init__`` (docs/09_CODING_STANDARDS.md rule 11):
+    No I/O happens in ``__init__`` (the coding standards rule 11):
     the ``qdrant_client`` import and the client/collection it builds are
     deferred to first real use.
     """

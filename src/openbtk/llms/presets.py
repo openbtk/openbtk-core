@@ -1,11 +1,11 @@
 """Biomedical LLM presets: configuration, not bespoke provider classes.
 
-Task 5.3 is explicitly scoped this way in docs/10_ROADMAP.md ("config, not
+Task 5.3 is explicitly scoped this way in the roadmap ("config, not
 classes"): MedGemma, Meditron and OpenBioLLM are all causal language
 models compatible with :class:`~openbtk.llms.huggingface.HuggingFaceLocalProvider`
 as-is -- they need no code of their own, only the right ``model``/``revision``
 pinned. Writing a ``MeditronProvider(HuggingFaceLocalProvider)`` subclass
-per model would be a real violation of docs/09_CODING_STANDARDS.md section
+per model would be a real violation of the coding standards section
 7 ("wrap, don't reinvent") applied to this project's own code, not just
 third-party libraries.
 

@@ -1,11 +1,11 @@
 """Shared adversarial fixtures for tests/security/.
 
-These are release blockers (docs/07_TEST_CHARTER.md section 3.5): a failure
+These are release blockers (the test charter section 3.5): a failure
 here stops a release regardless of schedule. Corresponds to the threats in
-docs/06_SECURITY_COMPLIANCE.md section 1.
+the security and compliance policy section 1.
 
 Scope note from M1 (closed as of M3, tasks 3.6/3.7): the doc's illustrative
-template (docs/07_TEST_CHARTER.md section 3.5) references
+template (the test charter section 3.5) references
 run_full_pipeline(), labelled_phi_corpus, RunManifest.model_dump_json(), and
 DeidReport. At M1 none of RunManifest, DeidReport or the pipeline executor
 existed yet. All three now do -- see test_phi_in_run_manifest.py for the

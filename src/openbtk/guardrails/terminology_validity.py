@@ -89,7 +89,7 @@ class TerminologyValidityGuardrail(BaseGuardrail):
     A code the backend cannot confirm (``TerminologyError`` -- an
     unlicensed or unavailable backend) is reported as a WARNING, not
     silently treated as valid or as a BLOCK-worthy invalid code:
-    docs/03_ARCHITECTURE.md section 8.2 is explicit that a terminology
+    the architecture spec section 8.2 is explicit that a terminology
     backend "does not silently return valid," and conflating "could not
     check" with "is invalid" would be its own kind of silent wrong answer.
 

@@ -163,7 +163,7 @@ class TestRecallBiasFiltering:
 class TestModeAcceptsAPlainString:
     """Every registry/config-driven construction supplies `mode` as a
     plain string (StepConfig.params is JSON-safe only -- never a live
-    DeidMode member; docs/03_ARCHITECTURE.md section 7.3's own worked YAML
+    DeidMode member; the architecture spec section 7.3's own worked YAML
     example writes `mode: surrogate` as bare text). Confirmed by direct
     reproduction that, without coercion, this crashed outright
     (AttributeError in _compute_config_hash) rather than merely behaving

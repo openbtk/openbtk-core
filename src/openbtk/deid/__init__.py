@@ -3,7 +3,7 @@
 Cross-modal by design: free-text PHI removal, DICOM tag scrubbing and FHIR
 field redaction are the same problem on different surfaces. See ADR-0006.
 
-Public API (docs/04_API_DESIGN.md section 5):
+Public API (the API design spec section 5):
 
     from openbtk.deid import DeidEngine, DeidMode
 

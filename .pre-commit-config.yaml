@@ -1,5 +1,5 @@
 # Run: pre-commit install
-# See docs/09_CODING_STANDARDS.md section 13.
+# See the coding standards section 13.
 
 repos:
   - repo: https://github.com/astral-sh/ruff-pre-commit

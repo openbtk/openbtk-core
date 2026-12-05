@@ -1,5 +1,5 @@
 """Clinical guardrails: PHI leakage, terminology validity, groundedness,
-dose plausibility, EHR-specific checks (docs/03_ARCHITECTURE.md section 8.3).
+dose plausibility, EHR-specific checks (the architecture spec section 8.3).
 
 Cross-modal -- a guardrail is not owned by a modality module (FR-G-08).
 ``GuardrailPipeline`` (``openbtk.guardrails.pipeline``) composes several

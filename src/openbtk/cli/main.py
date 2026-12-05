@@ -1,6 +1,6 @@
 """Argument parsing and dispatch for the ``openbtk`` command.
 
-Built on ``argparse`` (standard library), not Typer as docs/03_ARCHITECTURE.md
+Built on ``argparse`` (standard library), not Typer as the architecture spec
 first sketched: the CLI has six small commands, and a command-line framework
 would be a seventh runtime dependency for a core that is held at six (an ADR
 would be needed). ``argparse`` also means ``openbtk`` works from a plain

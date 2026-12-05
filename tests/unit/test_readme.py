@@ -1,5 +1,5 @@
 """Executes every ```python code block in README.md (M4 task 4.4:
-docs/10_ROADMAP.md's own "Remaining before the real v0.1.0" note --
+the roadmap's own "Remaining before the real v0.1.0" note --
 "executing README code blocks in CI so a claim can't silently go stale").
 
 v1's README advertised a quick-start importing a module that did not

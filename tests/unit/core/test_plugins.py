@@ -159,7 +159,7 @@ def test_discovery_itself_failing_does_not_raise(
 ) -> None:
     """Even importlib.metadata.entry_points() itself raising must not
     propagate -- "must never prevent import openbtk from succeeding" is
-    unconditional (docs/04_API_DESIGN.md section 10)."""
+    unconditional (the API design spec section 10)."""
 
     def _raise(*, group: str) -> Any:
         raise RuntimeError("corrupted environment")

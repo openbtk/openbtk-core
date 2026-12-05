@@ -1,4 +1,4 @@
-"""``FHIRLoader``: R4 Bundle ingestion, streaming (docs/05_DATA_MODALITY_SPEC.md
+"""``FHIRLoader``: R4 Bundle ingestion, streaming (the data modality spec
 section 2.2). Wraps ``fhir.resources`` (R4B -- the R4 technical-correction
 release; Synthea and most real R4 exports validate against it cleanly).
 

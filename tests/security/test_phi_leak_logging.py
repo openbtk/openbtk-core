@@ -3,7 +3,7 @@ line, at any deny-listed field, using the same redaction machinery
 tests/unit/core/test_logging.py already verifies unit-by-unit.
 
 That file proves the mechanism works (fixed sentinel values, one behaviour
-per test). This file is the release-gate framing docs/07_TEST_CHARTER.md
+per test). This file is the release-gate framing the test charter
 section 3.5 describes: fuzz every realistic-looking identifier in
 conftest.py's REALISTIC_PHI_STRINGS through every deny-listed field, in one
 sweep, so a release is blocked on ANY single regression rather than relying

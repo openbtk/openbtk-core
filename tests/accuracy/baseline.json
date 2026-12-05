@@ -1,5 +1,5 @@
 {
-  "note": "Checked-in baseline for tests/accuracy/test_deid_f1.py, computed against the DEFAULT_SEED labelled_phi_corpus using DeidEngine(recognizers=[\"rule\"]). name and geographic_subdivision are 0.0 recall by design at M2 -- RuleRecognizer does not attempt them (ADR-0006: that is NERRecognizer's job, task 2.4, not yet built). This is an honest floor, not a target: updating this file to reflect a real improvement (e.g. once NER lands) requires a PR that states why (docs/07_TEST_CHARTER.md section 3.6).",
+  "note": "Checked-in baseline for tests/accuracy/test_deid_f1.py, computed against the DEFAULT_SEED labelled_phi_corpus using DeidEngine(recognizers=[\"rule\"]). name and geographic_subdivision are 0.0 recall by design at M2 -- RuleRecognizer does not attempt them (ADR-0006: that is NERRecognizer's job, task 2.4, not yet built). This is an honest floor, not a target: updating this file to reflect a real improvement (e.g. once NER lands) requires a PR that states why (the test charter section 3.6).",
   "overall": {
     "f1": 0.9333333333333333,
     "precision": 1.0,

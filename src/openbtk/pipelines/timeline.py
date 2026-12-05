@@ -1,4 +1,4 @@
-"""``PatientTimelineSerializer``: the cross-modal seam (docs/05_DATA_MODALITY_SPEC.md
+"""``PatientTimelineSerializer``: the cross-modal seam (the data modality spec
 section 2.3) -- converts a ``PatientRecord`` (``openbtk.data.ehr``) into a
 ``ClinicalTextRecord`` (``openbtk.data.clinical_text``), so a structured
 chart flows into the SAME text pipeline (chunking, embedding, retrieval,
@@ -27,7 +27,7 @@ turn a ``PatientRecord`` into a ``ClinicalTextRecord`` genuinely does not
 fit that contract, and forcing it in would be exactly the "edit core to
 make one modality fit" the modality-fit rule exists to stop.
 ``PatientTimelineSerializer`` is instead a plain class with a
-``serialize()`` method, the same treatment docs/05_DATA_MODALITY_SPEC.md's
+``serialize()`` method, the same treatment the data modality spec's
 own component table gives ``CohortBuilder`` (task 6.6) for an analogous
 reason ("-- (not a pipeline step)").
 
@@ -59,7 +59,7 @@ if TYPE_CHECKING:
 _EPOCH = datetime.min.replace(tzinfo=UTC)
 
 # Natural-language noun for a rendered encounter line ("Inpatient
-# admission", matching docs/05_DATA_MODALITY_SPEC.md section 2.3's own
+# admission", matching the data modality spec section 2.3's own
 # worked example) -- a documented default, not a universal claim about
 # every possible encounter_type string a source system might use.
 _ENCOUNTER_TYPE_NOUN: dict[str, str] = {

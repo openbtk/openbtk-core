@@ -52,7 +52,7 @@ class HuggingFaceLocalProvider(BaseLLMProvider):
         do_sample: Default sampling mode, overridable per call. ``False``
             (greedy decoding) so results are reproducible by default.
 
-    No I/O happens in ``__init__`` (docs/09_CODING_STANDARDS.md rule 11):
+    No I/O happens in ``__init__`` (the coding standards rule 11):
     the tokenizer and model are downloaded/loaded lazily, on first real
     call -- genuinely necessary here, not just a style rule, since a model
     download can be gigabytes.

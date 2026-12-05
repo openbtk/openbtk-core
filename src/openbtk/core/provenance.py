@@ -21,7 +21,7 @@ cycle, not a hypothetical one, caught by tracing the actual import graph
 rather than assumed away.
 
 **Guardrail outcomes are aggregated per (guardrail, attachment point), not
-one entry per record.** docs/03_ARCHITECTURE.md section 8.3 says a
+one entry per record.** the architecture spec section 8.3 says a
 ``GuardrailPipeline`` "writes every outcome to the run manifest" -- read
 literally, that is one entry per record, which for a corpus of millions
 would make the manifest itself violate NFR-01's O(batch) memory guarantee
@@ -73,7 +73,7 @@ here rather than omitted so the schema does not need a breaking change
 when that lands."""
 
 # Revision strings that name a moving target rather than an immutable point in
-# history. FR-P-05 (docs/02_PRD.md): model provenance must record an HF
+# history. FR-P-05 (the product requirements): model provenance must record an HF
 # revision SHA or a pinned API model version, "never a floating tag" -- this
 # is the enforced form of that requirement, not just a comment on the field.
 _FLOATING_TAGS = frozenset({"latest", "main", "master", "head", "stable"})

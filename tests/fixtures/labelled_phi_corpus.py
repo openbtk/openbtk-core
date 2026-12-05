@@ -1,7 +1,7 @@
 """Synthetic, labelled PHI corpus: ground-truth spans for de-identification
 accuracy regression (tests/accuracy/) and PHI-leak testing (tests/security/).
 
-docs/07_TEST_CHARTER.md section 4 names this fixture explicitly:
+the test charter section 4 names this fixture explicitly:
 ``labelled_phi_corpus`` -- "Templates with known ground-truth PHI spans."
 The roadmap calls this task "gating everything else" in M2: without ground
 truth, recognizer/engine accuracy is unmeasurable.
@@ -38,7 +38,7 @@ if TYPE_CHECKING:
 # Fixed, never randomised at collection time: tests/accuracy/'s F1 baseline
 # is checked into the repo against this exact corpus. Changing this seed is
 # equivalent to changing the corpus and requires re-baselining deliberately
-# (docs/07_TEST_CHARTER.md section 3.6: "Updating a baseline requires a PR
+# (the test charter section 3.6: "Updating a baseline requires a PR
 # that states why").
 DEFAULT_SEED: Final = 20260914
 DEFAULT_N_DOCUMENTS: Final = 25
@@ -76,7 +76,7 @@ class LabelledPHICorpus(BaseModel):
     @property
     def all_identifiers(self) -> list[str]:
         """Every planted PHI value across every document -- what a leak
-        test (docs/07_TEST_CHARTER.md section 3.5) searches a manifest,
+        test (the test charter section 3.5) searches a manifest,
         report, or log blob for."""
         return [span.value for doc in self.documents for span in doc.spans]
 

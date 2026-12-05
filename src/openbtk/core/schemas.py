@@ -6,7 +6,7 @@ the provenance pointer that ties a retrieved chunk back to its source record.
 Modality-specific schemas (``ClinicalTextRecord``, ``PatientRecord``, ...)
 live in their own modules and import from here, never the reverse.
 
-Every schema is frozen and rejects unknown fields (docs/09_CODING_STANDARDS.md
+Every schema is frozen and rejects unknown fields (the coding standards
 section 5): records are immutable, and a typo'd field is a construction error,
 not a silently dropped value.
 """
@@ -70,7 +70,7 @@ class GuardrailSeverity(StrEnum):
 class GuardrailResult(BaseModel):
     """The outcome of one ``BaseGuardrail.check()`` call.
 
-    A guardrail never raises on a failed check (docs/04_API_DESIGN.md section
+    A guardrail never raises on a failed check (the API design spec section
     3) -- it always returns one of these. Whether a ``BLOCK`` severity halts
     the pipeline is a policy decision made by the caller, not by the
     guardrail itself.
@@ -108,7 +108,7 @@ class LinkedEntity(BaseModel):
     """A clinical entity mention linked to one or more terminology codes.
 
     ``negated`` / ``uncertain`` / ``historical`` / ``subject`` carry the
-    ConText-style assertions (docs/11_GLOSSARY.md Part 4) that determine
+    ConText-style assertions (the glossary Part 4) that determine
     whether a mention should be treated as a present, first-person finding --
     getting these wrong inverts clinical meaning, so they are first-class
     fields rather than free-text metadata.
@@ -191,9 +191,9 @@ class SearchResult(BaseModel):
 class CodeSystem(StrEnum):
     """A clinical terminology or unit-of-measure system.
 
-    Named exactly per docs/11_GLOSSARY.md's "Naming Conventions Derived From
+    Named exactly per the glossary's "Naming Conventions Derived From
     This Glossary" section, which is authoritative for this enum. Note:
-    docs/05_DATA_MODALITY_SPEC.md's CodedEvent.system comment lists a
+    the data modality spec's CodedEvent.system comment lists a
     different set (SNOMED, ICD10, ICD10CM, RXNORM, LOINC, CPT -- both ICD10
     and ICD10CM, no UCUM). That is a documentation inconsistency to reconcile
     when the EHR module is built (M6), not a second source of truth -- the

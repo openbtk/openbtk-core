@@ -1,6 +1,6 @@
 """Anthropic LLM provider -- a thin adapter over the official ``anthropic`` SDK.
 
-Wraps, does not reinvent (docs/09_CODING_STANDARDS.md section 7). Two real
+Wraps, does not reinvent (the coding standards section 7). Two real
 shape differences from :class:`~openbtk.llms.openai.OpenAIProvider`, not
 copy-paste with names swapped:
 
@@ -52,7 +52,7 @@ class AnthropicProvider(BaseLLMProvider):
             as ``max_attempts``. Independent of the SDK's own internal
             retry setting (left at the SDK's default).
 
-    No I/O happens in ``__init__`` (docs/09_CODING_STANDARDS.md rule 11):
+    No I/O happens in ``__init__`` (the coding standards rule 11):
     the SDK client is constructed lazily, on first real call.
     """
 

@@ -1,5 +1,5 @@
 """``HL7v2Loader``: HL7 v2 message ingestion, streaming (FR-E-03,
-docs/05_DATA_MODALITY_SPEC.md section 2.2). Wraps ``hl7apy`` for parsing.
+the data modality spec section 2.2). Wraps ``hl7apy`` for parsing.
 
 HL7 v2 is a *message* format, not a *record* format: ``ADT^A01`` says a patient was
 admitted, ``ORU^R01`` carries results, ``RDE`` an order. This loader folds the messages

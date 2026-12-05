@@ -82,7 +82,7 @@ The six core dependencies keep their current lower bounds within a major;
 optional-extra ranges may widen freely and narrow only in a minor with a note.
 
 `openbtk.integrations.langchain` is stable *as an Openbtk API*, but it adapts to
-`langchain-core`, whose own changes are outside our control ([ADR-0001](https://github.com/openbtk/openbtk-core/blob/main/docs/adr/0001-langchain-interop-not-fork.md)):
+`langchain-core`, whose own changes are outside our control (ADR-0001):
 a LangChain release may require an adapter update in a minor.
 
 ## Reading manifests across versions

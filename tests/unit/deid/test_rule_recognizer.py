@@ -15,7 +15,7 @@ from openbtk.deid.schemas import PHICategory
 
 # Named separately (rather than inline in _CASES below) so each synthetic
 # value that matches tests/security/test_fixture_hygiene.py's scanner
-# patterns (docs/06_SECURITY_COMPLIANCE.md section 3.2) can carry its own
+# patterns (the security and compliance policy section 3.2) can carry its own
 # single-line "phi-fixture-ok" marker -- the scanner requires the marker on
 # the exact line containing the match.
 _SSN_VALUE = "123-45-6789"  # phi-fixture-ok

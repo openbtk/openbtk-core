@@ -1,6 +1,6 @@
 """Shared contract every registered BaseLoader implementation must satisfy.
 
-Parametrized over LOADER_REGISTRY.list_keys() (docs/07_TEST_CHARTER.md
+Parametrized over LOADER_REGISTRY.list_keys() (the test charter
 section 3.1): registering a loader anywhere automatically enrolls it here,
 with no opt-out. Beyond tests/contract/conftest.py's ReferenceLoader (whose
 ``InputT`` is ``Iterator[str]``), M3 added the first real modality

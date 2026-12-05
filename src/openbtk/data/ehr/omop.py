@@ -1,5 +1,5 @@
 """``OMOPLoader``: OMOP CDM v5.4 core tables, read as batched Parquet via
-pyarrow (docs/05_DATA_MODALITY_SPEC.md section 2.2).
+pyarrow (the data modality spec section 2.2).
 
 **Scope and real, disclosed trade-offs** (the same discipline as every other
 loader's own docstring in this project):
@@ -13,7 +13,7 @@ loader's own docstring in this project):
   an integer ``*_concept_id`` into the standard OHDSI vocabulary, which
   requires the (multi-gigabyte, separately licensed-ish) ``concept``
   table to resolve to a real ``(system, code)`` pair -- Openbtk does not
-  bundle it (docs/09_CODING_STANDARDS.md section 7; that resolution
+  bundle it (the coding standards section 7; that resolution
   belongs in ``openbtk.terminology``, unbuilt, M7). This loader reads the
   ``*_source_value`` column instead -- the original source-vocabulary
   code CDM ETL processes are required to preserve alongside the

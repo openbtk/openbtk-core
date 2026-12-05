@@ -1,28 +1,28 @@
 """Pipeline configuration: the declarative, data form of a pipeline.
 
 A ``PipelineConfig`` is what makes a pipeline reviewable, diffable and
-replayable (docs/01_VISION.md section 7.4): it is data, not code. This
+replayable (the vision spec section 7.4): it is data, not code. This
 module owns the schema and its loading/validation; the executor that
 actually runs a config-described pipeline lives in ``openbtk.pipelines``
 (a higher layer -- ``core`` does not execute anything).
 
-Scope note: docs/04_API_DESIGN.md section 6 shows ``PipelineConfig`` with a
+Scope note: the API design spec section 6 shows ``PipelineConfig`` with a
 ``provenance: ProvenanceConfig`` field and a ``guardrails: list[GuardrailConfig]``
 field, but neither ``ProvenanceConfig`` nor ``GuardrailConfig`` is defined
 anywhere in the docs beyond that one snippet. The only concrete evidence for
-their shape is docs/03_ARCHITECTURE.md section 7.3's worked YAML example,
+their shape is the architecture spec section 7.3's worked YAML example,
 which is what ``ProvenanceConfig`` and ``GuardrailConfig`` below are built
 from. Two things are worth flagging explicitly rather than silently
 resolving:
 
   * That YAML example shows a guardrail's ``at`` as a **list** of attachment
-    points (``[after:deid, after:chunk]``), while docs/04_API_DESIGN.md's
+    points (``[after:deid, after:chunk]``), while the API design spec's
     Python ``.guard()`` example shows a single string (``at="after:deid"``).
     Treated the YAML as authoritative here -- checking a guardrail at
     multiple pipeline points is the more general, sensible case, and a
     single string is trivially a list of one.
   * ``PipelineConfig.validate_registry()``'s described checks
-    (docs/03_ARCHITECTURE.md section 7.3) include "every params validates
+    (the architecture spec section 7.3) include "every params validates
     against that component's config model" and "stage types are
     compatible." Openbtk components take plain keyword arguments, not a
     single Pydantic config object per component (see core/registry.py's
@@ -71,13 +71,13 @@ def _interpolate_env_vars(value: Any) -> Any:
 
     Only string values are inspected; other types pass through unchanged.
     Applied once, at load time (``PipelineConfig.from_yaml``) -- per
-    docs/06_SECURITY_COMPLIANCE.md section 3.7, the resolved value is never
+    the security and compliance policy section 3.7, the resolved value is never
     written back into a serialised config. That guarantee is the caller's
     responsibility from this point on: a loaded ``PipelineConfig`` MAY hold
     real secret values in its ``params`` fields, exactly as a caller wrote
     ``${OPENAI_API_KEY}`` intending. Never log, print, or naively
     ``.model_dump()`` a loaded config without redacting keys that look like
-    credentials first (docs/06_SECURITY_COMPLIANCE.md section 3.7's
+    credentials first (the security and compliance policy section 3.7's
     ``key|token|secret|password|credential`` pattern) -- this module cannot
     enforce that at the type level, since by design it must actually hold
     the resolved value somewhere for the pipeline to use it.
@@ -139,7 +139,7 @@ class ProvenanceConfig(BaseModel):
     """Where and how this pipeline's run manifests are written.
 
     Minimal by design: the only field with any specification anywhere is
-    ``manifest_dir``, from docs/03_ARCHITECTURE.md section 7.3's worked
+    ``manifest_dir``, from the architecture spec section 7.3's worked
     example. Extend this when core/provenance.py's RunManifest (deferred --
     see that module's docstring) actually lands and more is known about
     what a pipeline run needs to configure.
@@ -211,7 +211,7 @@ class ValidationIssue(BaseModel):
     """One problem found by ``PipelineConfig.validate_registry()``.
 
     Not specified anywhere beyond a bare return-type reference
-    (docs/04_API_DESIGN.md section 6) -- designed from scratch, matching the
+    (the API design spec section 6) -- designed from scratch, matching the
     shape of every other result schema in this codebase (severity, message,
     plus enough context to locate the problem).
 
@@ -372,7 +372,7 @@ class PipelineConfig(BaseModel):
     def validate_registry(self) -> list[ValidationIssue]:
         """Check this config against the live component registries.
 
-        Does not instantiate anything or touch data (docs/03_ARCHITECTURE.md
+        Does not instantiate anything or touch data (the architecture spec
         section 7.3) -- every check here is a lookup or a graph property.
         See this module's docstring for which checks from that section are
         NOT yet implemented, and why.

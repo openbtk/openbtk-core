@@ -16,7 +16,7 @@ Usage -- instantiation (pipeline or user code):
         "loader.clinical_text.plain_text", encoding="utf-8"
     )
 
-Registry keys are public API (docs/04_API_DESIGN.md section 7): renaming one
+Registry keys are public API (the API design spec section 7): renaming one
 requires ``register_alias()`` plus a deprecation period of at least one minor
 version, never a silent rename.
 """
@@ -68,12 +68,12 @@ log = get_logger(__name__)
 T = TypeVar("T", bound=Component)
 
 # ---------------------------------------------------------------------------
-# Key grammar (docs/04_API_DESIGN.md section 1)
+# Key grammar (the API design spec section 1)
 # ---------------------------------------------------------------------------
 
 # NOTE: "finetuner" is a reserved category name in the grammar (present in
-# both docs/03_ARCHITECTURE.md section 4.2 and docs/04_API_DESIGN.md section
-# 1) but has no corresponding BaseFineTuner class -- docs/02_PRD.md's FR-C-03
+# both the architecture spec section 4.2 and the API design spec section
+# 1) but has no corresponding BaseFineTuner class -- the product requirements's FR-C-03
 # (the actual "these base classes must exist" requirement) does not list
 # fine-tuning among the required v1 base classes. Add "finetuner" here, and a
 # FINETUNER_REGISTRY below, only once a real BaseFineTuner exists to validate
@@ -96,7 +96,7 @@ _VALID_CATEGORIES = frozenset(
         # (ADR-0006) and its own RECOGNIZER_REGISTRY -- NOT one of the 12
         # global registries below, and deliberately not added to
         # _ALL_REGISTRIES/get_registry(): core must never import from
-        # openbtk.deid (layering, docs/03_ARCHITECTURE.md section 2), so the
+        # openbtk.deid (layering, the architecture spec section 2), so the
         # registry instance itself lives in openbtk.deid.recognizers.base,
         # constructed with this Registry class. Reserving the category
         # string here is the same pattern already used for "finetuner":
@@ -286,7 +286,7 @@ class Registry(Generic[T]):
     def get(self, key: str) -> type[T]:
         """Return the registered class for ``key``.
 
-        Triggers plugin discovery on first call (docs/04_API_DESIGN.md
+        Triggers plugin discovery on first call (the API design spec
         section 10) -- lookup methods are where "first registry access"
         actually happens; register() is what plugins themselves call, so
         triggering discovery there would be re-entrant.
@@ -318,7 +318,7 @@ class Registry(Generic[T]):
     ) -> T:
         """Instantiate the registered class for ``key`` with ``kwargs``.
 
-        Enforces ``sends_data_offsite`` (docs/06_SECURITY_COMPLIANCE.md
+        Enforces ``sends_data_offsite`` (the security and compliance policy
         section 3.3, FR-V-07) before construction, i.e. before any data can
         possibly be read: a class with ``sends_data_offsite = True`` refuses
         to construct unless ``policy.allow_offsite_providers`` is ``True``.

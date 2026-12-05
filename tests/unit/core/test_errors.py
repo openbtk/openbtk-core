@@ -75,7 +75,7 @@ def test_repr_includes_class_name_and_context() -> None:
 
 
 def test_chaining_preserves_the_original_exception() -> None:
-    """The coding standard (docs/09_CODING_STANDARDS.md section 8) requires
+    """The coding standard (the coding standards section 8) requires
     `raise X from e` everywhere -- verify the mechanism itself works as
     intended for our own hierarchy."""
     original = ValueError("root cause")

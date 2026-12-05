@@ -1,6 +1,6 @@
 """OpenAI LLM provider -- a thin adapter over the official ``openai`` SDK.
 
-Wraps, does not reinvent (docs/09_CODING_STANDARDS.md section 7): all the
+Wraps, does not reinvent (the coding standards section 7): all the
 real work -- HTTP, auth, SSE streaming -- is the SDK's. This module's own
 job is translating the SDK's request/response/exception shapes to
 Openbtk's (``Message``/``LLMResponse``/``TokenUsage``, and the
@@ -56,7 +56,7 @@ class OpenAIProvider(BaseLLMProvider):
             as ``max_attempts`` for rate-limit retries. Independent of the
             SDK's own internal retry setting (left at the SDK's default).
 
-    No I/O happens in ``__init__`` (docs/09_CODING_STANDARDS.md rule 11):
+    No I/O happens in ``__init__`` (the coding standards rule 11):
     the SDK client is constructed lazily, on first real call.
     """
 

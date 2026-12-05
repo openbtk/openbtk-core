@@ -1,18 +1,18 @@
 """``BundledMinimalBackend``: a small, permissively-licensed terminology
 subset shipped with the package, working fully offline with zero network
-calls and zero API key (docs/03_ARCHITECTURE.md section 8.2).
+calls and zero API key (the architecture spec section 8.2).
 
 **ICD-10-CM only, deliberately.** ICD-10-CM is produced by the U.S. CDC/
 NCHS and, as a U.S. government work, is public domain domestically (17
 U.S.C. section 105) -- safe to bundle. SNOMED CT is NOT bundled: its
 content (concept ids and descriptions) is restricted, licensed vocabulary
-(SNOMED International/IHTSDO), and docs/03_ARCHITECTURE.md section 8.2 is
+(SNOMED International/IHTSDO), and the architecture spec section 8.2 is
 explicit that this project "never bundles restricted vocabularies." LOINC
 is also NOT bundled: Regenstrief's LOINC is free to use but redistribution
 requires accepting LOINC's own license terms, which this project cannot
 attest to on a user's behalf. This is the same "wrap, don't reinvent, and
 never fake a license you don't have" discipline already applied to
-``openbtk.deid`` (docs/09_CODING_STANDARDS.md section 7).
+``openbtk.deid`` (the coding standards section 7).
 
 **Every code below was verified directly** against the real NLM Clinical
 Table Search Service (``https://clinicaltables.nlm.nih.gov/api/icd10cm/v3/search``,

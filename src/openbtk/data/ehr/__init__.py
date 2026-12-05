@@ -1,5 +1,5 @@
 """EHR / EMR: FHIR, OMOP and HL7 v2 loaders, temporal normalisation, cohort building.
-See docs/05_DATA_MODALITY_SPEC.md section 2.
+See the data modality spec section 2.
 
 ``PatientTimelineSerializer`` (task 6.5) is NOT re-exported here -- it lives
 in ``openbtk.pipelines`` instead, since it is a cross-modal converter that

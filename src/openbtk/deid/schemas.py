@@ -1,12 +1,12 @@
 """De-identification schemas: what a detection is, and what a run reports.
 
-docs/04_API_DESIGN.md section 5 is authoritative for the public shape.
+the API design spec section 5 is authoritative for the public shape.
 ADR-0006 is authoritative for the *design decisions* behind it -- read that
 first if you're extending this module, not just this docstring.
 
 **``Detection`` deliberately omits the detected text.** A report containing
 the PHI it found would itself be a PHI document, defeating its own purpose
-(docs/06_SECURITY_COMPLIANCE.md section 3.8, T8). Every schema in this
+(the security and compliance policy section 3.8, T8). Every schema in this
 module is safe to archive, log (at INFO, not DEBUG-with-payload), forward to
 a privacy officer, or attach to a run manifest, by construction -- there is
 no field anywhere here that can hold document content.
@@ -80,13 +80,13 @@ class DeidMode(StrEnum):
 class DeidStatus(StrEnum):
     """What state a record's PHI is in -- lives here, not in any one
     modality's own schemas module, because both ``clinical_text`` and
-    ``ehr`` need it (docs/05_DATA_MODALITY_SPEC.md sections 1.1 and 2.1)
-    and the layering rule (docs/03_ARCHITECTURE.md section 2) keeps the two
+    ``ehr`` need it (the data modality spec sections 1.1 and 2.1)
+    and the layering rule (the architecture spec section 2) keeps the two
     modalities independent of each other -- a shared concept belongs in a
     module both already depend on downward, not in either one's own
     package.
 
-    Making PHI state part of the type (docs/05_DATA_MODALITY_SPEC.md
+    Making PHI state part of the type (the data modality spec
     section 1.1) is cheap and prevents a whole class of accident: a
     pipeline step can refuse to send a ``RAW`` record to an off-site
     provider by checking one field, rather than trusting that de-id
@@ -135,7 +135,7 @@ class Detection(BaseModel):
 class RiskEstimate(BaseModel):
     """A coarse, explainable residual-risk judgement for one document.
 
-    Not specified beyond a bare type reference in docs/04_API_DESIGN.md
+    Not specified beyond a bare type reference in the API design spec
     section 5 -- designed from scratch. Deliberately a bounded category plus
     a human-readable reason rather than a numeric score: a privacy officer
     reading a ``DeidReport`` needs "why", and a single float invites false

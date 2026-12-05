@@ -1,4 +1,4 @@
-"""Regression test for T3 (docs/06_SECURITY_COMPLIANCE.md section 1, "PHI
+"""Regression test for T3 (the security and compliance policy section 1, "PHI
 sent to a third-party API"), closed by ``Registry.create``'s
 ``sends_data_offsite`` enforcement (openbtk/core/registry.py, FR-V-07).
 
@@ -43,7 +43,7 @@ _LOCAL_ONLY_KEY = "embedding.general.local_probe"
 
 
 class _FakeOffsiteEmbeddingProvider(BaseEmbeddingProvider):
-    """Stands in for OpenAIEmbedding (docs/06_SECURITY_COMPLIANCE.md
+    """Stands in for OpenAIEmbedding (the security and compliance policy
     section 3.3's own example of a provider with sends_data_offsite=True).
     embed() is never actually exercised by these tests -- construction
     itself is the operation being policy-gated."""

@@ -1,6 +1,6 @@
 """Unit and property tests for openbtk.deid.consistency.ConsistencyStore.
 
-docs/07_TEST_CHARTER.md section 3.4 names this as one of the properties
+the test charter section 3.4 names this as one of the properties
 stronger than any example: "same (patient, type, value) -> same surrogate,
 always." TestSurrogateConsistencyProperty is that property test, run via
 Hypothesis rather than a handful of examples.
@@ -222,7 +222,7 @@ class TestKeyedCrossRunConsistency:
 
 
 class TestSurrogateConsistencyProperty:
-    """docs/07_TEST_CHARTER.md section 3.4: same (patient, type, value) ->
+    """the test charter section 3.4: same (patient, type, value) ->
     same surrogate, always -- checked via Hypothesis rather than examples."""
 
     @given(

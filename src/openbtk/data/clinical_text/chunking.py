@@ -1,5 +1,5 @@
 """``SectionAwareChunker`` and ``FixedTokenChunker``
-(docs/05_DATA_MODALITY_SPEC.md section 1.3): "Generic chunkers destroy
+(the data modality spec section 1.3): "Generic chunkers destroy
 clinical meaning. Splitting mid-way through 'Assessment and Plan' separates
 a diagnosis from its treatment." This is genuinely net-new logic, not a
 wrapped library -- the spec calls it "the part that matters."
