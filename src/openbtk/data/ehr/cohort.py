@@ -16,8 +16,8 @@ an implicit per-patient "index date" (the date some qualifying event first
 occurred). That concept is real in cohort epidemiology, but the spec never
 defines how the index date itself is chosen (first qualifying condition?
 first encounter? something else?), and inventing an answer here would be
-exactly the kind of unverified, unbenchmarked design decision CLAUDE.md
-rule 14 exists to prevent. This module ships the composable
+exactly the kind of unverified, unbenchmarked design decision the
+no-claim-without-a-benchmark rule exists to prevent. This module ships the composable
 ``include()``/``exclude()`` builder plus four real, unambiguous predicate
 factories (``has_condition``, ``has_medication``, ``has_procedure``,
 ``age_between``) instead -- genuinely useful and fully tested, without

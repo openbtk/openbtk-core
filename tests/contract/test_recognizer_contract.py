@@ -1,5 +1,5 @@
 """Shared contract every registered BaseRecognizer implementation must
-satisfy (ADR-0006, CLAUDE.md rule 12 -- no exemptions).
+satisfy (ADR-0006, the no-exemptions rule).
 
 Parametrized over RECOGNIZER_REGISTRY.list_keys(): registering a recognizer
 anywhere automatically enrolls it here. At M2, that means

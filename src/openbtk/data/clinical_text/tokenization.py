@@ -5,7 +5,7 @@ drug names, measurements), so a chunker trusting an approximate count can
 silently produce chunks that overflow the target model's context window.
 Real counting needs the tokenizer of the target embedding model, via
 HuggingFace ``transformers``, lazily loaded -- never in ``__init__``
-(CLAUDE.md rule 11), only inside ``count_tokens_exact`` on first use.
+(the no-I/O-in-constructors rule), only inside ``count_tokens_exact`` on first use.
 
 **Both modes are fully real; which one is a caller's *default* is a
 separate decision.** The spec's own wording -- "the approximation is

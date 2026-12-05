@@ -11,7 +11,7 @@ third-party libraries.
 
 Each preset's ``revision`` is a real commit SHA, fetched directly from the
 HuggingFace Hub API (``GET /api/models/<id>``) at the time this module was
-written -- not fabricated (CLAUDE.md rule 14: no claim without a
+written -- not fabricated (project rule: no claim without a
 benchmark, extended here to "no identifier without a verified source").
 Re-verify and update these if a preset ever needs to move to a newer
 revision; they do not track a model's "latest" automatically by design

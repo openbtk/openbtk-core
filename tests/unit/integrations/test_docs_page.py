@@ -1,5 +1,5 @@
 """Every python block on mkdocs/langchain.md is executed, in order, in one
-namespace -- the page may not show code that does not run (CLAUDE.md: "every
+namespace -- the page may not show code that does not run (project rule: "every
 code block tested")."""
 
 from __future__ import annotations

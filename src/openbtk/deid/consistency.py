@@ -17,7 +17,7 @@ user of this library forever, so anyone could pre-compute a rainbow table
 of common names and de-anonymise a leaked store. A per-store, per-key HMAC
 makes that infeasible without the key.
 
-**Persistence is the caller's job, not this class's** (CLAUDE.md rule 11:
+**Persistence is the caller's job, not this class's** (the no-I/O-in-constructors rule:
 constructors do no I/O). ``state`` exposes the current digest -> surrogate
 mapping for a caller to serialise however it likes; pass the same ``key``
 and a previously-saved ``initial_state`` back in to resume cross-run

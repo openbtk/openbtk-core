@@ -283,7 +283,7 @@ An internal review is not an independent audit, and the page says so.
 - **The public API is frozen and enforced.** Public API is what the API reference
   documents. `tests/api/` snapshots its signatures, pydantic fields, the top-level
   `__all__`, the CLI, the manifest schema versions and every registry key, so a
-  removed or changed name fails CI. (CLAUDE.md rule 6 already claimed a key
+  removed or changed name fails CI. (The permanent-keys rule already claimed a key
   snapshot; none existed until now.) Added: `mkdocs/stability.md` (what is public,
   what is breaking, the deprecation rules), and the API reference now covers the
   registry, all 13 base classes, shared schemas, configuration, provenance, logging,

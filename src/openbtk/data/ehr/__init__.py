@@ -12,7 +12,7 @@ Submodules are imported here (registering every component as a side effect)
 for the same reason ``openbtk.data.clinical_text`` does: none of them need
 their optional dependency (``fhir.resources``, ``pyarrow``) merely to be
 *defined* -- only ``require()`` inside ``.load()`` does, resolved lazily on
-first real use (CLAUDE.md rule 5).
+first real use (the lazy-import rule).
 """
 
 from __future__ import annotations

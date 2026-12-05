@@ -12,7 +12,8 @@ one call (docs/04_API_DESIGN.md section 5, ADR-0006).
 (docs/04_API_DESIGN.md section 5 names the three levels; nothing anywhere
 specifies the actual thresholds). The mapping below
 (``_RECALL_BIAS_THRESHOLDS``) is a documented, reasonable-sounding default,
-**not a benchmarked or tuned value** -- CLAUDE.md rule 14 forbids treating
+**not a benchmarked or tuned value** -- the no-claim-without-a-benchmark rule forbids
+treating
 it as one. Recalibrating it against real per-category F1 data is exactly
 what ``tests/accuracy/`` (task 2.10) and a future i2b2/n2c2 harness are for.
 

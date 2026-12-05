@@ -10,7 +10,8 @@ already handles -- a preset pins the right ``model``/``revision``/
 Every ``model``, ``revision`` and ``dimension`` below was verified
 directly against the HuggingFace Hub (``GET /api/models/<id>`` for the
 commit SHA, and that model's own ``config.json`` for ``hidden_size``) at
-the time this module was written, not fabricated (CLAUDE.md rule 14).
+the time this module was written, not fabricated (the no-claim-without-a-benchmark
+rule).
 Two things worth knowing about the values themselves:
 
 * **PubMedBERT was renamed.** ``microsoft/BiomedNLP-PubMedBERT-base-

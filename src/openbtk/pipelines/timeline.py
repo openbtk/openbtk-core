@@ -25,7 +25,7 @@ changes a record's type mid-chain, which is the entire reason that class
 has one type parameter, not two. A converter whose entire purpose is to
 turn a ``PatientRecord`` into a ``ClinicalTextRecord`` genuinely does not
 fit that contract, and forcing it in would be exactly the "edit core to
-make one modality fit" CLAUDE.md rule 8 exists to stop.
+make one modality fit" the modality-fit rule exists to stop.
 ``PatientTimelineSerializer`` is instead a plain class with a
 ``serialize()`` method, the same treatment docs/05_DATA_MODALITY_SPEC.md's
 own component table gives ``CohortBuilder`` (task 6.6) for an analogous

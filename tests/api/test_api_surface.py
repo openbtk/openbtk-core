@@ -2,7 +2,7 @@
 
 Three things are frozen and compared against checked-in snapshots:
 
-* the **registry keys** -- "keys are permanent" (CLAUDE.md rule 6);
+* the **registry keys** -- "keys are permanent" (the permanent-keys rule);
 * the **public API surface** -- everything the API reference documents
   (signatures, pydantic fields, enum members, public methods);
 * the **command line** and the manifest **schema versions**.

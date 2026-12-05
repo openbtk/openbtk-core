@@ -8,7 +8,7 @@ compose correctly when driven through the real ``Pipeline``.
 
 docs/03_ARCHITECTURE.md section 7.3's own worked pipeline continues past
 chunk to embed/index -- neither has a real implementation in this
-repository yet (CLAUDE.md's scope gate and the plain absence of any
+repository yet (the project's scope gate and the plain absence of any
 concrete `embedding`/`vectorstore` component), so this integration test
 stops exactly where M3's own exit criteria stops: chunk.
 
@@ -72,7 +72,7 @@ _NOTES = [
     ),
 ]
 """Three synthetic notes with fake, hand-typed PHI-shaped values (SSN,
-email, MRN) -- never real patient data (CLAUDE.md rule 3). SSN/MRN/email
+email, MRN) -- never real patient data (the no-real-PHI rule). SSN/MRN/email
 are covered by RuleRecognizer's own patterns (openbtk.deid.recognizers.rule),
 so the default ("rule",) recognizer set genuinely detects and transforms
 them without needing the NER extra."""

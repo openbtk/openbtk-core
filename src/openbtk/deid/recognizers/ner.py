@@ -19,11 +19,12 @@ assumed: see ``tests/accuracy/`` for what it actually achieves.
 
 **Confidence is a fixed, documented estimate, not a calibrated one.**
 spaCy's small pipeline exposes no native per-entity confidence score
-without pipeline surgery this milestone does not attempt. CLAUDE.md rule
-14 forbids treating a made-up number as a benchmarked one, so
+without pipeline surgery this milestone does not attempt. The
+no-claim-without-a-benchmark
+rule forbids treating a made-up number as a benchmarked one, so
 ``_CONFIDENCE`` is labelled for exactly what it is.
 
-**Lazy, per CLAUDE.md rules 5 and 11.** ``spacy`` is an optional
+**Lazy, per the lazy-import and no-I/O-in-constructors rules.** ``spacy`` is an optional
 dependency (``pip install openbtk[text]``); importing this module needs
 none of it (the ``require()`` call happens inside ``_get_model()``, not at
 module scope). The model itself loads once, on the first ``detect()``
@@ -74,7 +75,7 @@ _model_cache: Language | None = None
 
 def _get_model() -> Language:
     """Lazily load and cache the spaCy pipeline. Not called from
-    ``__init__`` -- CLAUDE.md rule 11: constructors do no I/O."""
+    ``__init__`` -- project rule: constructors do no I/O."""
     global _model_cache
     if _model_cache is None:
         spacy = require("spacy", extra="text")

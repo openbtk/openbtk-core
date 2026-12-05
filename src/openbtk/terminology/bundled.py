@@ -17,8 +17,9 @@ never fake a license you don't have" discipline already applied to
 **Every code below was verified directly** against the real NLM Clinical
 Table Search Service (``https://clinicaltables.nlm.nih.gov/api/icd10cm/v3/search``,
 a free, public, no-API-key NIH/NLM service) at the time this module was
-written -- not recalled from training data and not invented (CLAUDE.md rule
-14, extended to "no code without a verified source" the same way M5
+written -- not recalled from training data and not invented (the
+no-claim-without-a-benchmark
+rule, extended to "no code without a verified source" the same way M5
 extended it to model identifiers). This is a small, illustrative,
 representative subset spanning common conditions across many ICD-10-CM
 chapters -- not remotely exhaustive, and not a substitute for a real

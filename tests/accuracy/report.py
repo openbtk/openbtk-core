@@ -1,5 +1,5 @@
 """Print the de-identification benchmark table published in
-``mkdocs/benchmarks.md`` (CLAUDE.md rule 14: no number without a harness).
+``mkdocs/benchmarks.md`` (project rule: no number without a harness).
 
 Run from the repository root::
 

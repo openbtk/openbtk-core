@@ -10,7 +10,7 @@ and every other category registry are empty until ``tests/contract`` itself
 populates them. Without something registered, every parametrized contract
 class would silently collect zero test cases and report as "passed" --
 exactly the looks-done-but-isn't failure this whole project exists to avoid
-(CLAUDE.md's "v1 Failure" section).
+(the earlier failed attempt described in CONTRIBUTING.md).
 
 So this module registers one minimal, genuinely-correct REFERENCE
 implementation per base class, under the ``general`` scope, before any
@@ -96,7 +96,7 @@ if os.environ.get("OPENBTK_SLOW_TESTS") == "1":
     # too late to be seen by this module's own parametrize evaluation).
     # Importing it here, gated on the same env var
     # tests/conftest.py's slow-test skip uses, is what makes "no
-    # exemptions" (CLAUDE.md rule 12) actually true for a model-backed
+    # exemptions" (the no-exemptions rule) actually true for a model-backed
     # recognizer once a developer opts in, rather than only true by
     # accident of directory naming.
     from openbtk.deid.recognizers import ner as _ner  # noqa: F401

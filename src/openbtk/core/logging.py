@@ -110,7 +110,7 @@ def _hash_identifier(value: Any) -> str:
     """Hash an identifier for safe correlation in logs.
 
     A backstop, not the primary protection: the actual contract
-    (CLAUDE.md rule 3) is that callers pass an already-hashed or
+    (the no-real-PHI rule) is that callers pass an already-hashed or
     pseudonymous record_id/patient_id. This is a plain SHA-256 prefix, not a
     keyed HMAC -- deliberately simpler than deid's ConsistencyStore, which
     uses a real HMAC key because it must be resistant to targeted
