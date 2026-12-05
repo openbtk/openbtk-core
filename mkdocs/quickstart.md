@@ -1,3 +1,7 @@
+---
+description: "Install openbtk with pip and run a first biomedical AI pipeline: load notes, de-identify PHI, segment and chunk, and get a provenance record for the run."
+---
+
 # Quick start
 
 ## Installing

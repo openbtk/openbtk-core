@@ -1,3 +1,7 @@
+---
+description: "PHI de-identification in Python with openbtk: detect HIPAA Safe Harbor identifiers, redact, tag, hash or replace them, and audit every change."
+---
+
 # De-identification
 
 `DeidEngine` finds protected health information (PHI) in text, transforms it,

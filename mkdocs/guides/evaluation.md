@@ -1,3 +1,7 @@
+---
+description: "Evaluate biomedical AI pipelines with openbtk: de-identification accuracy, retrieval quality, clinical question answering and groundedness of generated text."
+---
+
 # Evaluation
 
 Openbtk ships harnesses, not scores. Every number this project publishes comes

@@ -1,3 +1,7 @@
+---
+description: "The openbtk command line: list components, validate and run clinical data pipelines, de-identify a corpus, replay a run manifest, with JSON output."
+---
+
 # Command line
 
 `pip install openbtk` installs an `openbtk` command (also `python -m openbtk`).

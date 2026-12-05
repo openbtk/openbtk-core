@@ -1,3 +1,7 @@
+---
+description: "Medical terminology with openbtk: validate ICD-10-CM and other codes, match free-text clinical terms to concepts, and cache lookups for offline use."
+---
+
 # Terminology
 
 Clinical text says "CBC", "HTN" or "hypertenson"; the codes downstream want `58410-2`,

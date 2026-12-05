@@ -15,19 +15,28 @@ license-files = ["LICENSE"]
 requires-python = ">=3.11"
 authors = [{ name = "Prashant Mulay" }]
 keywords = [
-    "biomedical", "healthcare", "clinical-nlp", "de-identification",
-    "phi", "ehr", "fhir", "omop", "llm", "rag", "hipaa",
+    "biomedical", "biomedical-ai", "healthcare", "clinical-ai", "medical-ai", "healthcare-ai",
+    "clinical-nlp", "medical-nlp", "biomedical-nlp", "nlp",
+    "de-identification", "deidentification", "phi", "phi-redaction", "pii",
+    "pseudonymization", "hipaa", "ehr", "emr", "fhir", "fhir-r4", "hl7",
+    "hl7v2", "omop", "omop-cdm", "clinical-notes", "mimic", "llm", "rag",
+    "retrieval-augmented-generation", "guardrails", "llm-guardrails",
+    "provenance", "audit", "data-lineage", "langchain", "langgraph",
 ]
 classifiers = [
     "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
     "Intended Audience :: Healthcare Industry",
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Topic :: Scientific/Engineering :: Medical Science Apps.",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Text Processing :: Linguistic",
     "Typing :: Typed",
 ]
 
@@ -148,10 +157,11 @@ docs = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/openbtk/openbtk-core"
+Homepage = "https://www.openbtk.ai/"
 Repository = "https://github.com/openbtk/openbtk-core"
 Issues = "https://github.com/openbtk/openbtk-core/issues"
 Documentation = "https://www.openbtk.ai/openbtk-core/"
+Changelog = "https://github.com/openbtk/openbtk-core/blob/main/CHANGELOG.md"
 
 [project.entry-points."openbtk.providers"]
 # Third-party packages register components here in their own pyproject.toml.

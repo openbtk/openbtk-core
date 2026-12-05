@@ -33,6 +33,14 @@ every pipeline execution emits automatically. It runs on your laptop or behind
 your firewall, works with any LLM provider, and streams corpora far larger
 than memory.
 
+In short, `openbtk` is an open-source **Python library for biomedical AI and
+clinical NLP**: PHI de-identification (HIPAA Safe Harbor identifiers),
+clinical note processing, EHR ingestion from **FHIR R4, HL7 v2 and OMOP CDM**,
+retrieval-augmented generation (**RAG**) with source attribution, **LLM
+guardrails** for healthcare, and a provenance record for every pipeline run.
+It works with OpenAI, Anthropic, local Hugging Face models and any
+OpenAI-compatible endpoint, and plugs into LangChain and LangGraph.
+
 ---
 
 > ## Status: v0.7 — pre-1.0, real, and honestly scoped
