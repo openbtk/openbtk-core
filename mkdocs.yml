@@ -68,6 +68,13 @@ nav:
 # a suppression here: write the example as `... == ["a", "b"]` with output `True`.
 plugins:
   - search
+  # Versioned docs (mike). Each release is published as its own version with
+  # the "latest" alias; main is published as "dev". canonical_version points
+  # every page's canonical link and the sitemap at /latest/, so search engines
+  # index one copy of each page rather than one per version.
+  - mike:
+      alias_type: copy
+      canonical_version: latest
   - mkdocstrings:
       handlers:
         python:

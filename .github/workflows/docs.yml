@@ -3,12 +3,20 @@ name: Docs
 on:
   push:
     branches: [main]
+    # A release tag (v0.7.2) publishes that release's docs as "0.7" + "latest".
+    # Path filters are not evaluated for tag pushes, so every tag deploys.
+    tags: ["v*"]
     paths:
       - "mkdocs.yml"
       - "mkdocs/**"
       - "src/**"
       - ".github/workflows/docs.yml"
   workflow_dispatch:
+    inputs:
+      release:
+        description: "Publish this checkout as a release version, e.g. 0.7 (leave empty for dev)"
+        required: false
+        default: ""
 
 concurrency:
   group: docs-${{ github.ref }}
@@ -48,10 +56,37 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-      # No tagged release exists yet (v0.1.0 is still pending, task 4.6) --
-      # deployed under a "dev" version, not aliased to "latest", so the
-      # site never implies a stable release that hasn't shipped.
-      - name: Deploy docs (dev)
-        run: mike deploy --push --update-aliases dev
-      - name: Make dev the default version shown at the site root
-        run: mike set-default --push dev
+      # Which version to publish:
+      #   - a v* tag, or a manual run with "release" set: that release as X.Y,
+      #     aliased "latest", which becomes the default at the site root;
+      #   - a push to main: "dev". dev only becomes the default while no
+      #     release has been published yet.
+      - name: Work out the docs version
+        id: v
+        env:
+          REF_TYPE: ${{ github.ref_type }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_RELEASE: ${{ inputs.release }}
+        run: |
+          if [ -n "$INPUT_RELEASE" ]; then
+            echo "version=$INPUT_RELEASE" >> "$GITHUB_OUTPUT"
+          elif [ "$REF_TYPE" = "tag" ]; then
+            v="${REF_NAME#v}"
+            echo "version=$(echo "$v" | cut -d. -f1,2)" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=dev" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Deploy release docs (X.Y + latest)
+        if: steps.v.outputs.version != 'dev'
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          mike deploy --push --update-aliases "$VERSION" latest
+          mike set-default --push latest
+      - name: Deploy dev docs
+        if: steps.v.outputs.version == 'dev'
+        run: |
+          mike deploy --push dev
+          if ! mike list --json | python -c "import json,sys; sys.exit(0 if any('latest' in v['aliases'] for v in json.load(sys.stdin)) else 1)"; then
+            mike set-default --push dev
+          fi
