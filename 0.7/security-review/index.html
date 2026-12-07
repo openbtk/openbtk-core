@@ -1,0 +1,1675 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="openbtk is an open-source Python library for biomedical AI and clinical NLP: PHI de-identification, FHIR R4, HL7 v2 and OMOP CDM ingestion, clinical RAG with source attribution, LLM guardrails and a provenance record for every run.">
+      
+      
+      
+        <link rel="canonical" href="https://www.openbtk.ai/openbtk-core/latest/security-review/">
+      
+      
+        <link rel="prev" href="../stability/">
+      
+      
+        <link rel="next" href="../api/core/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+    
+    
+      
+        <title>Security review - Openbtk</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#security-review" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Openbtk" class="md-header__button md-logo" aria-label="Openbtk" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Openbtk
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Security review
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/openbtk/openbtk-core" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    openbtk/openbtk-core
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Openbtk" class="md-nav__button md-logo" aria-label="Openbtk" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Openbtk
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/openbtk/openbtk-core" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    openbtk/openbtk-core
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/clinical-text/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clinical text
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/deidentification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    De-identification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/ehr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EHR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/guardrails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guardrails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/retrieval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retrieval
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/terminology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terminology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command line
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../langchain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LangChain & LangGraph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stability policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security review
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security review
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Findings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Findings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#s-1-the-umls-api-key-in-tracebacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S-1: the UMLS API key in tracebacks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s-2-and-s-4-quadratic-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S-2 and S-4: quadratic patterns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s-3-an-unpinned-model-download" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S-3: an unpinned model download
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s-5-a-leak-the-timing-work-turned-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S-5: a leak the timing work turned up
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s-6-build-and-release-supply-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S-6: build and release supply chain
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checked-no-issue-found" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checked, no issue found
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kept-honest-by-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kept honest by CI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-review-did-not-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this review did not do
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#repeating-this-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repeating this review
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/deid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    De-identification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/clinical_text/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clinical text
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/ehr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EHR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/pipelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pipelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/retrieval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retrieval
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/guardrails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guardrails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/terminology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terminology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/eval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/integrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LangChain adapter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#findings" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Findings
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Findings">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#s-1-the-umls-api-key-in-tracebacks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S-1: the UMLS API key in tracebacks
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s-2-and-s-4-quadratic-patterns" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S-2 and S-4: quadratic patterns
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s-3-an-unpinned-model-download" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S-3: an unpinned model download
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s-5-a-leak-the-timing-work-turned-up" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S-5: a leak the timing work turned up
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#s-6-build-and-release-supply-chain" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        S-6: build and release supply chain
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#checked-no-issue-found" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Checked, no issue found
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#kept-honest-by-ci" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Kept honest by CI
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#what-this-review-did-not-do" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        What this review did not do
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#repeating-this-review" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Repeating this review
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="security-review">Security review<a class="headerlink" href="#security-review" title="Permanent link">&para;</a></h1>
+<p>An <strong>internal</strong> review of Openbtk's own code and build, done for the 1.0 milestone
+(M11, task 11.2) by the maintainers' tooling and reading of the source. It is <strong>not</strong> an
+independent audit or a penetration test, and this page does not claim to be one; see
+<a href="#what-this-review-did-not-do">what this review did not do</a>. To report a
+vulnerability, use <a href="https://github.com/openbtk/openbtk-core/blob/main/SECURITY.md">SECURITY.md</a>.</p>
+<p>Openbtk handles protected health information, so the questions asked were the ones
+that matter for it: can PHI or a credential reach a log, an error, a manifest or a
+cache; can untrusted input stall or crash a worker; and what does installing and
+releasing the package trust.</p>
+<h2 id="findings">Findings<a class="headerlink" href="#findings" title="Permanent link">&para;</a></h2>
+<p>Six findings, all fixed on the branch this page ships on. Each has a test that fails
+without the fix.</p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Finding</th>
+<th>Impact</th>
+<th>Present in</th>
+<th>Fixed by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S-1</td>
+<td>The UMLS API key was printed in tracebacks</td>
+<td>Credential disclosure</td>
+<td>0.5.0</td>
+<td>Chained error is now the exception type and HTTP status only</td>
+</tr>
+<tr>
+<td>S-2</td>
+<td>Email pattern was quadratic in the input length</td>
+<td>Availability</td>
+<td>every release since 0.1.0rc1</td>
+<td>Match may only start where a run of local-part characters starts</td>
+</tr>
+<tr>
+<td>S-3</td>
+<td>The exact tokenizer was downloaded from a moving Hub branch</td>
+<td>Supply chain</td>
+<td>every release since 0.1.0rc1</td>
+<td>Default model pinned to a commit; other models warn until pinned</td>
+</tr>
+<tr>
+<td>S-4</td>
+<td>Two more quadratic patterns: the QA answer parser and the sentence splitter</td>
+<td>Availability</td>
+<td>splitter: every release since 0.1.0rc1; QA parser: 0.7.0 (the tagged 0.6.0 that introduced it was never published)</td>
+<td>Unambiguous pattern; backwards scan</td>
+</tr>
+<tr>
+<td>S-5</td>
+<td>Emails on multi-label domains were only partly redacted</td>
+<td>PHI left in output</td>
+<td>every release since 0.1.0rc1</td>
+<td>Domain accepts dot-separated labels</td>
+</tr>
+<tr>
+<td>S-6</td>
+<td>CI and release actions were pinned by mutable tag</td>
+<td>Supply chain</td>
+<td>all</td>
+<td>Pinned to commit SHAs, updated by Dependabot</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s-1-the-umls-api-key-in-tracebacks">S-1: the UMLS API key in tracebacks<a class="headerlink" href="#s-1-the-umls-api-key-in-tracebacks" title="Permanent link">&para;</a></h3>
+<p>UMLS takes its key as a <strong>query parameter</strong>. <code>httpx</code> puts the full request URL in the
+text of its errors, and the backend chained the original error (<code>raise ... from e</code>),
+so any traceback that reached a log, a CI console or a crash reporter contained
+<code>apiKey=...</code>. The raised <code>TerminologyError</code> itself never carried it, which is why the
+existing "no PHI in errors" tests did not catch it.</p>
+<p>The chained cause is now a fresh exception naming only the error type and HTTP
+status. <strong>If you used <code>terminology.general.umls</code> with 0.5.0 and its tracebacks were
+logged anywhere shared, rotate the key.</strong> The OpenAI-compatible provider sends its key
+in a header and its errors carry the URL only; that path was checked and needs no
+change.</p>
+<h3 id="s-2-and-s-4-quadratic-patterns">S-2 and S-4: quadratic patterns<a class="headerlink" href="#s-2-and-s-4-quadratic-patterns" title="Permanent link">&para;</a></h3>
+<p>A regular expression whose running time grows with the <em>square</em> of the input turns one
+crafted document into a stalled worker. Found by timing every pattern that reads
+document or model text against adversarial input (long runs of <code>a.</code>, <code>a-</code>, digits,
+spaces, <code>@</code>, and so on) at doubling sizes.</p>
+<ul>
+<li>The <strong>email</strong> pattern started a fresh scan at every word boundary, so <code>a.a.a.a...</code>
+  rescanned the rest of the run each time, so each doubling of the input roughly
+  quadrupled the time (reproduce it by running the old pattern,
+  <code>\b[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}\b</code>, on <code>"a." * n</code>). Every
+  rule-based de-identification call was exposed to it. The <code>SN-</code> and <code>MRN-</code> shapes
+  triggered it too.</li>
+<li>The QA <strong>answer parser</strong> (<code>\s*(?:is|:)?\s*</code>) had two adjacent whitespace groups that
+  a run of spaces could be split between in quadratic ways; it parses <em>model output</em>.</li>
+<li>The <strong>sentence splitter</strong> re-ran a search over a slice that kept growing across a
+  run of abbreviations (<code>Dr. Dr. Dr. ...</code>), and rescanned a long word from every
+  position.</li>
+</ul>
+<p>A length cap would have fixed the email time but matched only the <em>tail</em> of a long
+address and left its head un-redacted, which is worse than being slow. The fix
+instead anchors where a match may start, so every address is still matched whole
+(pinned by a test). <code>tests/security/test_redos.py</code> feeds each pattern adversarial
+input at 100 kB and requires a result within 3 seconds, which linear code beats by two
+orders of magnitude and the old code missed by a wide margin.</p>
+<h3 id="s-3-an-unpinned-model-download">S-3: an unpinned model download<a class="headerlink" href="#s-3-an-unpinned-model-download" title="Permanent link">&para;</a></h3>
+<p><code>count_tokens_exact</code> loaded a Hugging Face tokenizer by name, which follows the
+repository's default branch: whoever controls that repository could change what code
+and files are loaded. The default model is now pinned to a specific commit (the
+current <code>main</code>, recorded in the source), and a model you name yourself is loaded
+unpinned only with a warning until you pass <code>revision=</code>.</p>
+<h3 id="s-5-a-leak-the-timing-work-turned-up">S-5: a leak the timing work turned up<a class="headerlink" href="#s-5-a-leak-the-timing-work-turned-up" title="Permanent link">&para;</a></h3>
+<p>While fixing S-2 a test for <code>user@sub.example.co.uk</code> showed the old pattern matched
+only <code>user@sub.example</code>, leaving <code>.co.uk</code> in the de-identified text. A domain suffix
+is a weak identifier, but it is what a de-identifier is for.</p>
+<h3 id="s-6-build-and-release-supply-chain">S-6: build and release supply chain<a class="headerlink" href="#s-6-build-and-release-supply-chain" title="Permanent link">&para;</a></h3>
+<p>Every third-party GitHub Action, including the one that publishes to PyPI, was
+referenced by a tag an upstream owner can move. They are now pinned to commit SHAs
+(the tag is kept in a comment), and Dependabot proposes updates as reviewable pull
+requests. PyPI publishing already used a protected environment with manual approval
+and trusted publishing (no long-lived token).</p>
+<h2 id="checked-no-issue-found">Checked, no issue found<a class="headerlink" href="#checked-no-issue-found" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>No PHI or credentials in logs, errors, manifests or reports.</strong> Covered by the
+  existing adversarial <code>tests/security/</code> suite; the review additionally read every
+  place an error context is built. <code>RunManifest</code> and <code>EvalManifest</code> hold identifiers
+  and counts only, and the executor redacts parameters whose names look secret.</li>
+<li><strong>Static analysis.</strong> Bandit 1.9.4 over <code>src/</code> reported five things, and none is
+  left unexplained: the unpinned download (S-3, fixed); the stdlib XML parser (B405,
+  B314: the n2c2 reader refuses any <code>DOCTYPE</code> or <code>ENTITY</code> first, the input that makes it
+  unsafe, so <code>defusedxml</code> would add a seventh dependency for nothing); the retry
+  back-off's use of <code>random</code> (B311: jitter, not a secret); and a false positive on the
+  word "token" in a constant's name (B105). Each suppression carries its reason on
+  the line, and CI fails on any new medium-or-higher finding.</li>
+<li><strong>No dynamic code execution.</strong> No <code>eval</code>, <code>exec</code>, <code>pickle</code>, <code>subprocess</code>, <code>os.system</code>
+  or <code>shell=True</code> in the library; configuration is read with <code>yaml.safe_load</code>.</li>
+<li><strong>Known vulnerabilities in dependencies.</strong> <code>pip-audit</code> over the zero-extras install
+  (the six core dependencies) and the light extras (<code>ehr</code>, <code>langchain</code>, <code>langgraph</code>)
+  found none at the time of review. Auditing a full development environment, with the
+  heavy extras, did report advisories in two third-party packages, neither of which
+  has a fixed release, and neither of which Openbtk's use reaches:<ul>
+<li><strong><code>chromadb</code></strong> (five advisories, all about the Chroma <em>server</em>: authorisation
+  between tenants, and remote code through a server API that loads a model
+  repository). Openbtk uses only the in-process client (<code>Client</code> and
+  <code>PersistentClient</code>), never <code>HttpClient</code>, never runs a Chroma server, and never
+  passes <code>trust_remote_code</code>. If you run a Chroma server yourself, that exposure is
+  yours; keep it off untrusted networks.</li>
+<li><strong><code>nltk</code></strong> (a model-path validation advisory). Openbtk does not depend on it; it
+  arrives through <code>medspacy_quickumls</code> when that optional package is installed.</li>
+</ul>
+</li>
+<li><strong>No secrets in the repository.</strong> <code>detect-secrets</code> over every tracked file.</li>
+<li><strong>Off-site policy.</strong> A component that would send text off the machine is refused
+  by config validation unless the policy allows it; this is tested.</li>
+<li><strong>Constructors do no I/O</strong>, so <code>openbtk validate</code> and config checks cannot trigger a
+  download or a network call.</li>
+</ul>
+<h2 id="kept-honest-by-ci">Kept honest by CI<a class="headerlink" href="#kept-honest-by-ci" title="Permanent link">&para;</a></h2>
+<p>These checks now run on every pull request (the <code>security</code> job) and, for dependencies,
+weekly against <code>main</code>, because a vulnerability can be published without any commit
+here:</p>
+<ul>
+<li><code>bandit -ll</code> over <code>src/</code></li>
+<li><code>detect-secrets</code> over tracked files</li>
+<li><code>pip-audit</code> on the core install and the light extras</li>
+<li>the ReDoS timing tests, in the normal test run</li>
+</ul>
+<h2 id="what-this-review-did-not-do">What this review did not do<a class="headerlink" href="#what-this-review-did-not-do" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>It was not independent.</strong> The people who wrote the code reviewed it, with
+  tooling. For a v1.0 that hospitals rely on, an external review is still worth having;
+  this page is the material to hand to one, not a substitute.</li>
+<li><strong>No fuzzing campaign and no penetration test.</strong> The timing probes were targeted, at
+  the patterns that read text; other parsers (FHIR, HL7 v2, OMOP, JSON Lines) rely on
+  their parsing libraries and standard-library readers, and were read but not fuzzed.</li>
+<li><strong>Third-party models and services are outside its scope.</strong> Model weights (spaCy,
+  Hugging Face), LLM providers and the UMLS service are the operator's trust
+  decisions. Openbtk's controls are the off-site policy, pinning where it loads a model
+  itself, and never logging content.</li>
+<li><strong>The heavy extras are not audited in CI</strong> (torch, transformers, spaCy, FAISS,
+  Chroma and similar): their advisories change often, and the ones found in the
+  review are listed above. Track them with Dependabot or <code>pip-audit</code> on your own lock
+  file.</li>
+<li><strong>De-identification is not perfect.</strong> A recognizer that misses an identifier is a
+  privacy failure of a kind no scanner finds. Measured recall is on the
+  <a href="../benchmarks/">benchmarks page</a>, and the i2b2/n2c2 number is still to be published.</li>
+</ul>
+<h2 id="repeating-this-review">Repeating this review<a class="headerlink" href="#repeating-this-review" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>bandit<span class="w"> </span>-r<span class="w"> </span>src<span class="w"> </span>-ll<span class="w">                       </span><span class="c1"># static analysis</span>
+pip-audit<span class="w">                               </span><span class="c1"># in an environment with the extras you use</span>
+pytest<span class="w"> </span>tests/security<span class="w">                   </span><span class="c1"># PHI-leak and timing tests</span>
+</code></pre></div>
+<p>When you add a regular expression that reads document text, add its adversarial input
+to <code>tests/security/test_redos.py</code>.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
