@@ -85,6 +85,21 @@ pay a vendor.
 deployment: is the PHI really gone, and can you prove what happened.** Those
 two are what Openbtk is for.
 
+## Who it's for
+
+Anyone building AI on clinical or biomedical data:
+
+- **Developers** wiring patient data into applications, with ready loaders for
+  FHIR R4, HL7 v2 and OMOP CDM instead of hand-written parsers.
+- **Data scientists** turning clinical notes and EHR exports into
+  de-identified, model-ready datasets.
+- **AI/ML and GenAI engineers** building RAG and LLM applications that keep
+  identifiers out of prompts, cite their sources and run healthcare guardrails.
+- **Researchers** in clinical informatics and biomedical NLP who need
+  reproducible pipelines, with a record of what ran on which data.
+- **Health IT, data platform, privacy and governance teams** in hospitals,
+  life sciences and health tech who need to show where patient data went.
+
 ## What's built
 
 - **A registry-driven component framework** — loaders, preprocessors,
