@@ -9,7 +9,12 @@ recorded here.
 
 ## [Unreleased]
 
-Nothing yet.
+### Fixed
+
+- `pip install "openbtk[text]"` failed on Python 3.13, a supported version:
+  the extra listed scispaCy, whose releases cap Python below 3.13 and spaCy
+  below 3.8. openbtk never imports scispaCy, so it is no longer listed, and
+  `openbtk doctor` no longer checks for it.
 
 ## [0.7.2] — 2026-12-05
 

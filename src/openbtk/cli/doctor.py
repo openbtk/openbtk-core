@@ -20,7 +20,6 @@ from typing import Any
 # step with pyproject.toml by a test (tests/unit/cli/test_doctor.py).
 EXTRA_MODULES: dict[str, tuple[str, ...]] = {
     "text": (
-        "scispacy",
         "medspacy",
         "presidio_analyzer",
         "presidio_anonymizer",
