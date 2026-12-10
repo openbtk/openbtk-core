@@ -5,7 +5,7 @@
   </picture>
 </p>
 
-<p align="center"><strong>The open-source toolkit for biomedical AI.</strong></p>
+<p align="center"><strong>The open-source toolkit for building reliable biomedical AI applications.</strong></p>
 
 
 <p align="center">
@@ -25,7 +25,7 @@ above are a running total accumulated daily by
 branch — not a GitHub-native figure, and "visits" undercounts real reach
 because the same visitor across different days is counted once per day.</sub>
 
-**The open-source layer between biomedical data and modern AI.**
+**For developers building reliable AI applications in healthcare and life sciences.**
 
 Openbtk turns clinical text into model-ready, **de-identified**, **auditable**
 inputs — de-identification you can audit and benchmark, and run provenance

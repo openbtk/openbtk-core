@@ -8,7 +8,7 @@ build-backend = "hatchling.build"
 [project]
 name = "openbtk"
 dynamic = ["version"]
-description = "The open-source layer between biomedical data and modern AI: de-identified, auditable, model-ready inputs with clinical guardrails."
+description = "Open-source toolkit for developers building reliable AI applications in healthcare and life sciences: PHI de-identification, FHIR, HL7 v2 and OMOP ingestion, cited RAG, LLM guardrails and run provenance."
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
