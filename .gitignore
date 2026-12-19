@@ -109,3 +109,9 @@ site/
 # installed globally (uv/pipx); it is deliberately NOT a project dependency and
 # must never appear in pyproject.toml or a requirements file.
 graphify-out/
+
+# Deep-research working files. Notes and reports are local research artefacts,
+# not project deliverables; they reference external sources and are regenerated
+# per request.
+research_notes/
+reports/
