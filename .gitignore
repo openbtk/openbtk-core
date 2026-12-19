@@ -34,6 +34,11 @@ htmlcov/
 # Jupyter
 .ipynb_checkpoints/
 
+# Local scratch / research artifacts — never meant for the repo
+/graphify-out/
+/research_notes/
+/reports/
+
 # Secrets / credentials — NEVER commit these
 *.env
 .env.*

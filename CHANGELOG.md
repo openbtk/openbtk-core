@@ -9,7 +9,22 @@ recorded here.
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+
+- **`pip install openbtk` now installs every functional dependency** — no
+  extras are required for any feature (clinical text, EHR, retrieval, LLM
+  providers, de-identification NER, evaluation, or the LangChain/LangGraph
+  adapter). The old extra names (`text`, `ehr`, `retrieval`, `llms`, `eval`,
+  `bedrock`, `vertex`, `langchain`, `langgraph`, `all`) still work as no-op
+  aliases so existing install commands keep succeeding; they just no longer
+  do anything, since the packages they named are now installed unconditionally.
+  `dev`, `docs` and `notebooks` remain real, genuinely-optional extras
+  (contributor/CI tooling, not library features). Import speed and the
+  LangChain-confinement guarantee (ADR-0001) are unaffected — see ADR-0010.
+- `OpenBTKChatModel` (`openbtk.integrations.langchain`) gained a
+  `require_finish_signal` field, inherited from a newer `langchain-core`
+  pulled in now that it is an unconditional dependency. Additive only —
+  no existing field changed or was removed.
 
 ## [0.7.2] — 2026-12-05
 

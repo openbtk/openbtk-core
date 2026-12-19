@@ -16,7 +16,7 @@ They need Openbtk 0.7.0 or later (the tagged 0.6.0 that first added them was
 never published).
 
 ```bash
-pip install "openbtk[text,ehr,langchain,langgraph,notebooks]" faiss-cpu
+pip install "openbtk[notebooks]"
 jupyter lab notebooks/
 ```
 

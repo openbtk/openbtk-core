@@ -10,7 +10,7 @@ was never published).
 To run them yourself:
 
 ```bash
-pip install "openbtk[text,ehr,langchain,langgraph,notebooks]" faiss-cpu
+pip install "openbtk[notebooks]"
 jupyter lab notebooks/
 ```
 

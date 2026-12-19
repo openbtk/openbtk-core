@@ -59,11 +59,12 @@ class RegistryError(OpenBTKError):
 
 
 class MissingDependencyError(OpenBTKError):
-    """An optional dependency is required but not installed.
+    """A dependency openbtk declares is required but not importable.
 
-    Always names the extra to install (``pip install 'openbtk[<extra>]'``)
-    rather than letting a bare ``ImportError`` propagate. Raised by
-    ``openbtk.core._lazy.require()``.
+    Points at reinstalling openbtk (``pip install --force-reinstall openbtk``)
+    rather than letting a bare ``ImportError`` propagate, since every such
+    dependency ships unconditionally with openbtk itself (ADR-0010). Raised
+    by ``openbtk.core._lazy.require()``.
     """
 
 

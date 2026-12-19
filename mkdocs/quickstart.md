@@ -6,17 +6,21 @@ description: "Install openbtk with pip and run a first biomedical AI pipeline: l
 
 ## Installing
 
+```bash
+pip install openbtk
+```
+
+That's it — one command installs every feature (clinical text, EHR,
+retrieval, LLM/embedding providers, the LangChain/LangGraph adapter). There
+is no extra to remember or get wrong. Heavy dependencies still load lazily,
+on first use, not at import time, so `import openbtk` alone stays fast.
+
 | What you get | Command |
 |---|---|
-| Core + clinical text (loaders, de-id, chunking, pipelines) | `pip install "openbtk[text]"` |
-| Everything | `pip install "openbtk[text,ehr,retrieval,llms,langchain]"` |
-| Core only (registry, config, provenance — no modality) | `pip install openbtk` |
-| Latest `main` from source | `pip install "openbtk[text] @ git+https://github.com/openbtk/openbtk-core.git"` |
+| Everything | `pip install openbtk` |
+| Latest `main` from source | `pip install "openbtk @ git+https://github.com/openbtk/openbtk-core.git"` |
 
-Optional extras: `text`, `ehr`, `retrieval`, `llms`, `langchain`, `langgraph`.
-A component that needs one says which, by name, when you construct it.
-
-The optional NER recognizer additionally needs a downloaded spaCy model:
+The NER recognizer additionally needs a downloaded spaCy model:
 
 ```bash
 python -m spacy download en_core_web_sm

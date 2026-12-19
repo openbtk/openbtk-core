@@ -518,7 +518,7 @@ class TestDoctor:
         assert main(["doctor"]) == 0
         out = capsys.readouterr().out
         assert "Core dependencies" in out and "pydantic" in out
-        assert "Optional extras" in out and "Credentials" in out
+        assert "Feature areas" in out and "Credentials" in out
 
     def test_json_report_and_credentials_are_never_values(
         self, monkeypatch: pytest.MonkeyPatch

@@ -86,7 +86,8 @@ def test_the_adapter_fails_with_an_actionable_message_when_langchain_is_absent()
         try:
             import openbtk.integrations.langchain
         except MissingDependencyError as e:
-            assert "openbtk[langchain]" in str(e), str(e)
+            assert "langchain_core" in str(e), str(e)
+            assert "pip install --force-reinstall openbtk" in str(e), str(e)
             print("ok")
         else:
             raise SystemExit("adapter imported although langchain_core is blocked")

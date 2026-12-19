@@ -83,10 +83,13 @@ class TestEHR:
         assert re.search(r"def test_\w+", source)
         assert "Synthea" in source or "synthea" in source
 
-    def test_ci_runs_the_ehr_tests_with_the_extra_installed(self) -> None:
+    def test_ci_runs_the_ehr_tests(self) -> None:
         ci = (_WORKFLOWS / "ci.yml").read_text(encoding="utf-8")
         assert re.search(r"test-ehr:", ci)
-        assert re.search(r"\.\[dev,ehr\]", ci)
+        # ADR-0010: EHR packages ship unconditionally, so this job installs
+        # the plain ".[dev]" like every other job now -- no "ehr" extra left
+        # to name.
+        assert re.search(r"\.\[dev\]", ci)
 
 
 class TestProviders:

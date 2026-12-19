@@ -25,8 +25,8 @@ comparable with the original scores), and the original score is kept in
 
 Models are downloaded and run **locally**; the query and the text never leave the
 machine. Loading is lazy (first ``rerank``), so constructing one, validating a config
-and checking provenance cost nothing. Needs ``pip install "openbtk[text,llms]"``
-(``transformers`` and ``torch``).
+and checking provenance cost nothing. ``transformers`` and ``torch`` ship with
+``pip install openbtk`` (ADR-0010); nothing extra to install.
 """
 
 from __future__ import annotations

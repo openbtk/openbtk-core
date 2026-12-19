@@ -11,8 +11,9 @@ and returns a `DeidReport` you can audit. Two things to read first:
     The default recognizer (`rule`) finds **structured identifiers**: SSN, MRN,
     phone and fax numbers, e-mail, URLs, IP addresses, dates, and account /
     licence / device / plan numbers. It does **not** detect **names** or
-    **street addresses**. Add the `ner` recognizer for those (`pip install
-    "openbtk[text]"` and `python -m spacy download en_core_web_sm`); it finds most
+    **street addresses**. Add the `ner` recognizer for those (`spacy` ships
+    with `pip install openbtk`; you still need
+    `python -m spacy download en_core_web_sm`); it finds most
     synthetic names but also over-flags, trading precision for recall. The
     [benchmarks](../benchmarks.md) page has the measured numbers and their limits.
 

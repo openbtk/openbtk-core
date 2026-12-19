@@ -20,7 +20,8 @@ profile id). The request and response shapes used here were read from botocore's
 
 **Sends data off the machine** (to AWS), so it is refused unless the policy allows
 off-site providers. It is tested against a mocked ``boto3``; it has not been run against
-a live AWS account. Needs ``pip install "openbtk[bedrock]"``.
+a live AWS account. ``boto3`` ships with ``pip install openbtk`` (ADR-0010); this
+provider is only usable once you also supply AWS credentials.
 """
 
 from __future__ import annotations

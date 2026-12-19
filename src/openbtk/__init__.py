@@ -3,9 +3,9 @@
 Turns EHR and clinical text into model-ready, de-identified, auditable inputs,
 and wraps model outputs in clinical guardrails.
 
-This module is deliberately minimal. It must import in under 500ms with zero
-optional dependencies installed, so it pulls in no modality module and nothing
-heavy. Reach everything else through submodules::
+This module is deliberately minimal. It must import in under 500ms regardless
+of what `pip install openbtk` put on disk (ADR-0010), so it pulls in no
+modality module and nothing heavy. Reach everything else through submodules::
 
     from openbtk.deid import DeidEngine
     from openbtk.data.clinical_text import SectionAwareChunker

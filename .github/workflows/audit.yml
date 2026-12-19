@@ -22,13 +22,11 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install pip-audit==2.10.1
-      - name: Core install (zero extras)
+      # ADR-0010 removed the "zero extras" vs "light extras" distinction --
+      # every functional dependency is unconditional, so one audit covers
+      # what `pip install openbtk` actually installs.
+      - name: Install
         run: |
           python -m venv "$RUNNER_TEMP/core"
           "$RUNNER_TEMP/core/bin/pip" install --quiet --upgrade pip .
           pip-audit --progress-spinner off --path "$("$RUNNER_TEMP/core/bin/python" -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')"
-      - name: Light extras
-        run: |
-          python -m venv "$RUNNER_TEMP/extras"
-          "$RUNNER_TEMP/extras/bin/pip" install --quiet --upgrade pip ".[ehr,langchain,langgraph]"
-          pip-audit --progress-spinner off --path "$("$RUNNER_TEMP/extras/bin/python" -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')"

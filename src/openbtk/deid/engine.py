@@ -65,8 +65,8 @@ this module's docstring: a documented default, not a tuned one."""
 _DEFAULT_RECOGNIZERS: tuple[str, ...] = ("rule",)
 """ADR-0006's example config includes "ner" too; requesting it opts in
 explicitly rather than being on by default, since it needs a downloaded
-spaCy model (openbtk.deid.recognizers.ner's own docstring) that a bare
-`pip install openbtk[text]` doesn't fetch automatically. "llm_verifier"
+spaCy model (openbtk.deid.recognizers.ner's own docstring) that
+`pip install openbtk` doesn't fetch automatically. "llm_verifier"
 (task 2.9) doesn't exist yet -- requesting it raises RegistryError naming
 the missing key, the honest failure mode until it's built."""
 

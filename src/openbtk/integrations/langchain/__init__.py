@@ -1,10 +1,12 @@
-"""LangChain interoperability adapter -- OPTIONAL, installed via
-``pip install "openbtk[langchain]"``.
+"""LangChain interoperability adapter.
 
-This is the ONLY package in Openbtk permitted to import LangChain, enforced by
-an import-linter contract (ADR-0001). Importing it without ``langchain-core``
-installed raises ``MissingDependencyError`` naming the extra; nothing else in
-Openbtk is affected, and the rest of the suite runs without it.
+``langchain-core`` and ``langgraph`` ship unconditionally with
+``pip install openbtk`` (ADR-0010), but this remains the ONLY package in
+Openbtk permitted to *import* LangChain, enforced by an import-linter
+contract (ADR-0001) -- confinement is an architectural property, not an
+installation one. Importing this module without ``langchain-core``
+importable (a broken environment) raises ``MissingDependencyError``; nothing
+else in Openbtk is affected, and the rest of the suite runs without it.
 
 * ``OpenBTKEmbeddings`` -- an embedding provider as ``Embeddings``
 * ``OpenBTKChatModel`` -- an LLM provider as ``BaseChatModel``

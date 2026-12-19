@@ -167,7 +167,9 @@ class TestDoctor:
         monkeypatch.setattr(doctor, "_dist_version", lambda name: None)
         report = doctor.collect()
         assert all(not e["installed"] for e in report["extras"].values())
-        assert any("pip install 'openbtk[ehr]'" in h for h in report["hints"])
+        assert any(
+            "pip install --force-reinstall openbtk" in h for h in report["hints"]
+        )
         text = doctor.format_text(report)
         assert "MISSING" in text and "missing" in text and "To fix" in text
         assert report["openbtk"].startswith("unknown")
