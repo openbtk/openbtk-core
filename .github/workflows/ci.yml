@@ -90,18 +90,20 @@ jobs:
   # v1 died, and this job is the direct answer to it. Before ADR-0010 this
   # installed deliberately without extras; now `.[dev]` IS the full install
   # (every functional dependency is unconditional), so this matrix proves the
-  # real, complete install resolves and works on all nine OS/Python
-  # combinations -- a strictly stronger claim than the old "light install
-  # works everywhere" one, at the cost of pulling torch et al. nine times.
+  # real, complete install resolves and works on all three OSes -- a
+  # strictly stronger claim than the old "light install works everywhere"
+  # one, at the cost of pulling torch et al. three times. Python itself is
+  # no longer a matrix axis: see the python: line below for why.
   test-core:
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        # 3.13 excluded: scispacy has no 3.13-compatible release (its latest,
-        # 0.6.2, declares Requires-Python <3.13; falling back to 0.5.x on
-        # 3.13 conflicts with our own spacy>=3.8 pin). See pyproject.toml.
-        python: ["3.11", "3.12"]
+        # 3.12 only: scispacy has no 3.13-compatible release (latest, 0.6.2,
+        # declares Requires-Python <3.13), and medspacy's own spacy pin
+        # excludes 3.11 (spacy<3.8 below "3.12", conflicting with our own
+        # spacy>=3.8). See pyproject.toml's dependencies comment.
+        python: ["3.12"]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4

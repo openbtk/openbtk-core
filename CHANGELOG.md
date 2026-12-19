@@ -25,11 +25,15 @@ recorded here.
   `require_finish_signal` field, inherited from a newer `langchain-core`
   pulled in now that it is an unconditional dependency. Additive only —
   no existing field changed or was removed.
-- **Python 3.13 is no longer supported** (`requires-python` is now
-  `>=3.11,<3.13`). scispacy, now an unconditional dependency (ADR-0010), has
-  no 3.13-compatible release — its latest, 0.6.2, excludes 3.13 outright, and
-  falling back to 0.5.x conflicts with our own `spacy>=3.8` pin. Revisit once
-  scispacy ships 3.13 support.
+- **Supported Python is now 3.12 only** (`requires-python` is now
+  `>=3.12,<3.13`, narrowed from `>=3.11`). Two of ADR-0010's now-unconditional
+  dependencies each exclude one end of the old range: scispacy's latest
+  release (0.6.2) has no 3.13-compatible build, and medspacy's own `spacy`
+  pin excludes 3.11 given our `spacy>=3.8` requirement. 3.12 is the only
+  version both agree on. See the `scispacy`/`medspacy` dependency comments in
+  `pyproject.toml` and [stability.md](mkdocs/stability.md#supported-environments)
+  for the full reasoning; revisit either ceiling once the respective upstream
+  relaxes it.
 
 ### Fixed
 

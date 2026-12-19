@@ -12,7 +12,7 @@ description = "The open-source layer between biomedical data and modern AI: de-i
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-requires-python = ">=3.11,<3.13"
+requires-python = ">=3.12,<3.13"
 authors = [{ name = "Prashant Mulay" }]
 keywords = [
     "biomedical", "biomedical-ai", "healthcare", "clinical-ai", "medical-ai", "healthcare-ai",
@@ -30,7 +30,6 @@ classifiers = [
     "Intended Audience :: Science/Research",
     "License :: OSI Approved :: Apache Software License",
     "Operating System :: OS Independent",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Topic :: Scientific/Engineering :: Medical Science Apps.",
@@ -69,10 +68,16 @@ dependencies = [
     #    tokenization) --
     # scispacy's latest release (0.6.2) declares Requires-Python <3.13, with
     # no newer release; on 3.13 pip falls back to the 0.5.x line, which caps
-    # spacy<3.8.0 and conflicts with our own spacy>=3.8 below. That is why
-    # requires-python above stops at <3.13 -- verified empirically via pip's
-    # resolver, not a guess. Revisit once scispacy ships 3.13 support.
+    # spacy<3.8.0 and conflicts with our own spacy>=3.8 below.
     "scispacy>=0.5",
+    # medspacy's own metadata gates its spacy pin by Python version:
+    # spacy<3.8 on python_version<"3.12", spacy<4.0,>=3.8 on >="3.12". Our
+    # spacy>=3.8 pin (needed for scispacy 0.6.2 above) is incompatible with
+    # medspacy's <3.8 branch, so medspacy excludes Python 3.11. Combined
+    # with scispacy excluding 3.13 above, Python 3.12 is the only version
+    # where both agree -- hence requires-python = ">=3.12,<3.13". Verified
+    # empirically via pip's resolver, not a guess; revisit either ceiling
+    # once the respective upstream relaxes it.
     "medspacy>=1.0",
     "presidio-analyzer>=2.2",
     "presidio-anonymizer>=2.2",
@@ -233,7 +238,7 @@ convention = "google"
 # Mypy
 # ---------------------------------------------------------------------------
 [tool.mypy]
-python_version = "3.11"
+python_version = "3.12"
 strict = true
 warn_unreachable = true
 files = ["src/openbtk"]

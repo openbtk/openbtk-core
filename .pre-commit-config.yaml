@@ -14,12 +14,13 @@ repos:
     hooks:
       - id: mypy
         args: [--strict]
-        # numpy pin matches pyproject.toml's own dependencies list exactly:
-        # numpy>=2.5 dropped Python 3.11 support and its bundled .pyi stubs
-        # adopted PEP 695 syntax, a hard mypy parse error under this hook's
-        # python_version=3.11 -- confirmed by direct reproduction (this
-        # hook's own isolated env has no version ceiling of its own,
-        # independent of the project's, unless pinned here too).
+        # numpy pin matches pyproject.toml's own dependencies list exactly
+        # (numpy<2.0, via scispacy's own ceiling) -- this hook's isolated
+        # env has no version ceiling of its own, independent of the
+        # project's, unless pinned here too. (numpy>=2.5's bundled .pyi
+        # stubs adopted PEP 695 syntax, a hard mypy parse error under
+        # python_version<3.12 -- moot now that the project targets 3.12
+        # only, but left pinned since nothing needs it relaxed.)
         # httpx added for llms/openai_compatible.py (task 5.2): this hook's
         # isolated env has none of the project's own dependencies unless
         # listed here, core or not -- confirmed by direct reproduction
