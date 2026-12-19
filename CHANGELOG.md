@@ -25,6 +25,27 @@ recorded here.
   `require_finish_signal` field, inherited from a newer `langchain-core`
   pulled in now that it is an unconditional dependency. Additive only —
   no existing field changed or was removed.
+- **Python 3.13 is no longer supported** (`requires-python` is now
+  `>=3.11,<3.13`). scispacy, now an unconditional dependency (ADR-0010), has
+  no 3.13-compatible release — its latest, 0.6.2, excludes 3.13 outright, and
+  falling back to 0.5.x conflicts with our own `spacy>=3.8` pin. Revisit once
+  scispacy ships 3.13 support.
+
+### Fixed
+
+- CI's `security` job now ignores eight CVEs (`chromadb` 1.5.9 and the
+  `orjson` it pulls in transitively) that have no fixed release available
+  upstream yet; openbtk's embedded usage of both does not exercise the
+  affected (server/auth/multi-tenant, or attacker-controlled-input) code
+  paths. See the comment above the `pip-audit` call for the full list and
+  reasoning — re-check and shrink this list as upstream fixes ship.
+- CI's `test-no-langchain` job's own self-check was silently broken: `pip
+  uninstall langgraph` leaves sibling sub-packages (`langgraph-checkpoint`,
+  `langgraph-prebuilt`) in place, and their files under the shared
+  `langgraph/` namespace package kept `import langgraph` succeeding even
+  with the top-level package gone — so the job was never actually proving
+  what it claims to. Now uninstalls the sub-packages too and removes the
+  leftover namespace directories before checking.
 
 ## [0.7.2] — 2026-12-05
 

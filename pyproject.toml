@@ -12,7 +12,7 @@ description = "The open-source layer between biomedical data and modern AI: de-i
 readme = "README.md"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
-requires-python = ">=3.11"
+requires-python = ">=3.11,<3.13"
 authors = [{ name = "Prashant Mulay" }]
 keywords = [
     "biomedical", "biomedical-ai", "healthcare", "clinical-ai", "medical-ai", "healthcare-ai",
@@ -32,7 +32,6 @@ classifiers = [
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
-    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
     "Topic :: Scientific/Engineering :: Medical Science Apps.",
     "Topic :: Software Development :: Libraries :: Python Modules",
@@ -68,6 +67,11 @@ dependencies = [
     "typing-extensions>=4.12",
     # -- clinical text (de-identification NER, abbreviation/section tooling,
     #    tokenization) --
+    # scispacy's latest release (0.6.2) declares Requires-Python <3.13, with
+    # no newer release; on 3.13 pip falls back to the 0.5.x line, which caps
+    # spacy<3.8.0 and conflicts with our own spacy>=3.8 below. That is why
+    # requires-python above stops at <3.13 -- verified empirically via pip's
+    # resolver, not a guess. Revisit once scispacy ships 3.13 support.
     "scispacy>=0.5",
     "medspacy>=1.0",
     "presidio-analyzer>=2.2",

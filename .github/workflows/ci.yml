@@ -98,7 +98,10 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        python: ["3.11", "3.12", "3.13"]
+        # 3.13 excluded: scispacy has no 3.13-compatible release (its latest,
+        # 0.6.2, declares Requires-Python <3.13; falling back to 0.5.x on
+        # 3.13 conflicts with our own spacy>=3.8 pin). See pyproject.toml.
+        python: ["3.11", "3.12"]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
@@ -202,9 +205,27 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -e ".[dev]"
-      - run: pip uninstall -y langchain-core langchain langgraph
+      # langgraph-checkpoint and langgraph-prebuilt install files directly
+      # into the shared langgraph/ namespace package (PEP 420), so they must
+      # be uninstalled too -- and pip's uninstall leaves the now-empty
+      # langgraph/{cache,checkpoint,store} directories behind, which still
+      # satisfy a namespace-package import. Removing those explicitly is
+      # what makes the "really absent" check below mean anything (verified
+      # empirically: without this, `import langgraph` still succeeds).
+      - run: pip uninstall -y langchain-core langchain langgraph langgraph-checkpoint langgraph-prebuilt langgraph-sdk
       - name: Confirm langchain-core and langgraph are really absent
         run: |
+          python - <<'PY'
+          import pathlib
+          import sysconfig
+
+          purelib = pathlib.Path(sysconfig.get_paths()["purelib"])
+          for leftover in ("langchain", "langchain_core", "langgraph"):
+              path = purelib / leftover
+              if path.exists():
+                  import shutil
+                  shutil.rmtree(path)
+          PY
           python - <<'PY'
           import importlib.util
           present = [m for m in ("langchain_core", "langchain", "langgraph")
@@ -383,7 +404,28 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/core"
           "$RUNNER_TEMP/core/bin/pip" install --quiet --upgrade pip .
-          pip-audit --progress-spinner off --path "$("$RUNNER_TEMP/core/bin/python" -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')"
+          pip-audit --progress-spinner off \
+            --path "$("$RUNNER_TEMP/core/bin/python" -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')" \
+            --ignore-vuln PYSEC-2026-311 --ignore-vuln PYSEC-2026-3814 \
+            --ignore-vuln PYSEC-2026-3815 --ignore-vuln PYSEC-2026-3813 \
+            --ignore-vuln PYSEC-2026-4404 --ignore-vuln PYSEC-2026-4405 \
+            --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4406
+          # Ignored IDs above (scanned 2026-12-20; this list should shrink,
+          # never grow, as upstream fixes ship -- re-check periodically):
+          # chromadb 1.5.9 (latest; no fixed release exists yet): pre-auth
+          # code injection, a second code-injection report, and two
+          # RBAC/multi-tenant-isolation bypasses (PYSEC-2026-311/3814/3815/
+          # 3813). All target chromadb's server/auth/multi-tenant mode;
+          # openbtk only uses chromadb embedded (openbtk.retrieval), with no
+          # auth layer or multi-tenant server exposed, so none of the
+          # vulnerable code paths are reachable here.
+          # orjson 3.13.0 (latest; pulled transitively by chromadb only, not
+          # a direct dependency): heap overflow on dumps(), use-after-free on
+          # loads() of a released memoryview, hash-collision key
+          # substitution on loads(), and a second heap overflow on nested
+          # arrays (PYSEC-2026-4404/4405/4403/4406). openbtk never calls
+          # orjson directly; chromadb's internal use is not attacker-
+          # controlled input in our embedded usage.
 
   test-cloud-sdks:
     # The cloud LLM providers (Bedrock, Vertex, Azure) are unit-tested against fake SDK
