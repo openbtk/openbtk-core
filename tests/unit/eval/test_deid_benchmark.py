@@ -133,9 +133,14 @@ class TestRefusals:
     def test_empty_directory_exits_2(
         self, tmp_path: Path, capsys: pytest.CaptureFixture[str]
     ) -> None:
+        """The message is dataset-agnostic (not "*.xml"): --dataset meddocan
+        reads .txt/.ann pairs, not XML, and a format-specific message would
+        be actively wrong for it."""
         code = main(["--dataset", "n2c2", "--path", str(tmp_path)])
         assert code == 2
-        assert "no *.xml" in capsys.readouterr().err
+        err = capsys.readouterr().err
+        assert "no documents" in err
+        assert "n2c2" in err
 
     def test_a_malformed_document_exits_2(
         self, tmp_path: Path, capsys: pytest.CaptureFixture[str]
@@ -159,6 +164,76 @@ class TestRefusals:
         )
         assert code == 2
         assert "error:" in capsys.readouterr().err
+
+
+class TestMeddocanDataset:
+    """The same CLI, wired to the open MEDDOCAN adapter instead of the
+    credentialed n2c2 one -- hand-built brat files, same shape as
+    ``TestSuccessfulRun`` above, proving ``--dataset meddocan`` works
+    through the full CLI path (argparse -> registry -> load -> engine ->
+    scorer -> report), not only at the dataset-adapter unit level."""
+
+    @pytest.fixture
+    def meddocan_dir(self, tmp_path: Path) -> Path:
+        d = tmp_path / "meddocan"
+        d.mkdir()
+        text_a = "Fecha: 03/14/2024. Edad: 45."
+
+        def _span(substring: str) -> tuple[int, int]:
+            start = text_a.index(substring)
+            return start, start + len(substring)
+
+        date_start, date_end = _span("03/14/2024")
+        age_start, age_end = _span("45")
+        ann_a = (
+            f"T1\tFECHAS {date_start} {date_end}\t03/14/2024\n"
+            f"T2\tEDAD_SUJETO_ASISTENCIA {age_start} {age_end}\t45\n"
+        )
+        (d / "a.txt").write_text(text_a, encoding="utf-8")
+        (d / "a.ann").write_text(ann_a, encoding="utf-8")
+        (d / "b.txt").write_text("Sin fecha aqui.", encoding="utf-8")
+        (d / "b.ann").write_text("", encoding="utf-8")  # date is a FP if detected
+        return d
+
+    def test_scores_through_the_full_cli_path(
+        self, meddocan_dir: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+    ) -> None:
+        out_json = tmp_path / "r.json"
+        code = main(
+            [
+                "--dataset",
+                "meddocan",
+                "--path",
+                str(meddocan_dir),
+                "--json",
+                str(out_json),
+            ]
+        )
+        assert code == 0
+        report = json.loads(out_json.read_text(encoding="utf-8"))
+        assert report["n_documents"] == 2
+        # EDAD_SUJETO_ASISTENCIA has no Safe Harbor category -> unscored, not dropped.
+        assert report["unscored_gold_spans"] == 1
+        assert report["per_category"]["date"]["true_positives"] == 1
+        assert "overall (category-aware)" in capsys.readouterr().out
+
+    def test_the_report_never_contains_document_text(
+        self, meddocan_dir: Path, tmp_path: Path
+    ) -> None:
+        out_json = tmp_path / "r.json"
+        main(
+            [
+                "--dataset",
+                "meddocan",
+                "--path",
+                str(meddocan_dir),
+                "--json",
+                str(out_json),
+            ]
+        )
+        combined = out_json.read_text(encoding="utf-8")
+        for fragment in ("03/14/2024", "Sin fecha"):
+            assert fragment not in combined
 
 
 class TestAsAModule:
