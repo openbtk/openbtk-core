@@ -4,10 +4,23 @@ All notable changes to this project are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versioning follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-While the version is `0.x`, breaking changes may land in a minor release and are
-recorded here.
+While the version was `0.x`, breaking changes could land in a minor release and were
+recorded here. From `1.0`, a breaking change needs a major
+([`04_API_DESIGN.md`](docs/04_API_DESIGN.md) §9).
 
-## [Unreleased]
+## [1.0.0] — 2026-12-20
+
+**v1.0.** Every M11 gate that code and CI can close is closed: API freeze with a
+registry-key snapshot test (11.1), an internal security review with all findings
+fixed (11.2), a documented and exercised deprecation mechanism (11.3), the MEDDOCAN
+open-corpus de-identification benchmark replacing the closed-to-new-applicants
+i2b2/n2c2 gate (11.6, ADR-0009), and all twelve audited PRD §7 P2 requirements built.
+Three gates are explicitly skipped by maintainer decision, not silently dropped: 11.4
+(named production users), 11.5 (independent de-id evaluation, no evaluator
+available), 11.7 (an n2c2 portal enquiry that would need a real identity attached).
+Released directly, skipping this project's own documented pre-1.0 rc-and-48h-soak
+gate ([`08_CICD_RELEASE.md`](docs/08_CICD_RELEASE.md) §9) — an explicit maintainer
+call, not an oversight.
 
 ### Added
 
