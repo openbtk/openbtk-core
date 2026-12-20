@@ -297,14 +297,6 @@ published i2b2/n2c2 de-identification result (data access needed; see above)
 **Later:** clinical QA and groundedness scoring, and clinical entity
 linking (ConText) for clinical text.
 
-**v2 and beyond — imaging, biosignals, genomics, video, audio.** These will
-**wrap** MONAI, wfdb, MNE, pysam and librosa rather than compete with them.
-They stay gated until the current scope ships with published benchmarks —
-including the n2c2 result above.
-
-**Never** — a model zoo, a serving platform, a clinical decision-support
-system, or a dataset distributor.
-
 ## Documentation
 
 The site is live at <https://www.openbtk.ai/openbtk-core/> (the `dev` build of
