@@ -20,7 +20,7 @@ import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 
-# Every package that must import with ZERO optional dependencies installed.
+# Every public package, imported here to prove the import graph resolves.
 PUBLIC_MODULES = [
     "openbtk",
     "openbtk.core",
@@ -56,11 +56,13 @@ def test_version_is_a_string() -> None:
 
 
 @pytest.mark.parametrize("module_name", PUBLIC_MODULES)
-def test_public_module_imports_with_zero_extras(module_name: str) -> None:
-    """Importing any public module must not require an optional dependency.
+def test_public_module_imports(module_name: str) -> None:
+    """Every public module actually imports (the v1 failure mode).
 
-    A heavy import at module scope (``import torch``, ``import spacy``) breaks
-    the zero-extras install. Heavy imports belong inside methods, behind
+    A heavy import at module scope (``import torch``, ``import spacy``) would
+    slow down every caller of that module, even one who never needed it --
+    see ``test_no_heavy_import_at_module_scope``, which is what actually
+    catches that now. Heavy imports belong inside methods, behind
     ``openbtk.core._lazy.require()``.
     """
     module = importlib.import_module(module_name)
@@ -88,6 +90,7 @@ def test_imports_from_a_different_working_directory(tmp_path: Path) -> None:
         capture_output=True,
         text=True,
         check=False,
+        timeout=120,
     )
     assert result.returncode == 0, result.stderr
     assert result.stdout.strip()
@@ -129,11 +132,14 @@ def test_import_time_generous_ceiling() -> None:
     """A gross regression test for cold-import time, not the strict budget.
 
     docs/04_API_DESIGN.md section 2 requires ``import openbtk`` to complete
-    in under 500ms with zero extras. That figure was verified manually
-    against a genuinely clean install (no dev tooling): steady state came to
-    ~330-350ms, with the dominant costs being structlog (~94ms, a declared
-    core dependency), importlib.metadata (~100ms, needed for __version__),
-    and pydantic's schema-building for our own models (~35ms).
+    in under 500ms regardless of what ``pip install openbtk`` put on disk
+    (ADR-0010 made that everything; the speed guarantee was always about
+    lazy imports, never about what is absent). That figure was verified
+    manually against a genuinely clean install (no dev tooling): steady
+    state came to ~330-350ms, with the dominant costs being structlog
+    (~94ms, a declared core dependency), importlib.metadata (~100ms, needed
+    for __version__), and pydantic's schema-building for our own models
+    (~35ms).
 
     This test cannot enforce that exact figure: CI's own environment
     installs `[dev]`, which pulls in `rich` transitively (via import-linter
@@ -145,8 +151,8 @@ def test_import_time_generous_ceiling() -> None:
 
     So: a generous ceiling here catches an actual mistake (a heavy top-level
     import added by accident), while the real <500ms production claim is
-    re-verified periodically against a clean, zero-extras, zero-dev-tools
-    install -- not by this test.
+    re-verified periodically against a clean, zero-dev-tools install -- not
+    by this test.
     """
     result = subprocess.run(
         [
@@ -158,6 +164,7 @@ def test_import_time_generous_ceiling() -> None:
         capture_output=True,
         text=True,
         check=False,
+        timeout=120,
     )
     assert result.returncode == 0, result.stderr
     elapsed_ms = float(result.stdout.strip())
@@ -168,27 +175,79 @@ def test_import_time_generous_ceiling() -> None:
     )
 
 
-def test_core_dependency_budget() -> None:
-    """Core declares at most six dependencies. A seventh requires an ADR.
+_HEAVY_MODULES = {
+    "torch",
+    "transformers",
+    "spacy",
+    "scispacy",
+    "medspacy",
+    "presidio_analyzer",
+    "presidio_anonymizer",
+    # langchain_core/langgraph are deliberately NOT here: they are allowed at
+    # module scope in exactly one place, openbtk.integrations.langchain, and
+    # that specific allowance is already enforced more precisely by the
+    # import-linter "LangChain confined to its adapter" contract and
+    # tests/packaging/test_langchain_isolation.py (ADR-0001).
+    "fhir",
+    "pyarrow",
+    "hl7apy",
+    "faiss",
+    "chromadb",
+    "qdrant_client",
+    "openai",
+    "anthropic",
+    "boto3",
+    "google",
+    "rouge_score",
+}
 
-    Guards the promise that reading a clinical note does not pull in an ML
-    framework. See docs/09_CODING_STANDARDS.md section 2 and ADR-0001.
+
+def test_no_heavy_import_at_module_scope() -> None:
+    """Every heavy dependency ships unconditionally since ADR-0010, which
+    retired the old "six dependencies, hard limit" rule this test used to
+    enforce by counting ``pyproject.toml`` entries. What still matters, and
+    what this test checks instead, is the mechanism ADR-0010 explicitly kept:
+    heavy imports live inside methods via ``require()``, never at module
+    scope -- that is what keeps ``import openbtk`` fast (see
+    ``test_import_time_generous_ceiling``) regardless of what is installed.
+    A bare ``import torch`` at module scope would no longer raise
+    ``ImportError`` in CI (everything is installed), so only a static check
+    like this one -- not "does it still import" -- can catch the regression.
     """
-    import tomllib
+    import ast
 
-    pyproject = tomllib.loads(
-        (REPO_ROOT / "pyproject.toml").read_text(encoding="utf-8")
+    offenders: list[str] = []
+    for path in (REPO_ROOT / "src" / "openbtk").rglob("*.py"):
+        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+        for node in ast.walk(tree):
+            # Only module-scope statements: skip anything nested inside a
+            # function/method/class body, and skip `if TYPE_CHECKING:` blocks
+            # (those imports never execute).
+            if not isinstance(node, ast.Module):
+                continue
+            for stmt in node.body:
+                if isinstance(stmt, ast.If) and (
+                    (
+                        isinstance(stmt.test, ast.Name)
+                        and stmt.test.id == "TYPE_CHECKING"
+                    )
+                    or (
+                        isinstance(stmt.test, ast.Attribute)
+                        and stmt.test.attr == "TYPE_CHECKING"
+                    )
+                ):
+                    continue
+                names: list[str] = []
+                if isinstance(stmt, ast.Import):
+                    names = [alias.name.split(".")[0] for alias in stmt.names]
+                elif isinstance(stmt, ast.ImportFrom) and stmt.module:
+                    names = [stmt.module.split(".")[0]]
+                hit = set(names) & _HEAVY_MODULES
+                if hit:
+                    offenders.append(
+                        f"{path.relative_to(REPO_ROOT)}:{stmt.lineno}: {hit}"
+                    )
+    assert not offenders, (
+        "Heavy import at module scope -- move inside the method that needs "
+        "it, via openbtk.core._lazy.require():\n" + "\n".join(offenders)
     )
-    deps = pyproject["project"]["dependencies"]
-    assert len(deps) <= 6, f"Core dependency budget exceeded: {deps}"
-
-    banned = {
-        "langchain",
-        "langchain-core",
-        "langgraph",
-        "torch",
-        "transformers",
-        "spacy",
-    }
-    names = {d.split(">")[0].split("=")[0].split("[")[0].strip().lower() for d in deps}
-    assert not (names & banned), f"Heavy dependency in core: {names & banned}"

@@ -30,6 +30,7 @@ def _run(*argv: str, cwd: Path | None = None) -> subprocess.CompletedProcess[str
         text=True,
         check=False,
         cwd=cwd,
+        timeout=120,
     )
 
 
@@ -518,7 +519,7 @@ class TestDoctor:
         assert main(["doctor"]) == 0
         out = capsys.readouterr().out
         assert "Core dependencies" in out and "pydantic" in out
-        assert "Optional extras" in out and "Credentials" in out
+        assert "Feature areas" in out and "Credentials" in out
 
     def test_json_report_and_credentials_are_never_values(
         self, monkeypatch: pytest.MonkeyPatch
@@ -533,6 +534,7 @@ class TestDoctor:
             text=True,
             check=False,
             env=env,
+            timeout=120,
         )
         report = json.loads(proc.stdout)
         assert report["credentials"]["OPENAI_API_KEY"] is True

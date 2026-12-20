@@ -2,8 +2,8 @@
 
 `openbtk.data.ehr` loads FHIR R4, OMOP and HL7 v2 into one `PatientRecord` schema.
 It must be imported explicitly (it registers `loader.ehr.fhir`, `loader.ehr.omop`
-and `loader.ehr.hl7v2`). Reading needs the `ehr` extra: `pip install "openbtk[ehr]"`.
-See the [EHR guide](../guides/ehr.md) for a worked example.
+and `loader.ehr.hl7v2`). The packages it needs ship with `pip install openbtk` —
+no extra required. See the [EHR guide](../guides/ehr.md) for a worked example.
 
 ## Schemas
 

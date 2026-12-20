@@ -2,10 +2,10 @@
 (``recognizers=["rule", "ner"]``) -- the configuration
 docs/04_API_DESIGN.md section 5's own example constructs explicitly.
 
-Requires the real spaCy model (``pip install openbtk[text]`` and
-``python -m spacy download en_core_web_sm``), so every test here is
-``@pytest.mark.slow`` -- skipped by default, run with
-``OPENBTK_SLOW_TESTS=1``. ``DeidEngine``'s zero-extras-safe *default*
+Requires the real spaCy model (``pip install openbtk`` ships ``spacy`` itself,
+ADR-0010, but still needs ``python -m spacy download en_core_web_sm``), so
+every test here is ``@pytest.mark.slow`` -- skipped by default, run with
+``OPENBTK_SLOW_TESTS=1``. ``DeidEngine``'s *default*
 (``recognizers=("rule",)``, tests/accuracy/test_deid_f1.py) is unaffected
 by anything in this file.
 

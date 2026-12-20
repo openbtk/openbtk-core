@@ -34,7 +34,9 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -e ".[docs,langchain]"
+      # langchain-core is a base dependency now (ADR-0010), so .[docs] alone
+      # resolves the adapter's API page.
+      - run: pip install -e ".[docs]"
       # --strict: any warning fails the build (see mkdocs.yml for the one class
       # of warning to watch for in docstrings).
       - name: Build
@@ -51,7 +53,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -e ".[docs,langchain]"
+      - run: pip install -e ".[docs]"
       - name: Configure git identity for mike's commits
         run: |
           git config user.name "github-actions[bot]"

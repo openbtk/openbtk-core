@@ -4,21 +4,23 @@ description: "Use openbtk with LangChain and LangGraph: de-identification, clini
 
 # LangChain and LangGraph
 
-Openbtk does not depend on LangChain and does not fork it
-([ADR-0001](https://github.com/openbtk/openbtk-core/blob/main/docs/adr/0001-langchain-interop-not-fork.md)).
-Interoperation is an **optional adapter**, `openbtk.integrations.langchain`,
-which is the only package in Openbtk allowed to import LangChain:
+Openbtk does not depend on LangChain and does not fork it (ADR-0001).
+Interoperation goes through `openbtk.integrations.langchain`, which is the
+only package in Openbtk allowed to import LangChain -- that confinement is
+an architectural property, enforced by an import-linter contract, not an
+installation one. `langchain-core` and `langgraph` ship unconditionally with:
 
 ```bash
-pip install "openbtk[langchain]"            # embeddings, chat model, vector store, runnables
-pip install "openbtk[langchain,langgraph]"  # plus a real LangGraph, to run graphs
+pip install openbtk  # embeddings, chat model, vector store, runnables, and LangGraph
 ```
 
-Without `langchain-core` installed, importing the adapter raises a
-`MissingDependencyError` that names this extra, and nothing else in Openbtk is
-affected. CI checks both halves: the adapter is tested against the real
-`langchain-core` and `langgraph`, and the rest of the suite is run with them
-absent.
+If `langchain-core` is ever missing from an environment that should have it
+(a broken or manually trimmed install), importing the adapter raises a
+`MissingDependencyError` pointing at reinstalling openbtk, and nothing else
+in Openbtk is affected. CI checks both halves: the adapter is tested against
+the real `langchain-core` and `langgraph`, and the rest of the suite is
+proven to never import them (`test-no-langchain` installs everything, then
+explicitly uninstalls those packages to construct that state).
 
 | Openbtk | LangChain | Notes |
 |---|---|---|

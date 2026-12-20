@@ -74,8 +74,8 @@ Regenerate: `python tests/accuracy/report.py`
 ## Full ensemble: rule + NER
 
 Regenerate: `python tests/accuracy/report.py --recognizers rule,ner`
-(requires `pip install "openbtk[text]"` and
-`python -m spacy download en_core_web_sm`).
+(requires `python -m spacy download en_core_web_sm` -- `spacy` itself ships
+with `pip install openbtk`).
 
 <!-- benchmark:ner:start -->
 ### Synthetic corpus, recognizers: rule + ner

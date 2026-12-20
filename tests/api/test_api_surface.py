@@ -65,6 +65,7 @@ def test_registry_keys_are_frozen() -> None:
         capture_output=True,
         text=True,
         check=True,
+        timeout=120,
     )
     current = json.loads(proc.stdout)
     frozen = _load(surface.REGISTRY_SNAPSHOT)

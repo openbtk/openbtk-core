@@ -101,10 +101,13 @@ class TestRouge:
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         def missing(name: str, extra: str) -> None:
-            raise MissingDependencyError(f"Install openbtk[{extra}] for {name}.")
+            raise MissingDependencyError(
+                f"'{name}' is required but not installed. "
+                "Try: pip install --force-reinstall openbtk"
+            )
 
         monkeypatch.setattr(summarisation, "require", missing)
-        with pytest.raises(MissingDependencyError, match=r"openbtk\[eval\]"):
+        with pytest.raises(MissingDependencyError, match=r"force-reinstall openbtk"):
             rouge_scores("a", "a")
 
 

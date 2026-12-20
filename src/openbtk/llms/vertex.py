@@ -20,7 +20,9 @@ recalled.
 
 **Sends data off the machine** (to Google Cloud), so it is refused unless the policy
 allows off-site providers. It is tested against a mocked SDK; it has not been run
-against a live Google Cloud project. Needs ``pip install "openbtk[vertex]"``.
+against a live Google Cloud project. ``google-genai`` ships with
+``pip install openbtk`` (ADR-0010); this provider is only usable once you also
+supply Google Cloud credentials.
 """
 
 from __future__ import annotations

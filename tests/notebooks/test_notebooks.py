@@ -6,10 +6,12 @@ Two layers:
   exist; each was executed before it was committed (its outputs are stored and
   none is an error); none leaks a machine-specific path; each says its data is
   fictitious; relative links between notebooks resolve.
-* **Execution** (needs ``pip install "openbtk[notebooks]"`` plus whatever extra a
-  notebook uses): every notebook is run top to bottom in a fresh kernel, in an
-  empty working directory, and must finish without an error. This is what stops
-  a tutorial from quietly rotting when the API moves.
+* **Execution** (needs ``pip install "openbtk[notebooks]"``, which pulls in
+  everything else a notebook needs since ``pip install openbtk`` installs every
+  functional dependency unconditionally -- ADR-0010): every notebook is run top
+  to bottom in a fresh kernel, in an empty working directory, and must finish
+  without an error. This is what stops a tutorial from quietly rotting when the
+  API moves.
 """
 
 from __future__ import annotations
