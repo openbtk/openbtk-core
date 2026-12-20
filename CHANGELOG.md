@@ -8,6 +8,16 @@ While the version was `0.x`, breaking changes could land in a minor release and 
 recorded here. From `1.0`, a breaking change needs a major
 ([`04_API_DESIGN.md`](docs/04_API_DESIGN.md) §9).
 
+## [1.0.1] — 2026-12-20
+
+### Fixed
+- **PyPI's "Development Status" classifier was still `3 - Alpha`** in `1.0.0`'s
+  metadata, left over from before the project reached v1.0. PyPI bakes classifiers
+  into a release's metadata at build time and never lets it be edited afterward, so
+  `1.0.0`'s PyPI page keeps showing Alpha permanently; this release corrects it to
+  `5 - Production/Stable` for every version from here on. No code or behaviour
+  change.
+
 ## [1.0.0] — 2026-12-20
 
 **v1.0.** Every M11 gate that code and CI can close is closed: API freeze with a
