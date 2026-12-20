@@ -3,16 +3,27 @@
     python -m openbtk.eval.deid_benchmark --dataset n2c2 --path /data/n2c2_2014 \
         --recognizers rule ner --json result.json --markdown result.md
 
-Runs the real ``DeidEngine`` over a credentialed dataset the caller already
-holds and scores it with the same code M2's CI accuracy gate uses
+    python -m openbtk.eval.deid_benchmark --dataset meddocan \
+        --path /data/meddocan/test/brat --recognizers rule \
+        --json result.json --markdown result.md
+
+Runs the real ``DeidEngine`` over a dataset the caller already holds and
+scores it with the same code M2's CI accuracy gate uses
 (``openbtk.eval.deid``). Documents are streamed one at a time; the report
 holds counts and category names only, never document text.
 
-**This command has not been run against the real n2c2/i2b2 corpus** -- that
-data is Data-Use-Agreement-restricted and the environment this was built in
-does not have it. It is exercised end to end against hand-built files in the
-same format (``tests/unit/eval/test_deid_benchmark.py``). No i2b2/n2c2 number
-is published anywhere in this repository; see ``mkdocs/benchmarks.md``.
+**n2c2/i2b2 has not been run against this harness.** That corpus is
+Data-Use-Agreement-restricted, and -- since ADR-0009 -- registration for new
+applicants has been closed since 2024-09-06 with no restoration date, so this
+is a standing blocker rather than a pending task. The ``n2c2`` reader is
+exercised end to end against hand-built files in the published annotation
+scheme (``tests/unit/eval/test_deid_benchmark.py``), never the real corpus.
+
+**MEDDOCAN has been run.** It is openly licensed (CC BY 4.0, no DUA), and
+this command's published number on it (``mkdocs/benchmarks.md``) is a real
+result on real annotated clinical text -- in Spanish. See ADR-0009 and that
+page's own caveats before treating it as an English de-identification
+accuracy claim.
 
 Exit status: 0 on success, 2 if the dataset is unavailable or malformed, or a
 requested recognizer's optional dependency is missing (message on stderr).
@@ -35,7 +46,10 @@ from openbtk.eval.deid import evaluate_deid, format_markdown, report_dict
 if TYPE_CHECKING:
     from collections.abc import Sequence
 
-_DATASET_KEYS = {"n2c2": "dataset.clinical_text.n2c2_deid"}
+_DATASET_KEYS = {
+    "n2c2": "dataset.clinical_text.n2c2_deid",
+    "meddocan": "dataset.clinical_text.meddocan",
+}
 
 
 def _err(message: str) -> None:
@@ -47,7 +61,7 @@ def _err(message: str) -> None:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="python -m openbtk.eval.deid_benchmark",
-        description="Score DeidEngine against a credentialed de-id dataset.",
+        description="Score DeidEngine against a de-identification dataset.",
     )
     parser.add_argument("--dataset", required=True, choices=sorted(_DATASET_KEYS))
     parser.add_argument(
@@ -84,7 +98,10 @@ def main(argv: Sequence[str] | None = None) -> int:
         _err(f"error: {e}")
         return 2
     if result.n_documents == 0:
-        _err("error: the dataset directory contains no *.xml documents.")
+        _err(
+            "error: the dataset directory contains no documents in the "
+            f"expected format for '{args.dataset}'."
+        )
         return 2
 
     title = f"{dataset.name} -- recognizers: {', '.join(args.recognizers)}"

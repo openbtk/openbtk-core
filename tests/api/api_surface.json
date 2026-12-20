@@ -1008,6 +1008,8 @@
       "kind": "class",
       "members": {
         "f1": "property",
+        "f2": "property",
+        "f_beta": "(beta: float) -> float",
         "precision": "property",
         "recall": "property"
       }

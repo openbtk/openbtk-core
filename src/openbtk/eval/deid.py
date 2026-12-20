@@ -95,6 +95,33 @@ class CategoryMetrics(BaseModel):
         p, r = self.precision, self.recall
         return 2 * p * r / (p + r) if (p + r) else 0.0
 
+    def f_beta(self, beta: float) -> float:
+        """The general F-beta score: ``f_beta(1.0)`` is ``f1``.
+
+        Example:
+            >>> m = CategoryMetrics(
+            ...     true_positives=3, false_positives=1, false_negatives=1
+            ... )
+            >>> round(m.f_beta(1.0), 4) == round(m.f1, 4)
+            True
+        """
+        p, r = self.precision, self.recall
+        denom = (beta**2 * p) + r
+        return (1 + beta**2) * p * r / denom if denom else 0.0
+
+    @property
+    def f2(self) -> float:
+        """F2: recall weighted twice as heavily as precision.
+
+        Philter and PhysioNet's own ``deid`` package report F2 (or recall
+        alone) rather than F1, on the view a missed identifier costs more
+        than an over-redaction -- the same reasoning behind this project's
+        recall-biased default (ADR-0006). Published alongside F1, not in
+        place of it, so a reader can judge both trade-offs rather than
+        whichever one the publisher preferred.
+        """
+        return self.f_beta(2.0)
+
 
 class EvaluationResult(BaseModel):
     """Scores for one benchmark run. Counts and category names only."""
@@ -212,7 +239,7 @@ def evaluate_deid(
 
 
 def report_dict(result: EvaluationResult) -> dict[str, object]:
-    """A JSON-serialisable report including the derived precision/recall/F1
+    """A JSON-serialisable report including the derived precision/recall/F1/F2
     (Pydantic properties are not part of ``model_dump``). Counts and category
     names only -- safe to share.
     """
@@ -225,6 +252,7 @@ def report_dict(result: EvaluationResult) -> dict[str, object]:
             "precision": m.precision,
             "recall": m.recall,
             "f1": m.f1,
+            "f2": m.f2,
         }
 
     return {
@@ -250,8 +278,8 @@ def format_markdown(
         f"{result.n_documents} documents; matching: relaxed span overlap "
         "(any overlapping detection counts).",
         "",
-        "| Category | TP | FP | FN | Precision | Recall | F1 |",
-        "|---|---:|---:|---:|---:|---:|---:|",
+        "| Category | TP | FP | FN | Precision | Recall | F1 | F2 |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for category in sorted(result.per_category, key=lambda c: c.value):
         m = result.per_category[category]
@@ -270,5 +298,6 @@ def format_markdown(
 def _row(label: str, m: CategoryMetrics) -> str:
     return (
         f"| {label} | {m.true_positives} | {m.false_positives} | "
-        f"{m.false_negatives} | {m.precision:.3f} | {m.recall:.3f} | {m.f1:.3f} |"
+        f"{m.false_negatives} | {m.precision:.3f} | {m.recall:.3f} | "
+        f"{m.f1:.3f} | {m.f2:.3f} |"
     )

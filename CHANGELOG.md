@@ -9,8 +9,48 @@ recorded here.
 
 ## [Unreleased]
 
+### Added
+
+- **A real, reproducible de-identification benchmark on an openly licensed
+  corpus** (roadmap task 11.6, ADR-0009). i2b2/n2c2 registration has been
+  closed to new applicants since 2024-09-06 with no restoration date, so the
+  v1.0 release gate is now a reproducible number on a corpus anyone can
+  obtain, rather than specifically an i2b2 number. `MeddocanDataset`
+  (`dataset.clinical_text.meddocan`) reads the MEDDOCAN Spanish clinical
+  de-identification corpus (CC BY 4.0, open Zenodo download, no DUA, no
+  registration) in brat standoff format; offsets are 0-indexed character
+  offsets with an exclusive end, verified directly against the downloaded
+  corpus. `python -m openbtk.eval.deid_benchmark --dataset meddocan` runs it
+  through the same scorer the CI accuracy gate and the n2c2 harness use.
+  `mkdocs/benchmarks.md` publishes the result -- precision, recall, F1 and
+  **F2** (added to `CategoryMetrics`/`report_dict`/`format_markdown`; Philter
+  and PhysioNet's own `deid` package report F2 rather than F1, matching this
+  project's recall-biased default) -- with the taxonomy mapping and four
+  explicit reviewer objections to reading it as an English accuracy claim,
+  since it is a measurement of an English-tuned rule engine running on
+  Spanish text, not of Spanish de-identification done properly. No NER
+  ensemble number is published for MEDDOCAN: `NERRecognizer` hardcodes an
+  English-only spaCy model, so running it on Spanish text would not be a
+  meaningful measurement. A nightly CI job downloads and checksum-verifies
+  the corpus fresh every run (`tests/accuracy/test_meddocan_f1.py`, gated
+  behind `OPENBTK_SLOW_TESTS=1`); nothing from it is ever vendored into the
+  repository.
+
 ### Changed
 
+- Comments, docstrings and config remarks no longer cite the internal
+  specification files by filename. Those files are untracked, so every such
+  citation pointed at something a reader who clones this repository cannot
+  open; two of them were live 404s on the published documentation site, which
+  linked to an architecture decision record by a URL under a path that is not
+  in the repository. References now name the document in prose and keep the
+  section number, and decision records are cited by their identifier
+  (`ADR-0001`) rather than by a path. 212 references across 101 files.
+  **No behaviour change** -- the only edits under `src/` are comments and
+  docstrings.
+- `.gitignore` now excludes `graphify-out/`, the output directory of a
+  developer-only knowledge-graph tool that is installed globally and is
+  deliberately not a project dependency.
 - **`pip install openbtk` now installs every functional dependency** — no
   extras are required for any feature (clinical text, EHR, retrieval, LLM
   providers, de-identification NER, evaluation, or the LangChain/LangGraph
@@ -50,6 +90,13 @@ recorded here.
   with the top-level package gone — so the job was never actually proving
   what it claims to. Now uninstalls the sub-packages too and removes the
   leftover namespace directories before checking.
+- `tests/integration/test_rag_pipeline.py` could hang for hours on CI's macOS
+  runners: it builds a real `HuggingFaceEmbeddingProvider`, which downloads a
+  model from the Hub, but — unlike every other such test — was never gated
+  behind `OPENBTK_SLOW_TESTS=1`. Before ADR-0010 this was moot, since torch
+  and faiss were optional extras and the test was always skipped; making them
+  unconditional silently exposed this path for the first time. Now gated the
+  same way the rest of the suite's slow, network-dependent tests are.
 
 ## [0.7.2] — 2026-12-05
 

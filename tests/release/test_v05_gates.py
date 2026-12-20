@@ -1,23 +1,29 @@
-"""The v0.5 release gates (docs/02_PRD.md section 7, "v0.5 -- Credibility"),
-checked mechanically.
+"""The v0.5 release gates (the product requirements' "v0.5 -- Credibility"
+section), checked mechanically.
 
-The PRD's rule is "a gate is not met until it is demonstrated in CI", so each
-gate below is a test that fails if the evidence goes away. Gates whose
-evidence is a *behaviour* (the Synthea-shaped EHR round trip, the RAG
-pipeline, the guardrails) are proven by their own test suites; what this file
-adds is the audit that those suites, registrations, workflows and docs still
-exist and still meet the numeric thresholds -- so a gate cannot be quietly
-lost in a refactor.
+The requirements' rule is "a gate is not met until it is demonstrated in
+CI", so each gate below is a test that fails if the evidence goes away.
+Gates whose evidence is a *behaviour* (the Synthea-shaped EHR round trip,
+the RAG pipeline, the guardrails) are proven by their own test suites; what
+this file adds is the audit that those suites, registrations, workflows and
+docs still exist and still meet the numeric thresholds -- so a gate cannot
+be quietly lost in a refactor.
 
-One gate cannot be proven from inside the repository, and this file says so
-rather than pretending (a second, the live site, is checked by request and
-recorded in the CHANGELOG -- Pages is a repository setting, not code):
+One gate's ORIGINAL form cannot be proven from inside the repository, and
+this file says so rather than pretending (a second, the live site, is
+checked by request and recorded in the CHANGELOG -- Pages is a repository
+setting, not code):
 
-* **Published de-id benchmark on i2b2/n2c2** -- the harness exists (tested),
-  but the corpus is Data-Use-Agreement-restricted and has never been run. The
-  gate test is a *strict* xfail: it flips to a failure the moment a real
-  result is published, forcing whoever publishes it to remove the xfail and
-  close the gate deliberately.
+* **Published de-id benchmark on i2b2/n2c2, specifically** -- the harness
+  exists (tested), but the corpus has been closed to new applicants since
+  2024-09-06 with no restoration date (ADR-0009), which is a standing
+  external blocker rather than a task awaiting a DUA holder. ADR-0009
+  reclassifies the v1.0 gate itself: it is now a reproducible number on an
+  openly licensed corpus, which `TestMeddocanBenchmark` below confirms is
+  met. The i2b2-specific test stays a *strict* xfail: it flips to a failure
+  the moment a real i2b2/n2c2 result is published, forcing whoever
+  publishes it to remove the xfail and close that gate deliberately -- it
+  is not required for v1.0, only tracked honestly.
 """
 
 from __future__ import annotations
@@ -60,14 +66,40 @@ class TestDeidBenchmark:
     @pytest.mark.xfail(
         strict=True,
         reason=(
-            "OPEN GATE: no i2b2/n2c2 result is published -- the corpus is "
-            "DUA-restricted and has not been run. Remove this xfail when a "
-            "real result is added to mkdocs/benchmarks.md."
+            "TRACKED, NOT REQUIRED (ADR-0009): no i2b2/n2c2 result is "
+            "published -- registration has been closed to new applicants "
+            "since 2024-09-06 with no restoration date, a standing external "
+            "blocker, not a pending task. The v1.0 gate this test once "
+            "represented is satisfied instead by the MEDDOCAN benchmark "
+            "(TestMeddocanBenchmark below). Remove this xfail only if a real "
+            "i2b2/n2c2 result is ever added to mkdocs/benchmarks.md."
         ),
     )
     def test_an_i2b2_n2c2_result_is_published(self) -> None:
         page = (_ROOT / "mkdocs" / "benchmarks.md").read_text(encoding="utf-8")
         assert "**Not run.**" not in page
+
+
+class TestMeddocanBenchmark:
+    """The ADR-0009 replacement gate: a reproducible number on an openly
+    licensed corpus, in place of the i2b2/n2c2 number that cannot currently
+    be obtained by any new applicant."""
+
+    def test_the_dataset_adapter_is_registered(self) -> None:
+        keys = _registry_keys("dataset", "openbtk.data.clinical_text")
+        assert "dataset.clinical_text.meddocan" in keys
+
+    def test_a_reproducible_meddocan_benchmark_is_published(self) -> None:
+        page = (_ROOT / "mkdocs" / "benchmarks.md").read_text(encoding="utf-8")
+        assert "benchmark:meddocan:start" in page
+        assert "--dataset meddocan" in page
+
+    def test_the_page_states_the_result_is_spanish_not_english(self) -> None:
+        """The single most important caveat on this benchmark -- if it is
+        ever edited away, that is a release blocker, not a style nit."""
+        page = (_ROOT / "mkdocs" / "benchmarks.md").read_text(encoding="utf-8")
+        assert "Spanish" in page
+        assert "English" in page
 
 
 class TestEHR:

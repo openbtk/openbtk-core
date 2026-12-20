@@ -4,6 +4,7 @@
     "chunker.clinical_text.section_aware"
   ],
   "dataset": [
+    "dataset.clinical_text.meddocan",
     "dataset.clinical_text.n2c2_deid"
   ],
   "embedding": [
