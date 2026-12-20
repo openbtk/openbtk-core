@@ -279,10 +279,13 @@ class TestFailures:
         self, monkeypatch: pytest.MonkeyPatch
     ) -> None:
         def missing(name: str, extra: str) -> None:
-            raise MissingDependencyError(f"Install openbtk[{extra}] for {name}.")
+            raise MissingDependencyError(
+                f"'{name}' is required but not installed. "
+                "Try: pip install --force-reinstall openbtk"
+            )
 
         monkeypatch.setattr(cross_encoder, "require", missing)
-        with pytest.raises(MissingDependencyError, match=r"openbtk\[text\]"):
+        with pytest.raises(MissingDependencyError, match=r"force-reinstall openbtk"):
             CrossEncoderReranker().rerank("a", _hits("a"))
 
     def test_other_failures_become_retrieval_errors_without_the_content(

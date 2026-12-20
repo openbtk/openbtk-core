@@ -410,8 +410,8 @@ def cmd_deid(args: argparse.Namespace) -> Result:
     if "ner" not in recognizers:
         sys.stderr.write(
             "warning: without the NER recognizer, names and street addresses are "
-            "NOT detected. Use --recognizers rule,ner (needs openbtk[text] and a "
-            "spaCy model; see `openbtk doctor`).\n"
+            "NOT detected. Use --recognizers rule,ner (needs a spaCy model; "
+            "see `openbtk doctor`).\n"
         )
     total = sum(categories.values())
     return 0, (

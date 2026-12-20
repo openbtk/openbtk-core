@@ -40,8 +40,8 @@ def test_require_caches_across_calls() -> None:
 def test_require_raises_missing_dependency_error_for_nonexistent_module() -> None:
     with pytest.raises(MissingDependencyError) as exc_info:
         require("this_module_definitely_does_not_exist_xyz", extra="fake-extra")
-    assert "fake-extra" in str(exc_info.value)
-    assert "pip install" in str(exc_info.value)
+    assert "this_module_definitely_does_not_exist_xyz" in str(exc_info.value)
+    assert "pip install --force-reinstall openbtk" in str(exc_info.value)
 
 
 def test_missing_dependency_error_context_names_module_and_extra() -> None:

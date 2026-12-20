@@ -24,21 +24,22 @@ fit.
 
 ## Setting up a development environment
 
-Requires Python 3.11+.
+Requires Python 3.12 (see [stability.md](mkdocs/stability.md#supported-environments)
+for why the supported range is narrower than a typical library's).
 
 ```bash
 git clone https://github.com/openbtk/openbtk-core.git
 cd openbtk-core
 python -m venv .venv
 source .venv/bin/activate       # .venv\Scripts\activate on Windows
-pip install -e ".[dev,text]"
+pip install -e ".[dev]"
 ```
 
-`dev` brings in pytest, mypy, ruff and friends; `text` brings in the clinical
-text modality's optional dependencies (medspaCy, spaCy, pandas) so the full
-test suite can actually run. Install additional extras (`ehr`, `retrieval`,
-`llms`, `langchain`) as needed for the area you're working on, or `all` for
-everything.
+Every functional dependency is installed unconditionally (ADR-0010), so
+`.[dev]` alone — `dev` brings in pytest, mypy, ruff and friends — is enough
+for the full test suite to run with nothing skipped. The old extra names
+(`text`, `ehr`, `retrieval`, `llms`, `langchain`, `all`, ...) still work as
+no-op aliases if you have them in muscle memory, but they do nothing now.
 
 Install the pre-commit hooks so lint/type/security checks run before you
 commit rather than after you push:

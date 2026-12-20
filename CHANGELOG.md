@@ -9,7 +9,47 @@ recorded here.
 
 ## [Unreleased]
 
-Nothing yet.
+### Changed
+
+- **`pip install openbtk` now installs every functional dependency** — no
+  extras are required for any feature (clinical text, EHR, retrieval, LLM
+  providers, de-identification NER, evaluation, or the LangChain/LangGraph
+  adapter). The old extra names (`text`, `ehr`, `retrieval`, `llms`, `eval`,
+  `bedrock`, `vertex`, `langchain`, `langgraph`, `all`) still work as no-op
+  aliases so existing install commands keep succeeding; they just no longer
+  do anything, since the packages they named are now installed unconditionally.
+  `dev`, `docs` and `notebooks` remain real, genuinely-optional extras
+  (contributor/CI tooling, not library features). Import speed and the
+  LangChain-confinement guarantee (ADR-0001) are unaffected — see ADR-0010.
+- `OpenBTKChatModel` (`openbtk.integrations.langchain`) gained a
+  `require_finish_signal` field, inherited from a newer `langchain-core`
+  pulled in now that it is an unconditional dependency. Additive only —
+  no existing field changed or was removed.
+- **Supported Python is now 3.12 only** (`requires-python` is now
+  `>=3.12,<3.13`, narrowed from `>=3.11`). Two of ADR-0010's now-unconditional
+  dependencies each exclude one end of the old range: scispacy's latest
+  release (0.6.2) has no 3.13-compatible build, and medspacy's own `spacy`
+  pin excludes 3.11 given our `spacy>=3.8` requirement. 3.12 is the only
+  version both agree on. See the `scispacy`/`medspacy` dependency comments in
+  `pyproject.toml` and [stability.md](mkdocs/stability.md#supported-environments)
+  for the full reasoning; revisit either ceiling once the respective upstream
+  relaxes it.
+
+### Fixed
+
+- CI's `security` job now ignores eight CVEs (`chromadb` 1.5.9 and the
+  `orjson` it pulls in transitively) that have no fixed release available
+  upstream yet; openbtk's embedded usage of both does not exercise the
+  affected (server/auth/multi-tenant, or attacker-controlled-input) code
+  paths. See the comment above the `pip-audit` call for the full list and
+  reasoning — re-check and shrink this list as upstream fixes ship.
+- CI's `test-no-langchain` job's own self-check was silently broken: `pip
+  uninstall langgraph` leaves sibling sub-packages (`langgraph-checkpoint`,
+  `langgraph-prebuilt`) in place, and their files under the shared
+  `langgraph/` namespace package kept `import langgraph` succeeding even
+  with the top-level package gone — so the job was never actually proving
+  what it claims to. Now uninstalls the sub-packages too and removes the
+  leftover namespace directories before checking.
 
 ## [0.7.2] — 2026-12-05
 

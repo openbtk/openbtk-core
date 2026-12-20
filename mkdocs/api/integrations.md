@@ -1,7 +1,8 @@
 # LangChain and LangGraph
 
-The optional adapter, installed with `pip install "openbtk[langchain]"`. See the
-[guide](../langchain.md) for worked examples.
+`langchain-core` and `langgraph` ship with `pip install openbtk` — no extra
+required. This remains the only module in openbtk permitted to import them.
+See the [guide](../langchain.md) for worked examples.
 
 ::: openbtk.integrations.langchain.embeddings.OpenBTKEmbeddings
 

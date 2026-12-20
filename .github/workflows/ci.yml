@@ -24,6 +24,16 @@ env:
 # `src.core` and `mypy openbtk`, neither of which resolved. Current: M0.
 # Pending: test-modules (M3), test-security (M1), test-accuracy (M2), docs (M4).
 # test-langchain / test-no-langchain (M8) are the two halves of ADR-0001.
+#
+# ADR-0010: `pip install openbtk[...]` extras are gone (empty no-op aliases
+# only, kept for anyone who already typed one). Every functional dependency
+# is now unconditional, so `.[dev]` alone installs what every job below used
+# to need a different extras combination for. Jobs that existed specifically
+# to fill a gap test-core's own install did not cover (test-ehr, test-docs,
+# test-cloud-sdks and others) are KEPT, because each still proves something
+# test-core's pass/fail alone does not -- typically "and nothing was silently
+# skipped" -- just with a simpler install line. test-no-langchain is the one
+# job that changed in substance, not just syntax: see its own comment.
 
 jobs:
   lint:
@@ -70,20 +80,37 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      # [langchain]: openbtk.integrations.langchain subclasses langchain-core
-      # types at import time, so mypy needs them to check it.
-      - run: pip install -e ".[dev,langchain]"
+      # langchain-core is a base dependency (ADR-0010): openbtk.integrations.
+      # langchain subclasses its types at import time, so mypy needs it
+      # present to check that file, and `.[dev]` alone now guarantees that.
+      - run: pip install -e ".[dev]"
       - run: mypy --strict
 
   # The widest matrix in the project. Installability across platforms is where
-  # v1 died, and this job is the direct answer to it.
+  # v1 died, and this job is the direct answer to it. Before ADR-0010 this
+  # installed deliberately without extras; now `.[dev]` IS the full install
+  # (every functional dependency is unconditional), so this matrix proves the
+  # real, complete install resolves and works on all three OSes -- a
+  # strictly stronger claim than the old "light install works everywhere"
+  # one, at the cost of pulling torch et al. three times. Python itself is
+  # no longer a matrix axis: see the python: line below for why.
   test-core:
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
-        python: ["3.11", "3.12", "3.13"]
+        # 3.12 only: scispacy has no 3.13-compatible release (latest, 0.6.2,
+        # declares Requires-Python <3.13), and medspacy's own spacy pin
+        # excludes 3.11 (spacy<3.8 below "3.12", conflicting with our own
+        # spacy>=3.8). See pyproject.toml's dependencies comment.
+        python: ["3.12"]
     runs-on: ${{ matrix.os }}
+    # Safety net, not the fix: a real hang (test_rag_pipeline.py downloading
+    # a HuggingFace model with no OPENBTK_SLOW_TESTS gate, fixed 2026-12-20)
+    # burned a full 6-hour default timeout on macOS before being cancelled.
+    # The actual fix is gating every network/model-download test behind
+    # OPENBTK_SLOW_TESTS; this just bounds the blast radius of the next one.
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -93,10 +120,10 @@ jobs:
           python-version: ${{ matrix.python }}
           cache: pip
 
-      - name: Install core + dev ONLY (zero optional extras)
+      - name: Install (every functional dependency is unconditional -- ADR-0010)
         run: pip install -e ".[dev]"
 
-      - name: Import with zero extras
+      - name: Import
         run: python -c "import openbtk; print(openbtk.__version__)"
 
       # Run from a directory outside the repository. A path-relative import
@@ -115,9 +142,14 @@ jobs:
             exit "$status"
           fi
 
-  # v0.5 gate "FHIR R4 + OMOP loaders; Synthea round-trip": test-core installs
-  # zero extras, so its EHR tests skip (by design). This job installs [ehr] and
-  # FAILS if any of them still skips, so the gate is demonstrated, not assumed.
+  # v0.5 gate "FHIR R4 + OMOP loaders; Synthea round-trip". Before ADR-0010,
+  # test-core ran with no EHR packages installed, so this job existed to
+  # install [ehr] and prove the gate with none skipped. The packages are now
+  # unconditional (test-core's own run already exercises them), so this job's
+  # remaining, still-real purpose is narrower but not redundant: it fails if
+  # a test that should run is still SKIPPING for some other reason (a stale
+  # marker, a wrong availability check) -- a thing "the suite passed" alone
+  # cannot distinguish from "the relevant tests quietly never ran".
   test-ehr:
     runs-on: ubuntu-latest
     steps:
@@ -126,7 +158,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -e ".[dev,ehr]"
+      - run: pip install -e ".[dev]"
       - name: EHR tests, none skipped (from outside the repository)
         working-directory: ${{ runner.temp }}
         run: |
@@ -140,12 +172,13 @@ jobs:
           suite = suite if suite.tag == "testsuite" else suite[0]
           skipped, tests = int(suite.get("skipped")), int(suite.get("tests"))
           assert tests > 50, f"suspiciously few EHR tests ran: {tests}"
-          assert skipped == 0, f"{skipped} EHR tests skipped -- [ehr] extra not effective"
+          assert skipped == 0, f"{skipped} EHR tests skipped despite the full install"
           print(f"{tests} EHR tests, 0 skipped")
           PY
 
   # ADR-0001, half one: the adapter really works against real langchain-core
-  # and langgraph (not mocks of them).
+  # and langgraph (not mocks of them). Unaffected by ADR-0010 -- they were
+  # already installed for this job, just via an extra rather than by default.
   test-langchain:
     runs-on: ubuntu-latest
     steps:
@@ -154,23 +187,54 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -e ".[dev,langchain,langgraph]"
+      - run: pip install -e ".[dev]"
       - name: Adapter tests (from outside the repository)
         working-directory: ${{ runner.temp }}
         run: pytest "${{ github.workspace }}/tests/unit/integrations" -v -p no:cacheprovider
 
-  # ADR-0001, half two: everything else works with langchain-core ABSENT.
+  # ADR-0001's architectural claim -- only openbtk.integrations.langchain may
+  # import langchain-core/langgraph, nothing else in the codebase does -- is
+  # unchanged and is what this job still proves. ADR-0010 changed HOW: before,
+  # the ordinary install simply never included them, so "install without the
+  # extra" was itself the absent state. Now they are unconditional, so there
+  # is no install line that leaves them out -- this job instead installs
+  # normally, then explicitly UNINSTALLS them, and proves the rest of the
+  # suite still passes. This is no longer a supported end-user install mode
+  # (ADR-0010: there is only one install now); it is a standing internal
+  # check that nothing outside the adapter has quietly started depending on
+  # them, which the import-linter contract below already checks statically
+  # and this re-confirms at runtime.
   test-no-langchain:
     runs-on: ubuntu-latest
+    timeout-minutes: 20  # same safety net as test-core -- see its comment
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -e ".[dev,ehr]"   # deliberately NOT [langchain]
+      - run: pip install -e ".[dev]"
+      # langgraph-checkpoint and langgraph-prebuilt install files directly
+      # into the shared langgraph/ namespace package (PEP 420), so they must
+      # be uninstalled too -- and pip's uninstall leaves the now-empty
+      # langgraph/{cache,checkpoint,store} directories behind, which still
+      # satisfy a namespace-package import. Removing those explicitly is
+      # what makes the "really absent" check below mean anything (verified
+      # empirically: without this, `import langgraph` still succeeds).
+      - run: pip uninstall -y langchain-core langchain langgraph langgraph-checkpoint langgraph-prebuilt langgraph-sdk
       - name: Confirm langchain-core and langgraph are really absent
         run: |
+          python - <<'PY'
+          import pathlib
+          import sysconfig
+
+          purelib = pathlib.Path(sysconfig.get_paths()["purelib"])
+          for leftover in ("langchain", "langchain_core", "langgraph"):
+              path = purelib / leftover
+              if path.exists():
+                  import shutil
+                  shutil.rmtree(path)
+          PY
           python - <<'PY'
           import importlib.util
           present = [m for m in ("langchain_core", "langchain", "langgraph")
@@ -181,10 +245,11 @@ jobs:
         working-directory: ${{ runner.temp }}
         run: pytest "${{ github.workspace }}/tests" --ignore="${{ github.workspace }}/tests/unit/integrations" -q -p no:cacheprovider
 
-  # Every code example on the documentation site is executed. Some need an extra
-  # (the EHR guide needs [ehr]; the adapter's API page needs [langchain]), which
-  # test-core does not install, so this job installs them and FAILS if anything
-  # skipped -- otherwise those examples would never run anywhere.
+  # Every code example on the documentation site is executed. Before
+  # ADR-0010 several extras were needed here that test-core's install did
+  # not cover; `.[dev]` now installs everything, so this job's only
+  # remaining distinct purpose is the "nothing silently skipped" check below
+  # -- kept for the same reason as test-ehr.
   test-docs:
     runs-on: ubuntu-latest
     steps:
@@ -193,7 +258,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -e ".[dev,ehr,eval,langchain,langgraph]"
+      - run: pip install -e ".[dev]"
       - name: Docs examples, none skipped (from outside the repository)
         working-directory: ${{ runner.temp }}
         run: |
@@ -220,10 +285,11 @@ jobs:
           PY
 
   # The eight tutorial notebooks are EXECUTED, top to bottom, in fresh kernels.
-  # They need extras test-core does not install (ehr, langchain, langgraph, the
-  # notebook tooling, and faiss -- installed directly because the [retrieval]
-  # extra also pulls Chroma and Qdrant, which no notebook uses). Fails on any skip,
-  # or the tutorials would silently stop being tested.
+  # `notebooks` is the one extra ADR-0010 kept genuinely optional -- it is
+  # documentation-testing tooling (nbclient/nbformat/ipykernel), not a
+  # library feature -- so it is still installed explicitly; everything else
+  # the notebooks touch is now unconditional. Fails on any skip, or the
+  # tutorials would silently stop being tested.
   test-notebooks:
     runs-on: ubuntu-latest
     steps:
@@ -232,7 +298,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -e ".[dev,ehr,langchain,langgraph,notebooks]" faiss-cpu
+      - run: pip install -e ".[dev,notebooks]"
       - name: Execute every notebook (from outside the repository)
         working-directory: ${{ runner.temp }}
         run: |
@@ -249,7 +315,8 @@ jobs:
 
   # The docs site builds with --strict on every branch, so a broken cross-reference
   # or an unresolvable API directive is caught before merge, not after (docs.yml
-  # only runs on main). [langchain] because the adapter's API page imports it.
+  # only runs on main). langchain-core is a base dependency now (ADR-0010), so
+  # `.[docs]` alone resolves the adapter's API page.
   docs-build:
     runs-on: ubuntu-latest
     steps:
@@ -258,7 +325,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -e ".[docs,langchain]"
+      - run: pip install -e ".[docs]"
       - name: Build the docs (strict)
         shell: bash
         run: |
@@ -338,17 +405,36 @@ jobs:
           sys.exit(1 if found else 0)
           PY
 
-      - name: Known vulnerabilities in the core install (zero extras)
+      # ADR-0010 removed the "zero extras" vs "light extras" distinction --
+      # there is one install now (every functional dependency is
+      # unconditional), so the two separate audits this used to need have
+      # collapsed into the single one below.
+      - name: Known vulnerabilities in what `pip install openbtk` pulls in
         run: |
           python -m venv "$RUNNER_TEMP/core"
           "$RUNNER_TEMP/core/bin/pip" install --quiet --upgrade pip .
-          pip-audit --progress-spinner off --path "$("$RUNNER_TEMP/core/bin/python" -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')"
-
-      - name: Known vulnerabilities with the light extras
-        run: |
-          python -m venv "$RUNNER_TEMP/extras"
-          "$RUNNER_TEMP/extras/bin/pip" install --quiet --upgrade pip ".[ehr,langchain,langgraph]"
-          pip-audit --progress-spinner off --path "$("$RUNNER_TEMP/extras/bin/python" -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')"
+          pip-audit --progress-spinner off \
+            --path "$("$RUNNER_TEMP/core/bin/python" -c 'import sysconfig; print(sysconfig.get_paths()["purelib"])')" \
+            --ignore-vuln PYSEC-2026-311 --ignore-vuln PYSEC-2026-3814 \
+            --ignore-vuln PYSEC-2026-3815 --ignore-vuln PYSEC-2026-3813 \
+            --ignore-vuln PYSEC-2026-4404 --ignore-vuln PYSEC-2026-4405 \
+            --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4406
+          # Ignored IDs above (scanned 2026-12-20; this list should shrink,
+          # never grow, as upstream fixes ship -- re-check periodically):
+          # chromadb 1.5.9 (latest; no fixed release exists yet): pre-auth
+          # code injection, a second code-injection report, and two
+          # RBAC/multi-tenant-isolation bypasses (PYSEC-2026-311/3814/3815/
+          # 3813). All target chromadb's server/auth/multi-tenant mode;
+          # openbtk only uses chromadb embedded (openbtk.retrieval), with no
+          # auth layer or multi-tenant server exposed, so none of the
+          # vulnerable code paths are reachable here.
+          # orjson 3.13.0 (latest; pulled transitively by chromadb only, not
+          # a direct dependency): heap overflow on dumps(), use-after-free on
+          # loads() of a released memoryview, hash-collision key
+          # substitution on loads(), and a second heap overflow on nested
+          # arrays (PYSEC-2026-4404/4405/4403/4406). openbtk never calls
+          # orjson directly; chromadb's internal use is not attacker-
+          # controlled input in our embedded usage.
 
   test-cloud-sdks:
     # The cloud LLM providers (Bedrock, Vertex, Azure) are unit-tested against fake SDK
@@ -363,7 +449,7 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-      - run: pip install -e ".[dev,bedrock,vertex,eval]" openai
+      - run: pip install -e ".[dev]"
       - name: Providers against the real SDKs (from outside the repository)
         working-directory: ${{ runner.temp }}
         run: |

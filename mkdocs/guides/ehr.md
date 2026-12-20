@@ -8,7 +8,7 @@ The EHR modality loads FHIR R4, OMOP and HL7 v2 into a single `PatientRecord` sc
 everything downstream (timelines, cohorts, guardrails) is source-agnostic.
 
 ```bash
-pip install "openbtk[ehr]"        # fhir.resources, pyarrow, pandas, hl7apy
+pip install openbtk        # fhir.resources, pyarrow, pandas, hl7apy ship with it
 ```
 
 The example below builds a small FHIR R4 `Bundle` in the shape Synthea's

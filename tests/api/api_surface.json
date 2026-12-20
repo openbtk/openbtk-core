@@ -1427,6 +1427,7 @@
         "profile": false,
         "provider": true,
         "rate_limiter": false,
+        "require_finish_signal": false,
         "tags": false,
         "verbose": false
       },

@@ -180,6 +180,7 @@ class TestAsAModule:
             capture_output=True,
             text=True,
             check=False,
+            timeout=120,
         )
         assert proc.returncode == 2
         assert "Register at" in proc.stderr

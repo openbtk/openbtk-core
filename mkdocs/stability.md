@@ -76,10 +76,14 @@ For maintainers, the mechanism is `openbtk.core.deprecation` (`deprecated`,
 
 ## Supported environments
 
-Python **3.11 and later**. A Python version is dropped only in a minor release,
-announced in the release before, and never before it is end-of-life upstream.
-The six core dependencies keep their current lower bounds within a major;
-optional-extra ranges may widen freely and narrow only in a minor with a note.
+Python **3.12** (narrowed from 3.11-3.13 support: scispacy has no
+3.13-compatible release, and medspacy's own spacy pin excludes 3.11 given
+our spacy>=3.8 requirement -- see pyproject.toml's dependencies comment). A
+Python version is dropped only in a minor release, announced in the release
+before, and never before it is end-of-life upstream. Every functional
+dependency (ADR-0010) keeps its current lower bounds within a major; the
+`dev`, `docs` and `notebooks` extras may widen freely and narrow only in a
+minor with a note.
 
 `openbtk.integrations.langchain` is stable *as an Openbtk API*, but it adapts to
 `langchain-core`, whose own changes are outside our control ([ADR-0001](https://github.com/openbtk/openbtk-core/blob/main/docs/adr/0001-langchain-interop-not-fork.md)):

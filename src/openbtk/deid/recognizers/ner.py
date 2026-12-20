@@ -24,13 +24,13 @@ no-claim-without-a-benchmark
 rule forbids treating a made-up number as a benchmarked one, so
 ``_CONFIDENCE`` is labelled for exactly what it is.
 
-**Lazy, per the lazy-import and no-I/O-in-constructors rules.** ``spacy`` is an optional
-dependency (``pip install openbtk[text]``); importing this module needs
-none of it (the ``require()`` call happens inside ``_get_model()``, not at
-module scope). The model itself loads once, on the first ``detect()``
-call, cached at module level -- never in ``__init__``, so constructing a
-``NERRecognizer`` does no I/O and costs nothing whether or not spaCy is
-installed.
+**Lazy, per the lazy-import and no-I/O-in-constructors rules.** ``spacy`` ships
+with ``pip install openbtk`` (ADR-0010), but importing this module still
+needs none of it (the ``require()`` call happens inside ``_get_model()``, not
+at module scope) -- that is about import *speed*, not an optional install.
+The model itself loads once, on the first ``detect()`` call, cached at
+module level -- never in ``__init__``, so constructing a ``NERRecognizer``
+does no I/O and costs nothing before first use.
 
 **Never imported by ``openbtk.deid.recognizers.__init__``** (unlike
 ``RuleRecognizer``, which is eager because it is dependency-free): the

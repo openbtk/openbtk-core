@@ -6,12 +6,12 @@ Split deliberately in two:
     requires_model_download classvars, the label map, and -- importantly --
     that constructing an instance does no I/O (the no-I/O-in-constructors rule) even
     though this module's own docstring says the real model is heavy to
-    fetch. These must pass with zero extras installed.
+    fetch. These must pass before the spaCy model has been downloaded.
   * Real-detection tests (``@pytest.mark.slow``): actually run spaCy's
     ``en_core_web_sm`` pipeline. Skipped by default (tests/conftest.py's
     ``pytest_collection_modifyitems``); run with ``OPENBTK_SLOW_TESTS=1``
-    once ``pip install openbtk[text] && python -m spacy download
-    en_core_web_sm`` has been done.
+    once ``python -m spacy download en_core_web_sm`` has been done
+    (``spacy`` itself ships with ``pip install openbtk``, ADR-0010).
 """
 
 from __future__ import annotations

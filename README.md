@@ -114,7 +114,7 @@ Anyone building AI on clinical or biomedical data:
 
   | Configuration | Overall F1 | Notes |
   |---|---|---|
-  | Default (`recognizers=["rule"]`) | **0.933** | Zero extras required |
+  | Default (`recognizers=["rule"]`) | **0.933** | No spaCy model download required |
   | Full ensemble (`+ NER`) | **0.922** | Name recall 0.0 → 0.96; trades precision (~0.38) — disclosed, not hidden |
 
   Four transform modes (`REDACT`, `TAG`, `HASH`, `SURROGATE`) plus
@@ -139,8 +139,7 @@ Anyone building AI on clinical or biomedical data:
   (core tables in `pyarrow` batches) into one `PatientRecord` schema, with
   encounter-anchored timelines, composable cohort predicates, and a
   serializer that turns a patient timeline into text the clinical-text side
-  can chunk and embed. Exercised by a Synthea-shaped round-trip test (needs
-  `pip install "openbtk[ehr]"`).
+  can chunk and embed. Exercised by a Synthea-shaped round-trip test.
 - **LLM and embedding providers behind one interface**: OpenAI, Anthropic,
   HuggingFace-local and any OpenAI-compatible endpoint, plus configuration
   presets for MedGemma, Meditron and OpenBioLLM; embeddings from
@@ -159,14 +158,15 @@ Anyone building AI on clinical or biomedical data:
   vocabularies and UMLS (bring your own licence; the UMLS mapping call has
   not been verified against the live service).
 - **Evaluation and interop**: de-identification scoring shared by the CI
-  gate and the credentialed benchmark; recall@k, MRR and nDCG@k; and an
-  optional LangChain/LangGraph adapter that is tested against the real
-  libraries while the rest of the suite is verified to pass without them.
+  gate and the credentialed benchmark; recall@k, MRR and nDCG@k; and a
+  LangChain/LangGraph adapter — the only module allowed to import those
+  libraries — tested against the real libraries, while the rest of the suite
+  is verified to never need them (ADR-0001).
 
 ## Quick start
 
 ```bash
-pip install "openbtk[text]"
+pip install openbtk
 ```
 
 ```python
@@ -207,10 +207,11 @@ for step in manifest.steps:
 
 Every submodule you use (here, `openbtk.data.clinical_text`) must be
 imported explicitly — `import openbtk` alone stays deliberately light (no
-modality module, no heavy dependency, < 500 ms) so `pip install openbtk`
-with zero extras still works. This is documented behaviour, in
-[`openbtk/__init__.py`](src/openbtk/__init__.py)'s own module docstring, not
-an oversight.
+modality module, no heavy dependency, < 500 ms) regardless of what
+`pip install openbtk` put on disk, since heavy imports are lazy, resolved
+inside methods on first use, not at import time (ADR-0010). This is
+documented behaviour, in [`openbtk/__init__.py`](src/openbtk/__init__.py)'s
+own module docstring, not an oversight.
 
 This exact example — extracted from this README and executed — is what CI
 runs on every change; see [`tests/unit/test_readme.py`](tests/unit/test_readme.py).
@@ -247,21 +248,30 @@ assert concept is not None and concept.display.startswith("Type 2 diabetes")
 
 ## Installing
 
+```bash
+pip install openbtk
+```
+
+That's it — one command installs every feature: clinical text (loaders,
+de-id, chunking, pipelines), EHR (FHIR, OMOP), retrieval (FAISS, Chroma,
+Qdrant), LLM/embedding providers (OpenAI, Anthropic, local models) and the
+LangChain/LangGraph adapter. There is no `[extra]` to remember or get wrong
+(ADR-0010). Old commands like `pip install "openbtk[text]"` or
+`pip install "openbtk[ehr]"` still work — those extra names are kept as
+no-op aliases — they just no longer do anything beyond what the plain
+install already did.
+
 | What you get | Command |
 |---|---|
-| Core + clinical text (loaders, de-id, chunking, pipelines) | `pip install "openbtk[text]"` |
-| Everything | `pip install "openbtk[text,ehr,retrieval,llms,langchain]"` |
-| Core only (registry, config, provenance — no modality) | `pip install openbtk` |
-| Latest `main` from source | `pip install "openbtk[text] @ git+https://github.com/openbtk/openbtk-core.git"` |
+| Everything | `pip install openbtk` |
+| Latest `main` from source | `pip install "openbtk @ git+https://github.com/openbtk/openbtk-core.git"` |
 
-Optional extras: `text` (NER, medspaCy, tokenizers), `ehr` (FHIR, OMOP),
-`retrieval` (FAISS, Chroma, Qdrant), `llms` (OpenAI, Anthropic, local
-models), `langchain` (LangChain adapter), `langgraph` (to run LangGraph
-graphs). Each component that needs one says so, by name, when you construct
-it.
+Heavy dependencies load lazily, on first use, not at import time — reading a
+clinical note does not pay torch's import cost. Each component that needs
+one says so, by name, when you construct it.
 
-`openbtk[text]`'s optional NER recognizer additionally needs a downloaded
-spaCy model: `python -m spacy download en_core_web_sm`.
+The NER recognizer additionally needs a downloaded spaCy model:
+`python -m spacy download en_core_web_sm`.
 
 ## Design commitments
 
@@ -271,8 +281,10 @@ spaCy model: `python -m spacy download en_core_web_sm`.
   main example so far).
 - **Streaming by default** — memory is `O(batch)`, not `O(corpus)`. Measured:
   10M notes in 0.074 GB RSS, against a 4 GB target.
-- **Light core** — six runtime dependencies, no ML framework in core.
-  Reading a clinical note does not require installing PyTorch.
+- **Fast import, not a light install** — `import openbtk` alone stays under
+  500 ms regardless of what's on disk; heavy dependencies (torch, spaCy,
+  transformers, ...) load lazily, on first use, never at import time
+  (ADR-0010).
 - **Safe and provable by construction** — de-identification and run
   provenance are structural, not optional middleware.
 

@@ -1,8 +1,9 @@
 """``openbtk doctor``: what is installed, what is missing, and what to do.
 
-Everything here is a *presence* check. Extras are probed with
+Everything here is a *presence* check. Each feature area's modules (the old
+"extras", now unconditional dependencies per ADR-0010) is probed with
 ``importlib.util.find_spec`` (nothing heavy is imported, so ``doctor`` stays
-fast and cannot itself fail on a broken optional dependency). Credentials are
+fast and cannot itself fail on a broken dependency). Credentials are
 reported as set / not set **by name only** -- a value is never read into the
 report, printed or logged.
 """
@@ -16,8 +17,11 @@ import sys
 from importlib.metadata import PackageNotFoundError, version
 from typing import Any
 
-# extra -> the import names whose presence means the extra is usable. Kept in
-# step with pyproject.toml by a test (tests/unit/cli/test_doctor.py).
+# feature area -> the import names whose presence means it is usable. All of
+# these ship unconditionally with `pip install openbtk` (ADR-0010); this map
+# exists to catch a broken or manually trimmed environment, not to describe
+# an optional install. Kept in step with pyproject.toml by a test
+# (tests/unit/cli/test_doctor.py).
 EXTRA_MODULES: dict[str, tuple[str, ...]] = {
     "text": (
         "scispacy",
@@ -89,7 +93,11 @@ def collect() -> dict[str, Any]:
     for extra, info in extras.items():
         if not info["installed"]:
             names = ", ".join(info["missing"])
-            hints.append(f"pip install 'openbtk[{extra}]'  (missing: {names})")
+            hints.append(
+                f"pip install --force-reinstall openbtk  "
+                f"({extra} needs: {names} -- these ship with openbtk itself, "
+                "see ADR-0010)"
+            )
     if extras["text"]["installed"] and not spacy_ready:
         hints.append(
             f"python -m spacy download {SPACY_MODEL}  (needed by the NER recognizer)"
@@ -126,7 +134,7 @@ def format_text(report: dict[str, Any]) -> str:
         lines.append(
             f"  {'ok     ' if ver else 'MISSING'}  {name} {ver or ''}".rstrip()
         )
-    lines += ["", "Optional extras"]
+    lines += ["", "Feature areas"]
     for extra, info in report["extras"].items():
         state = "ok     " if info["installed"] else "missing"
         detail = "" if info["installed"] else f"  (needs: {', '.join(info['missing'])})"
