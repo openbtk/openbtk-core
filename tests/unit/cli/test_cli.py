@@ -30,6 +30,7 @@ def _run(*argv: str, cwd: Path | None = None) -> subprocess.CompletedProcess[str
         text=True,
         check=False,
         cwd=cwd,
+        timeout=120,
     )
 
 
@@ -533,6 +534,7 @@ class TestDoctor:
             text=True,
             check=False,
             env=env,
+            timeout=120,
         )
         report = json.loads(proc.stdout)
         assert report["credentials"]["OPENAI_API_KEY"] is True

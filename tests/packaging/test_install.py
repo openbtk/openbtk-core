@@ -90,6 +90,7 @@ def test_imports_from_a_different_working_directory(tmp_path: Path) -> None:
         capture_output=True,
         text=True,
         check=False,
+        timeout=120,
     )
     assert result.returncode == 0, result.stderr
     assert result.stdout.strip()
@@ -163,6 +164,7 @@ def test_import_time_generous_ceiling() -> None:
         capture_output=True,
         text=True,
         check=False,
+        timeout=120,
     )
     assert result.returncode == 0, result.stderr
     elapsed_ms = float(result.stdout.strip())

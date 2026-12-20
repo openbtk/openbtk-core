@@ -19,6 +19,21 @@ real model, not a multi-GB one, for a test that needs one loaded), a REAL
 their own optional dependency actually installed -- gated the same way
 the rest of this project gates on that, not assumed.
 
+Loading the real embedding model is a genuine network call (HuggingFace
+Hub), the same category of test as every other real-model/real-network
+test in this repo (tests/contract/test_embedding_contract.py,
+tests/contract/test_llm_contract.py, tests/unit/deid/test_ner_recognizer.py,
+...) -- so, like them, this file is gated behind ``OPENBTK_SLOW_TESTS=1``,
+not just dependency availability. Before ADR-0010, torch/faiss-cpu were
+optional extras, so the dependency check alone kept this skipped in
+test-core (zero extras); ADR-0010 made them unconditional, which silently
+turned this file on in test-core for the first time -- and it then hung
+for the CI job's full 6-hour timeout on a slow/flaky Hub connection
+(observed directly on macOS-latest, 2026-12-20), with nothing to show for
+it but a cancelled job. The missing OPENBTK_SLOW_TESTS gate was the actual
+bug; this restores the same discipline every other network-touching test
+in the suite already has.
+
 The one deliberately-fake piece is the LLM: no real API credentials are
 available in this environment, and what this test needs to prove is that
 **real chunk-level provenance survives the entire round trip** (a
@@ -31,6 +46,7 @@ applied throughout tests/unit/llms and tests/unit/embeddings.
 from __future__ import annotations
 
 import importlib.util
+import os
 import re
 from typing import TYPE_CHECKING, Any, ClassVar
 
@@ -64,10 +80,12 @@ _HAS_TORCH_AND_TRANSFORMERS = (
     and importlib.util.find_spec("transformers") is not None
 )
 _HAS_FAISS = importlib.util.find_spec("faiss") is not None
+_SLOW_TESTS_ENABLED = os.environ.get("OPENBTK_SLOW_TESTS") == "1"
 
 pytestmark = pytest.mark.skipif(
-    not (_HAS_TORCH_AND_TRANSFORMERS and _HAS_FAISS),
-    reason="requires the 'llms' extra (torch) and the 'retrieval' extra (faiss-cpu)",
+    not (_HAS_TORCH_AND_TRANSFORMERS and _HAS_FAISS and _SLOW_TESTS_ENABLED),
+    reason="requires a real HuggingFace Hub download; set OPENBTK_SLOW_TESTS=1 "
+    "(also needs torch+transformers and faiss-cpu installed)",
 )
 
 if _HAS_TORCH_AND_TRANSFORMERS:
