@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1626,8 +1626,8 @@ the n2c2 harness, so a published number and a regression gate cannot disagree.</
 
 <h2 id="full-ensemble-rule-ner">Full ensemble: rule + NER<a class="headerlink" href="#full-ensemble-rule-ner" title="Permanent link">&para;</a></h2>
 <p>Regenerate: <code>python tests/accuracy/report.py --recognizers rule,ner</code>
-(requires <code>pip install "openbtk[text]"</code> and
-<code>python -m spacy download en_core_web_sm</code>).</p>
+(requires <code>python -m spacy download en_core_web_sm</code> -- <code>spacy</code> itself ships
+with <code>pip install openbtk</code>).</p>
 <!-- benchmark:ner:start -->
 <h3 id="synthetic-corpus-recognizers-rule-ner">Synthetic corpus, recognizers: rule + ner<a class="headerlink" href="#synthetic-corpus-recognizers-rule-ner" title="Permanent link">&para;</a></h3>
 <p>25 documents; matching: relaxed span overlap (any overlapping detection counts).</p>

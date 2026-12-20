@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1260,6 +1260,12 @@
 
 <h1 id="quick-start">Quick start<a class="headerlink" href="#quick-start" title="Permanent link">&para;</a></h1>
 <h2 id="installing">Installing<a class="headerlink" href="#installing" title="Permanent link">&para;</a></h2>
+<div class="highlight"><pre><span></span><code>pip<span class="w"> </span>install<span class="w"> </span>openbtk
+</code></pre></div>
+<p>That's it — one command installs every feature (clinical text, EHR,
+retrieval, LLM/embedding providers, the LangChain/LangGraph adapter). There
+is no extra to remember or get wrong. Heavy dependencies still load lazily,
+on first use, not at import time, so <code>import openbtk</code> alone stays fast.</p>
 <table>
 <thead>
 <tr>
@@ -1269,26 +1275,16 @@
 </thead>
 <tbody>
 <tr>
-<td>Core + clinical text (loaders, de-id, chunking, pipelines)</td>
-<td><code>pip install "openbtk[text]"</code></td>
-</tr>
-<tr>
 <td>Everything</td>
-<td><code>pip install "openbtk[text,ehr,retrieval,llms,langchain]"</code></td>
-</tr>
-<tr>
-<td>Core only (registry, config, provenance — no modality)</td>
 <td><code>pip install openbtk</code></td>
 </tr>
 <tr>
 <td>Latest <code>main</code> from source</td>
-<td><code>pip install "openbtk[text] @ git+https://github.com/openbtk/openbtk-core.git"</code></td>
+<td><code>pip install "openbtk @ git+https://github.com/openbtk/openbtk-core.git"</code></td>
 </tr>
 </tbody>
 </table>
-<p>Optional extras: <code>text</code>, <code>ehr</code>, <code>retrieval</code>, <code>llms</code>, <code>langchain</code>, <code>langgraph</code>.
-A component that needs one says which, by name, when you construct it.</p>
-<p>The optional NER recognizer additionally needs a downloaded spaCy model:</p>
+<p>The NER recognizer additionally needs a downloaded spaCy model:</p>
 <div class="highlight"><pre><span></span><code>python<span class="w"> </span>-m<span class="w"> </span>spacy<span class="w"> </span>download<span class="w"> </span>en_core_web_sm
 </code></pre></div>
 <h2 id="a-real-pipeline">A real pipeline<a class="headerlink" href="#a-real-pipeline" title="Permanent link">&para;</a></h2>

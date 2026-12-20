@@ -23,7 +23,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
     
     
       
@@ -55,7 +55,7 @@
     
       <link rel="stylesheet" href="../assets/_mkdocstrings.css">
     
-    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
     
       
 
@@ -1409,10 +1409,14 @@ python<span class="w"> </span>-W<span class="w"> </span>error::openbtk.core.depr
 <p>For maintainers, the mechanism is <code>openbtk.core.deprecation</code> (<code>deprecated</code>,
 <code>warn_deprecated</code>) and <code>register_alias</code>; see the <a href="../api/core/#deprecation">core API</a>.</p>
 <h2 id="supported-environments">Supported environments<a class="headerlink" href="#supported-environments" title="Permanent link">&para;</a></h2>
-<p>Python <strong>3.11 and later</strong>. A Python version is dropped only in a minor release,
-announced in the release before, and never before it is end-of-life upstream.
-The six core dependencies keep their current lower bounds within a major;
-optional-extra ranges may widen freely and narrow only in a minor with a note.</p>
+<p>Python <strong>3.12</strong> (narrowed from 3.11-3.13 support: scispacy has no
+3.13-compatible release, and medspacy's own spacy pin excludes 3.11 given
+our spacy&gt;=3.8 requirement -- see pyproject.toml's dependencies comment). A
+Python version is dropped only in a minor release, announced in the release
+before, and never before it is end-of-life upstream. Every functional
+dependency (ADR-0010) keeps its current lower bounds within a major; the
+<code>dev</code>, <code>docs</code> and <code>notebooks</code> extras may widen freely and narrow only in a
+minor with a note.</p>
 <p><code>openbtk.integrations.langchain</code> is stable <em>as an Openbtk API</em>, but it adapts to
 <code>langchain-core</code>, whose own changes are outside our control (<a href="https://github.com/openbtk/openbtk-core/blob/main/docs/adr/0001-langchain-interop-not-fork.md">ADR-0001</a>):
 a LangChain release may require an adapter update in a minor.</p>
