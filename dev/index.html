@@ -1286,21 +1286,25 @@ every pipeline execution emits automatically. It runs on your laptop or
 behind your firewall, works with any LLM provider, and streams corpora far
 larger than memory.</p>
 <div class="admonition note">
-<p class="admonition-title">Status: v0.7 — pre-1.0, real, and honestly scoped</p>
-<p>Milestones <strong>M1–M10</strong> and most of <strong>M11</strong> are built, tested, and released: core
-framework, de-identification, clinical text, EHR loading, providers and
-retrieval, guardrails and terminology, benchmarks, LangChain interop, the CLI,
-clinical-QA and groundedness evaluation, an API freeze, a security review, and
-twelve further v1.0 requirements. <code>pip install openbtk</code> gives you <code>0.7.2</code>. See
-<a href="quickstart/">Quick start</a>. v1.0 itself is not yet claimed -- see the
-<a href="https://github.com/openbtk/openbtk-core/blob/main/CHANGELOG.md">CHANGELOG</a>
-for what remains and why.</p>
+<p class="admonition-title">Status: v1.0 — stable, real, and honestly scoped</p>
+<p>Milestones <strong>M1–M11</strong> are built, tested, and released: core framework,
+de-identification, clinical text, EHR loading, providers and retrieval,
+guardrails and terminology, benchmarks, LangChain interop, the CLI,
+clinical-QA and groundedness evaluation, an API freeze, a security review,
+and twelve further v1.0 requirements. <code>pip install openbtk</code> gives you the
+latest 1.x release, with every feature in one install, on Python 3.12. From
+1.0 the public API follows the <a href="stability/">stability policy</a>. Three v1.0
+gates were skipped by maintainer decision -- see the
+<a href="https://github.com/openbtk/openbtk-core/blob/main/CHANGELOG.md">CHANGELOG</a>.
+See <a href="quickstart/">Quick start</a>.</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">The i2b2/n2c2 benchmark has not been run</p>
-<p>The harness exists and is tested, but that corpus is
-Data-Use-Agreement-restricted. The published figures are on a synthetic
-corpus, and the default recognizer does not detect names. See
+<p>Registration for that corpus has been closed to new applicants since
+2024-09-06; the harness exists and is tested. v1.0 publishes a reproducible
+result on the open MEDDOCAN corpus instead, which is Spanish text, so it is
+not an English accuracy claim. The other published figures are on a
+synthetic corpus, and the default recognizer does not detect names. See
 <a href="benchmarks/">Benchmarks</a>.</p>
 </div>
 <h2 id="why">Why<a class="headerlink" href="#why" title="Permanent link">&para;</a></h2>
