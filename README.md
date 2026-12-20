@@ -43,29 +43,33 @@ OpenAI-compatible endpoint, and plugs into LangChain and LangGraph.
 
 ---
 
-> ## Status: v0.7 — pre-1.0, real, and honestly scoped
+> ## Status: v1.0 — stable, real, and honestly scoped
 >
-> `pip install openbtk` gives you the latest PyPI release, **`0.7.2`**: the core
+> `pip install openbtk` gives you the latest 1.x release from PyPI: the core
 > framework, de-identification, clinical text, EHR loading, providers and
 > retrieval, guardrails and terminology, benchmarks, LangChain interop, the
 > `openbtk` command line, clinical-QA and groundedness evaluation, guides and
-> eight tutorial notebooks, an internal security review, an API freeze, and
-> twelve further requirements from the v1.0 gate (dose plausibility, k-anonymity,
-> HL7v2 loading, cross-modal joins, concept normalisation, hybrid retrieval,
-> three cloud LLM providers, model cards, summarisation metrics, and
-> checkpoint/resume).
+> eight tutorial notebooks, an internal security review, and twelve further
+> requirements from the v1.0 gate (dose plausibility, k-anonymity, HL7v2
+> loading, cross-modal joins, concept normalisation, hybrid retrieval, three
+> cloud LLM providers, model cards, summarisation metrics, and
+> checkpoint/resume). One install covers every feature, and Python 3.12 is
+> supported.
 >
-> **v1.0 is not yet claimed.** Of M11's remaining gates, three named production
-> users is still being pursued; an independent evaluation of the de-identification
-> stack and the i2b2/n2c2 benchmark below are explicitly skipped for now — both
-> need a party outside this repository and neither is available. See
-> [CHANGELOG.md](CHANGELOG.md) for the dated decision.
+> From 1.0 the public API is frozen and follows
+> [semantic versioning](mkdocs/stability.md): nothing public is removed without
+> a deprecation cycle. Three v1.0 gates were skipped by maintainer decision —
+> named production users, an independent evaluation of the de-identification
+> stack, and an n2c2 portal enquiry. See [CHANGELOG.md](CHANGELOG.md) for the
+> dated decision.
 >
-> **The i2b2/n2c2 de-identification benchmark has not been run.** The harness
-> exists and is tested, but that corpus is released only under a Data Use
-> Agreement. Every number below is on a **synthetic** corpus — a regression
-> gate, not evidence of real-world accuracy. The default recognizer does not
-> detect names. See [Benchmarks](mkdocs/benchmarks.md).
+> **The i2b2/n2c2 de-identification benchmark has not been run.** Registration
+> for that corpus has been closed to new applicants since 2024-09-06; the
+> harness exists and is tested. v1.0 publishes a reproducible result on the
+> open MEDDOCAN corpus instead, which is Spanish clinical text, so it is not an
+> English accuracy claim. Every other number below is on a **synthetic**
+> corpus — a regression gate, not evidence of real-world accuracy. The default
+> recognizer does not detect names. See [Benchmarks](mkdocs/benchmarks.md).
 >
 > A previous attempt (`legacy/v1-snapshot`) produced ~5,200 lines that were
 > never executable. Every claim below is backed by a test that runs in CI —
@@ -290,12 +294,12 @@ The NER recognizer additionally needs a downloaded spaCy model:
 
 ## Roadmap
 
-**Next (M11):** freeze the public API and prepare v1.0. The one open v0.5 gate — the
-published i2b2/n2c2 de-identification result (data access needed; see above)
-— is audited in [`tests/release/`](tests/release/).
+**Next:** the two v1.0 gates that need people outside this repository — named
+production users and an independent evaluation of the de-identification stack —
+and a published i2b2/n2c2 result if that corpus's registration reopens. The
+release gates are audited in [`tests/release/`](tests/release/).
 
-**Later:** clinical QA and groundedness scoring, and clinical entity
-linking (ConText) for clinical text.
+**Later:** clinical entity linking (ConText) for clinical text.
 
 ## Documentation
 

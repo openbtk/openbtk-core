@@ -8,6 +8,31 @@ While the version was `0.x`, breaking changes could land in a minor release and 
 recorded here. From `1.0`, a breaking change needs a major
 ([`04_API_DESIGN.md`](docs/04_API_DESIGN.md) §9).
 
+## [1.0.2] — 2026-12-20
+
+### Read this first
+
+A documentation-only patch release. **There are no code or behaviour changes.**
+Nothing about the limits stated for 1.0.0 has changed: **the i2b2/n2c2
+de-identification benchmark still has not been run** (registration for that
+corpus is closed), the published MEDDOCAN result is on Spanish text and is not an
+English accuracy claim, every other de-identification number is on a
+**synthetic** corpus, and the default `DeidEngine` does not detect names (enable
+the opt-in NER recognizer for those).
+
+### What is new since 1.0.1
+
+#### Fixed
+- **The README and the documentation home page still described the project as
+  v0.7, pre-1.0.** Both said `pip install openbtk` gives `0.7.2` and that v1.0
+  was not yet claimed, and the README's roadmap still listed "prepare v1.0" as
+  next. PyPI renders the README as the project page and never lets a release's
+  page be edited, so the `1.0.0` and `1.0.1` pages keep the old wording; this
+  release corrects it from here on. The status now names v1.0, the API
+  stability promise, the three gates skipped by maintainer decision, the
+  MEDDOCAN result and the Python 3.12 requirement, and no longer names a
+  specific patch version, so it cannot go stale with the next release.
+
 ## [1.0.1] — 2026-12-20
 
 ### Fixed

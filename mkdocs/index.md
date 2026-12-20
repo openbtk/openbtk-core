@@ -12,20 +12,24 @@ every pipeline execution emits automatically. It runs on your laptop or
 behind your firewall, works with any LLM provider, and streams corpora far
 larger than memory.
 
-!!! note "Status: v0.7 — pre-1.0, real, and honestly scoped"
-    Milestones **M1–M10** and most of **M11** are built, tested, and released: core
-    framework, de-identification, clinical text, EHR loading, providers and
-    retrieval, guardrails and terminology, benchmarks, LangChain interop, the CLI,
-    clinical-QA and groundedness evaluation, an API freeze, a security review, and
-    twelve further v1.0 requirements. `pip install openbtk` gives you `0.7.2`. See
-    [Quick start](quickstart.md). v1.0 itself is not yet claimed -- see the
-    [CHANGELOG](https://github.com/openbtk/openbtk-core/blob/main/CHANGELOG.md)
-    for what remains and why.
+!!! note "Status: v1.0 — stable, real, and honestly scoped"
+    Milestones **M1–M11** are built, tested, and released: core framework,
+    de-identification, clinical text, EHR loading, providers and retrieval,
+    guardrails and terminology, benchmarks, LangChain interop, the CLI,
+    clinical-QA and groundedness evaluation, an API freeze, a security review,
+    and twelve further v1.0 requirements. `pip install openbtk` gives you the
+    latest 1.x release, with every feature in one install, on Python 3.12. From
+    1.0 the public API follows the [stability policy](stability.md). Three v1.0
+    gates were skipped by maintainer decision -- see the
+    [CHANGELOG](https://github.com/openbtk/openbtk-core/blob/main/CHANGELOG.md).
+    See [Quick start](quickstart.md).
 
 !!! warning "The i2b2/n2c2 benchmark has not been run"
-    The harness exists and is tested, but that corpus is
-    Data-Use-Agreement-restricted. The published figures are on a synthetic
-    corpus, and the default recognizer does not detect names. See
+    Registration for that corpus has been closed to new applicants since
+    2024-09-06; the harness exists and is tested. v1.0 publishes a reproducible
+    result on the open MEDDOCAN corpus instead, which is Spanish text, so it is
+    not an English accuracy claim. The other published figures are on a
+    synthetic corpus, and the default recognizer does not detect names. See
     [Benchmarks](benchmarks.md).
 
 ## Why
