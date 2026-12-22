@@ -24,9 +24,10 @@ env:
 # `src.core` and `mypy openbtk`, neither of which resolved. Current: M0.
 # Pending: test-modules (M3), test-security (M1), test-accuracy (M2), docs (M4).
 # test-langchain / test-no-langchain (M8) are the two halves of ADR-0001.
-# test-no-llama-index (M12.2.2) and test-no-crewai (M12.2.3) are the ADR-0011
-# counterparts for the LlamaIndex and CrewAI adapters; each one's positive
-# half is already covered by test-langchain, which runs all of
+# test-no-llama-index (M12.2.2), test-no-crewai (M12.2.3) and
+# test-no-google-adk (M12.2.5) are the ADR-0011 counterparts for the
+# LlamaIndex, CrewAI and Google ADK adapters; each one's positive half is
+# already covered by test-langchain, which runs all of
 # tests/unit/integrations, not just the langchain adapter's own tests.
 #
 # ADR-0010: `pip install openbtk[...]` extras are gone (empty no-op aliases
@@ -314,6 +315,35 @@ jobs:
           assert not present, f"test-no-crewai would prove nothing: {present} installed"
           PY
       - name: Suite passes without crewai (adapter tests excluded)
+        working-directory: ${{ runner.temp }}
+        run: pytest "${{ github.workspace }}/tests" --ignore="${{ github.workspace }}/tests/unit/integrations" -q -p no:cacheprovider
+
+  # test-google-adk / test-no-google-adk (M12.2.5) are the two halves of
+  # ADR-0011, for the Google ADK adapter: same shape as test-no-crewai above.
+  # test-google-adk's positive half is already covered by test-langchain,
+  # which runs all of tests/unit/integrations, not just the langchain
+  # adapter's own tests. Unlike llama_index, uninstalling google-adk leaves
+  # no namespace-package residue (verified empirically), so no cleanup step
+  # is needed here.
+  test-no-google-adk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20  # same safety net as test-core -- see its comment
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e ".[dev]"
+      - run: pip uninstall -y google-adk
+      - name: Confirm google.adk is really absent
+        run: |
+          python - <<'PY'
+          import importlib.util
+          present = [m for m in ("google.adk",) if importlib.util.find_spec(m)]
+          assert not present, f"test-no-google-adk would prove nothing: {present} installed"
+          PY
+      - name: Suite passes without google-adk (adapter tests excluded)
         working-directory: ${{ runner.temp }}
         run: pytest "${{ github.workspace }}/tests" --ignore="${{ github.workspace }}/tests/unit/integrations" -q -p no:cacheprovider
 

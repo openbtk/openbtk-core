@@ -133,6 +133,23 @@ dependencies = [
     # import-linter contract below, with a dedicated CI job proving the rest
     # of the suite tolerates it being absent.
     "crewai>=1.0",
+    # -- Google ADK interop (openbtk.integrations.google_adk) --
+    # Same shape again (ADR-0011): google-adk, like crewai, has no separate
+    # "core" package -- BaseLlm, BaseTool and ToolContext all live in the
+    # base `google-adk` package itself. Only openbtk.integrations.google_adk
+    # may import it. Unlike the other adapters, this is NOT also enforced by
+    # an import-linter "forbidden" contract: import-linter can only forbid a
+    # whole top-level external package, never a dotted submodule of one
+    # (confirmed in its own source -- forbidden.py's
+    # `_validate_external_forbidden_modules` rejects any module whose
+    # `root_package_name != name`), and "google.adk" shares the "google"
+    # namespace package with "google.genai", which openbtk.llms.vertex
+    # already imports unconditionally elsewhere. Forbidding "google" outright
+    # would also forbid that legitimate, pre-existing use. Confinement is
+    # enforced instead by tests/packaging/test_google_adk_isolation.py (a
+    # runtime import-blocking check) and the dedicated test-no-google-adk CI
+    # job proving the rest of the suite tolerates google-adk being absent.
+    "google-adk>=1.0",
 ]
 
 [project.scripts]
@@ -157,6 +174,7 @@ langchain = []
 langgraph = []
 llama_index = []
 crewai = []
+google_adk = []
 all = []
 # To execute the tutorial notebooks in notebooks/ (CI runs every one of them).
 # Genuinely optional: this is documentation-testing tooling, not a library
@@ -322,6 +340,7 @@ source_modules = [
     "openbtk.cli",
     "openbtk.integrations.llama_index",
     "openbtk.integrations.crewai",
+    "openbtk.integrations.google_adk",
 ]
 forbidden_modules = ["langchain", "langchain_core", "langgraph"]
 
@@ -342,6 +361,7 @@ source_modules = [
     "openbtk.cli",
     "openbtk.integrations.langchain",
     "openbtk.integrations.crewai",
+    "openbtk.integrations.google_adk",
 ]
 forbidden_modules = ["llama_index"]
 
@@ -362,8 +382,15 @@ source_modules = [
     "openbtk.cli",
     "openbtk.integrations.langchain",
     "openbtk.integrations.llama_index",
+    "openbtk.integrations.google_adk",
 ]
 forbidden_modules = ["crewai", "crewai_core", "crewai_cli"]
+
+# No "Google ADK confined to its adapter" import-linter contract here: see
+# the comment above the google-adk dependency declaration for why
+# import-linter cannot express it (it can only forbid a whole top-level
+# external package, never a dotted submodule like "google.adk"). Confinement
+# is enforced by tests/packaging/test_google_adk_isolation.py instead.
 
 # ---------------------------------------------------------------------------
 # Pytest

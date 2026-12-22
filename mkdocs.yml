@@ -47,6 +47,7 @@ nav:
       - LangChain & LangGraph: langchain.md
       - LlamaIndex: llama_index.md
       - CrewAI: crewai.md
+      - Google ADK: google_adk.md
   - Benchmarks: benchmarks.md
   - Technique survey: technique-survey.md
   - Stability policy: stability.md
@@ -65,6 +66,7 @@ nav:
       - LangChain adapter: api/integrations.md
       - LlamaIndex adapter: api/llama_index.md
       - CrewAI adapter: api/crewai.md
+      - Google ADK adapter: api/google_adk.md
 
 # CI builds with --strict, so any warning fails the docs build. One class of
 # warning is worth knowing about: mkdocstrings/mkdocs_autorefs misreads a

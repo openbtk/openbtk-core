@@ -135,6 +135,8 @@ def test_every_api_directive_resolves(page: Path) -> None:
         pytest.importorskip("llama_index.core")
     if page.name == "crewai.md":
         pytest.importorskip("crewai")
+    if page.name == "google_adk.md":
+        pytest.importorskip("google.adk")
     directives = _DIRECTIVE.findall(page.read_text(encoding="utf-8"))
     assert directives, f"{page.name} documents nothing"
     for dotted in directives:

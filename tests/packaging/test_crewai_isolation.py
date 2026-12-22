@@ -36,7 +36,10 @@ def _run(body: str) -> subprocess.CompletedProcess[str]:
         capture_output=True,
         text=True,
         check=False,
-        timeout=120,
+        # The walk imports every other adapter too (only crewai is blocked
+        # here), so this grows with each one added -- generous headroom for
+        # a cold-cache run under load, confirmed once not a hang.
+        timeout=240,
     )
 
 

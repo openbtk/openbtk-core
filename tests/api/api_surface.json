@@ -1459,6 +1459,30 @@
         "model_post_init": "(_BaseTool__context: Any) -> None"
       }
     },
+    "openbtk.integrations.google_adk.llms.OpenBTKLlm": {
+      "fields": {
+        "model": true,
+        "provider": true
+      },
+      "kind": "class",
+      "members": {
+        "generate_content_async": "(llm_request: LlmRequest, stream: bool = False) -> AsyncGenerator[LlmResponse, None]"
+      }
+    },
+    "openbtk.integrations.google_adk.tools.OpenBTKDeidentifyTool": {
+      "init": "(*, engine: DeidEngine) -> None",
+      "kind": "class",
+      "members": {
+        "deidentify_clinical_text": "(text: str, patient_id: str, tool_context: ToolContext) -> dict[str, Any]"
+      }
+    },
+    "openbtk.integrations.google_adk.tools.OpenBTKGuardrailTool": {
+      "init": "(*, pipeline: GuardrailPipeline) -> None",
+      "kind": "class",
+      "members": {
+        "check_guardrails": "(payload: str, tool_context: ToolContext) -> dict[str, Any]"
+      }
+    },
     "openbtk.integrations.langchain.chat_models.OpenBTKChatModel": {
       "fields": {
         "cache": false,

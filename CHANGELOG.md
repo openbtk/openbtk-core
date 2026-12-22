@@ -28,6 +28,20 @@ recorded here. From `1.0`, a breaking change needs a major
   ships unconditionally (ADR-0010); the adapter is the only module allowed
   to import it, enforced by an import-linter contract and the new
   `test-no-crewai` CI job.
+- `openbtk.integrations.google_adk` (M12.2.5, ADR-0011): a Google ADK
+  adapter covering the roadmap's three named pieces — `OpenBTKLlm` (a
+  `BaseLLMProvider` as a `google.adk` `BaseLlm`, for **agents**),
+  `OpenBTKDeidentifyTool`/`OpenBTKGuardrailTool` (a `DeidEngine`/
+  `GuardrailPipeline` as `FunctionTool`s, for **tools**), each recording its
+  outcome into `tool_context.state` under a colon-namespaced key (for
+  **session state**). `google-adk` ships unconditionally (ADR-0010); the
+  adapter is the only module allowed to import it. Unlike the other three
+  adapters, this confinement is not also backed by a static import-linter
+  contract — import-linter can only forbid a whole top-level external
+  package, never a dotted submodule such as `google.adk`, which shares the
+  `google` namespace package with `google.genai` (already used
+  unconditionally by `openbtk.llms.vertex`) — so it is enforced by a runtime
+  import-blocking test and the new `test-no-google-adk` CI job instead.
 
 ## [1.0.2] — 2026-12-20
 
