@@ -19,6 +19,15 @@ recorded here. From `1.0`, a breaking change needs a major
   unconditionally (ADR-0010); the adapter is the only module allowed to
   import it, enforced by an import-linter contract and the new
   `test-no-llama-index` CI job.
+- `openbtk.integrations.crewai` (M12.2.3, ADR-0011): a CrewAI adapter.
+  Unlike the LangChain/LlamaIndex adapters (which bridge provider
+  interfaces), CrewAI's extension point is its tool interface, so this
+  adapter exposes `OpenBTKDeidentifyTool` (a `DeidEngine`) and
+  `OpenBTKGuardrailTool` (a `GuardrailPipeline`) as `crewai.tools.BaseTool`,
+  making de-identification and guardrails available to any crew. `crewai`
+  ships unconditionally (ADR-0010); the adapter is the only module allowed
+  to import it, enforced by an import-linter contract and the new
+  `test-no-crewai` CI job.
 
 ## [1.0.2] — 2026-12-20
 

@@ -124,6 +124,15 @@ dependencies = [
     # import-linter contract below, with a dedicated CI job proving the rest
     # of the suite tolerates it being absent.
     "llama-index-core>=0.14",
+    # -- CrewAI interop (openbtk.integrations.crewai) --
+    # Same shape again (ADR-0011): CrewAI has no separate "core" package --
+    # crewai.tools.BaseTool (the extension point this adapter wraps) lives
+    # in the base `crewai` package itself, so that is the dependency, not a
+    # LangChain-mediated or `crewai-tools` (pre-built tools library) path.
+    # Only openbtk.integrations.crewai may import it, enforced by the
+    # import-linter contract below, with a dedicated CI job proving the rest
+    # of the suite tolerates it being absent.
+    "crewai>=1.0",
 ]
 
 [project.scripts]
@@ -146,6 +155,8 @@ bedrock = []
 vertex = []
 langchain = []
 langgraph = []
+llama_index = []
+crewai = []
 all = []
 # To execute the tutorial notebooks in notebooks/ (CI runs every one of them).
 # Genuinely optional: this is documentation-testing tooling, not a library
@@ -310,6 +321,7 @@ source_modules = [
     "openbtk.eval",
     "openbtk.cli",
     "openbtk.integrations.llama_index",
+    "openbtk.integrations.crewai",
 ]
 forbidden_modules = ["langchain", "langchain_core", "langgraph"]
 
@@ -329,8 +341,29 @@ source_modules = [
     "openbtk.eval",
     "openbtk.cli",
     "openbtk.integrations.langchain",
+    "openbtk.integrations.crewai",
 ]
 forbidden_modules = ["llama_index"]
+
+[[tool.importlinter.contracts]]
+name = "CrewAI confined to its adapter (ADR-0011)"
+type = "forbidden"
+source_modules = [
+    "openbtk.core",
+    "openbtk.data",
+    "openbtk.deid",
+    "openbtk.pipelines",
+    "openbtk.guardrails",
+    "openbtk.terminology",
+    "openbtk.embeddings",
+    "openbtk.llms",
+    "openbtk.retrieval",
+    "openbtk.eval",
+    "openbtk.cli",
+    "openbtk.integrations.langchain",
+    "openbtk.integrations.llama_index",
+]
+forbidden_modules = ["crewai", "crewai_core", "crewai_cli"]
 
 # ---------------------------------------------------------------------------
 # Pytest

@@ -46,6 +46,7 @@ nav:
       - Command line: guides/cli.md
       - LangChain & LangGraph: langchain.md
       - LlamaIndex: llama_index.md
+      - CrewAI: crewai.md
   - Benchmarks: benchmarks.md
   - Technique survey: technique-survey.md
   - Stability policy: stability.md
@@ -63,6 +64,7 @@ nav:
       - Evaluation: api/eval.md
       - LangChain adapter: api/integrations.md
       - LlamaIndex adapter: api/llama_index.md
+      - CrewAI adapter: api/crewai.md
 
 # CI builds with --strict, so any warning fails the docs build. One class of
 # warning is worth knowing about: mkdocstrings/mkdocs_autorefs misreads a

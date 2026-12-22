@@ -1417,6 +1417,48 @@
         "registry_key": "= 'guardrail.general.terminology'"
       }
     },
+    "openbtk.integrations.crewai.tools.OpenBTKDeidentifyTool": {
+      "fields": {
+        "args_schema": false,
+        "cache_function": false,
+        "current_usage_count": false,
+        "description": false,
+        "description_updated": false,
+        "engine": true,
+        "env_vars": false,
+        "keep_across_turns": false,
+        "max_usage_count": false,
+        "name": false,
+        "result_as_answer": false,
+        "result_schema": false,
+        "tool_failure_policy": false
+      },
+      "kind": "class",
+      "members": {
+        "model_post_init": "(_BaseTool__context: Any) -> None"
+      }
+    },
+    "openbtk.integrations.crewai.tools.OpenBTKGuardrailTool": {
+      "fields": {
+        "args_schema": false,
+        "cache_function": false,
+        "current_usage_count": false,
+        "description": false,
+        "description_updated": false,
+        "env_vars": false,
+        "keep_across_turns": false,
+        "max_usage_count": false,
+        "name": false,
+        "pipeline": true,
+        "result_as_answer": false,
+        "result_schema": false,
+        "tool_failure_policy": false
+      },
+      "kind": "class",
+      "members": {
+        "model_post_init": "(_BaseTool__context: Any) -> None"
+      }
+    },
     "openbtk.integrations.langchain.chat_models.OpenBTKChatModel": {
       "fields": {
         "cache": false,
