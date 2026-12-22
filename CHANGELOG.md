@@ -8,6 +8,18 @@ While the version was `0.x`, breaking changes could land in a minor release and 
 recorded here. From `1.0`, a breaking change needs a major
 ([`04_API_DESIGN.md`](docs/04_API_DESIGN.md) §9).
 
+## [Unreleased]
+
+### Added
+- `openbtk.integrations.llama_index` (M12.2.2, ADR-0011): a LlamaIndex adapter
+  structurally identical to the LangChain one — `OpenBTKEmbedding`,
+  `OpenBTKLLM`, `OpenBTKReader`, `OpenBTKNodeParser` and `OpenBTKRetriever`,
+  plus lossless `ClinicalTextChunk ↔ TextNode` and
+  `ClinicalTextRecord ↔ Document` conversions. `llama-index-core` ships
+  unconditionally (ADR-0010); the adapter is the only module allowed to
+  import it, enforced by an import-linter contract and the new
+  `test-no-llama-index` CI job.
+
 ## [1.0.2] — 2026-12-20
 
 ### Read this first

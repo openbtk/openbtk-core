@@ -118,6 +118,12 @@ dependencies = [
     # survives even though it is no longer the out-of-the-box install state.
     "langchain-core>=0.3",
     "langgraph>=0.2",
+    # -- LlamaIndex interop (openbtk.integrations.llama_index) --
+    # Same shape as the LangChain adapter above (ADR-0011): only
+    # openbtk.integrations.llama_index may import this, enforced by the
+    # import-linter contract below, with a dedicated CI job proving the rest
+    # of the suite tolerates it being absent.
+    "llama-index-core>=0.14",
 ]
 
 [project.scripts]
@@ -303,8 +309,28 @@ source_modules = [
     "openbtk.retrieval",
     "openbtk.eval",
     "openbtk.cli",
+    "openbtk.integrations.llama_index",
 ]
 forbidden_modules = ["langchain", "langchain_core", "langgraph"]
+
+[[tool.importlinter.contracts]]
+name = "LlamaIndex confined to its adapter (ADR-0011)"
+type = "forbidden"
+source_modules = [
+    "openbtk.core",
+    "openbtk.data",
+    "openbtk.deid",
+    "openbtk.pipelines",
+    "openbtk.guardrails",
+    "openbtk.terminology",
+    "openbtk.embeddings",
+    "openbtk.llms",
+    "openbtk.retrieval",
+    "openbtk.eval",
+    "openbtk.cli",
+    "openbtk.integrations.langchain",
+]
+forbidden_modules = ["llama_index"]
 
 # ---------------------------------------------------------------------------
 # Pytest

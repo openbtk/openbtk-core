@@ -1480,6 +1480,87 @@
         "store": "property"
       }
     },
+    "openbtk.integrations.llama_index.embeddings.OpenBTKEmbedding": {
+      "fields": {
+        "callback_manager": false,
+        "embed_batch_size": false,
+        "embeddings_cache": false,
+        "model_name": false,
+        "num_workers": false,
+        "provider": true,
+        "rate_limiter": false
+      },
+      "kind": "class",
+      "members": {
+        "class_name": "class() -> str",
+        "from_registry": "class(key: str, *, policy: PolicyConfig | None = None, **params: Any) -> OpenBTKEmbedding"
+      }
+    },
+    "openbtk.integrations.llama_index.llms.OpenBTKLLM": {
+      "fields": {
+        "callback_manager": false,
+        "completion_to_prompt": false,
+        "messages_to_prompt": false,
+        "output_parser": false,
+        "provider": true,
+        "pydantic_program_mode": false,
+        "query_wrapper_prompt": false,
+        "rate_limiter": false,
+        "system_prompt": false
+      },
+      "kind": "class",
+      "members": {
+        "chat": "(_self, messages: Sequence[ChatMessage], **kwargs: Any) -> ChatResponse",
+        "class_name": "class() -> str",
+        "complete": "(_self, *args, **kwargs: Any) -> CompletionResponse",
+        "metadata": "property",
+        "stream_complete": "(_self, *args, **kwargs: Any) -> CompletionResponseGen"
+      }
+    },
+    "openbtk.integrations.llama_index.node_parser.OpenBTKNodeParser": {
+      "fields": {
+        "callback_manager": false,
+        "chunker": true,
+        "id_func": false,
+        "include_metadata": false,
+        "include_prev_next_rel": false
+      },
+      "kind": "class",
+      "members": {
+        "class_name": "class() -> str"
+      }
+    },
+    "openbtk.integrations.llama_index.nodes.chunk_to_node": {
+      "kind": "function",
+      "signature": "(chunk: ClinicalTextChunk) -> TextNode"
+    },
+    "openbtk.integrations.llama_index.nodes.document_to_record": {
+      "kind": "function",
+      "signature": "(document: Document, *, source: str | None = None) -> ClinicalTextRecord"
+    },
+    "openbtk.integrations.llama_index.nodes.node_to_chunk": {
+      "kind": "function",
+      "signature": "(node: TextNode, *, record_id: str | None = None, token_counter: Callable[[str], int] | None = None) -> ClinicalTextChunk"
+    },
+    "openbtk.integrations.llama_index.nodes.record_to_document": {
+      "kind": "function",
+      "signature": "(record: ClinicalTextRecord) -> Document"
+    },
+    "openbtk.integrations.llama_index.readers.OpenBTKReader": {
+      "init": "(loader: BaseLoader[Any, ClinicalTextRecord]) -> None",
+      "kind": "class",
+      "members": {
+        "lazy_load_data": "(source: Any, **load_kwargs: Any) -> Iterable[Document]",
+        "loader": "property"
+      }
+    },
+    "openbtk.integrations.llama_index.retrievers.OpenBTKRetriever": {
+      "init": "(store: BaseVectorStore, embed_model: BaseEmbedding, *, text_key: str = 'text', similarity_top_k: int = 4) -> None",
+      "kind": "class",
+      "members": {
+        "store": "property"
+      }
+    },
     "openbtk.llms.anthropic.AnthropicProvider": {
       "init": "(*, model: str = 'claude-opus-5', max_tokens: int = 4096, api_key: str | None = None, base_url: str | None = None, max_retries: int = 5) -> None",
       "kind": "class",
