@@ -80,9 +80,17 @@ def test_registry_keys_are_frozen() -> None:
 def test_the_public_api_surface_is_frozen() -> None:
     frozen = _load(surface.SNAPSHOT)
     current = surface.collect_all()
-    # Documented objects that need an optional dependency (the LangChain adapter)
-    # are absent when it is not installed; that is not a removal.
-    optional = "openbtk.integrations.langchain"
+    # Documented objects that need an optional-feeling dependency (any of the
+    # adapter integrations) are absent when it is not installed -- that is
+    # not a removal. Each adapter's own test-no-X CI job runs this very test
+    # (it runs the full suite minus only tests/unit/integrations), so every
+    # adapter needs an entry here, not just the first one added.
+    optional = (
+        "openbtk.integrations.langchain",
+        "openbtk.integrations.llama_index",
+        "openbtk.integrations.crewai",
+        "openbtk.integrations.google_adk",
+    )
     expected = {
         k: v
         for k, v in frozen["api"].items()

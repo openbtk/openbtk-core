@@ -54,13 +54,25 @@ def test_every_module_outside_the_adapter_imports_without_google_adk() -> None:
         import importlib, pkgutil, sys
         import openbtk
 
-        ADAPTER = "openbtk.integrations.google_adk"
+        # Skip every adapter, not just this one: each adapter's own isolation
+        # test already proves the rest of openbtk survives its absence, and
+        # a sibling adapter may genuinely be absent here too (this walk runs
+        # for real, unblocked, inside e.g. the test-no-llama-index CI job,
+        # which also uninstalls llama-index -- importing it there would
+        # raise MissingDependencyError and fail this test for an unrelated
+        # reason, confirmed empirically).
+        OTHER_ADAPTERS = (
+            "openbtk.integrations.langchain",
+            "openbtk.integrations.llama_index",
+            "openbtk.integrations.crewai",
+            "openbtk.integrations.google_adk",
+        )
 
         def names(package):
             # Not pkgutil.walk_packages: it imports every package to recurse,
             # which would import the adapter itself.
             for info in pkgutil.iter_modules(package.__path__, package.__name__ + "."):
-                if info.name.startswith(ADAPTER):
+                if info.name.startswith(OTHER_ADAPTERS):
                     continue
                 yield info.name
                 if info.ispkg:

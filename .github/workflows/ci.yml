@@ -284,7 +284,17 @@ jobs:
           PY
           python - <<'PY'
           import importlib.util
-          present = [m for m in ("llama_index.core",) if importlib.util.find_spec(m)]
+
+          # find_spec on a dotted name raises ModuleNotFoundError rather than
+          # returning None once its parent package does not exist at all --
+          # which is exactly the state the rmtree above just produced, since
+          # nothing else installs into the llama_index/ namespace. Caught
+          # here and treated as "absent" (verified empirically: an uncaught
+          # exception here was failing this step with the wrong error).
+          try:
+              present = [m for m in ("llama_index.core",) if importlib.util.find_spec(m)]
+          except ModuleNotFoundError:
+              present = []
           assert not present, f"test-no-llama-index would prove nothing: {present} installed"
           PY
       - name: Suite passes without llama-index (adapter tests excluded)
@@ -520,7 +530,8 @@ jobs:
             --ignore-vuln PYSEC-2026-311 --ignore-vuln PYSEC-2026-3814 \
             --ignore-vuln PYSEC-2026-3815 --ignore-vuln PYSEC-2026-3813 \
             --ignore-vuln PYSEC-2026-4404 --ignore-vuln PYSEC-2026-4405 \
-            --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4406
+            --ignore-vuln PYSEC-2026-4403 --ignore-vuln PYSEC-2026-4406 \
+            --ignore-vuln CVE-2026-137940
           # Ignored IDs above (scanned 2026-12-20; this list should shrink,
           # never grow, as upstream fixes ship -- re-check periodically):
           # chromadb 1.5.9 (latest; no fixed release exists yet): pre-auth
@@ -537,6 +548,14 @@ jobs:
           # arrays (PYSEC-2026-4404/4405/4403/4406). openbtk never calls
           # orjson directly; chromadb's internal use is not attacker-
           # controlled input in our embedded usage.
+          # pillow 13.0.0 (latest; no fixed release exists yet, added
+          # 2026-12-23): integer overflow in PIL.ImageMath (CVE-2026-137940),
+          # pulled in transitively by llama-index-core only, not a direct
+          # dependency. openbtk never imports PIL/Pillow anywhere (grep
+          # confirms) -- the LlamaIndex adapter is text-only (the scope gate,
+          # ADR-0008, has not opened imaging), so this code path is never
+          # reachable from openbtk at all, let alone with attacker-controlled
+          # input.
 
   test-cloud-sdks:
     # The cloud LLM providers (Bedrock, Vertex, Azure) are unit-tested against fake SDK
