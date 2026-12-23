@@ -39,7 +39,8 @@ clinical note processing, EHR ingestion from **FHIR R4, HL7 v2 and OMOP CDM**,
 retrieval-augmented generation (**RAG**) with source attribution, **LLM
 guardrails** for healthcare, and a provenance record for every pipeline run.
 It works with OpenAI, Anthropic, local Hugging Face models and any
-OpenAI-compatible endpoint, and plugs into LangChain and LangGraph.
+OpenAI-compatible endpoint, and plugs into LangChain, LangGraph, LlamaIndex,
+CrewAI and Google ADK.
 
 ---
 
@@ -47,14 +48,14 @@ OpenAI-compatible endpoint, and plugs into LangChain and LangGraph.
 >
 > `pip install openbtk` gives you the latest 1.x release from PyPI: the core
 > framework, de-identification, clinical text, EHR loading, providers and
-> retrieval, guardrails and terminology, benchmarks, LangChain interop, the
-> `openbtk` command line, clinical-QA and groundedness evaluation, guides and
-> eight tutorial notebooks, an internal security review, and twelve further
-> requirements from the v1.0 gate (dose plausibility, k-anonymity, HL7v2
-> loading, cross-modal joins, concept normalisation, hybrid retrieval, three
-> cloud LLM providers, model cards, summarisation metrics, and
-> checkpoint/resume). One install covers every feature, and Python 3.12 is
-> supported.
+> retrieval, guardrails and terminology, benchmarks, adapters for LangChain,
+> LangGraph, LlamaIndex, CrewAI and Google ADK, the `openbtk` command line,
+> clinical-QA and groundedness evaluation, guides and tutorial notebooks, an
+> internal security review, and twelve further requirements from the v1.0
+> gate (dose plausibility, k-anonymity, HL7v2 loading, cross-modal joins,
+> concept normalisation, hybrid retrieval, three cloud LLM providers, model
+> cards, summarisation metrics, and checkpoint/resume). One install covers
+> every feature, and Python 3.12 is supported.
 >
 > From 1.0 the public API is frozen and follows
 > [semantic versioning](mkdocs/stability.md): nothing public is removed without
@@ -71,9 +72,8 @@ OpenAI-compatible endpoint, and plugs into LangChain and LangGraph.
 > corpus — a regression gate, not evidence of real-world accuracy. The default
 > recognizer does not detect names. See [Benchmarks](mkdocs/benchmarks.md).
 >
-> A previous attempt (`legacy/v1-snapshot`) produced ~5,200 lines that were
-> never executable. Every claim below is backed by a test that runs in CI —
-> see [CHANGELOG.md](CHANGELOG.md) for the full, dated record.
+> Every claim below is backed by a test that runs in CI — see
+> [CHANGELOG.md](CHANGELOG.md) for the full, dated record.
 
 ---
 
@@ -162,10 +162,11 @@ Anyone building AI on clinical or biomedical data:
   vocabularies and UMLS (bring your own licence; the UMLS mapping call has
   not been verified against the live service).
 - **Evaluation and interop**: de-identification scoring shared by the CI
-  gate and the credentialed benchmark; recall@k, MRR and nDCG@k; and a
-  LangChain/LangGraph adapter — the only module allowed to import those
-  libraries — tested against the real libraries, while the rest of the suite
-  is verified to never need them (ADR-0001).
+  gate and the credentialed benchmark; recall@k, MRR and nDCG@k; and
+  adapters for LangChain/LangGraph (ADR-0001), LlamaIndex, CrewAI and
+  Google ADK (ADR-0011) — each the only module allowed to import its own
+  framework, tested against the real library, while the rest of the suite
+  is verified to never need it.
 
 ## Quick start
 
@@ -259,7 +260,8 @@ pip install openbtk
 That's it — one command installs every feature: clinical text (loaders,
 de-id, chunking, pipelines), EHR (FHIR, OMOP), retrieval (FAISS, Chroma,
 Qdrant), LLM/embedding providers (OpenAI, Anthropic, local models) and the
-LangChain/LangGraph adapter. There is no `[extra]` to remember or get wrong
+LangChain/LangGraph, LlamaIndex, CrewAI and Google ADK adapters. There is no
+`[extra]` to remember or get wrong
 (ADR-0010). Old commands like `pip install "openbtk[text]"` or
 `pip install "openbtk[ehr]"` still work — those extra names are kept as
 no-op aliases — they just no longer do anything beyond what the plain
@@ -306,14 +308,16 @@ release gates are audited in [`tests/release/`](tests/release/).
 The site is live at <https://www.openbtk.ai/openbtk-core/> (the `dev` build of
 `main`).
 
-- [Tutorial notebooks](notebooks/) — eight, offline, executed in CI.
+- [Tutorial notebooks](notebooks/) — offline, executed in CI.
 - [Guides and API reference](https://www.openbtk.ai/openbtk-core/latest/) — clinical text,
   de-identification, EHR, evaluation, the command line; every code example on the
   guides is executed by a test.
 - [Benchmarks](mkdocs/benchmarks.md) — every published number, its
   reproduction command, and what has *not* been measured.
-- [LangChain and LangGraph](mkdocs/langchain.md) — the optional adapter; every
-  code block on the page is executed by a test.
+- Agentic framework adapters — every code block on each page is executed by
+  a test: [LangChain and LangGraph](mkdocs/langchain.md),
+  [LlamaIndex](mkdocs/llama_index.md), [CrewAI](mkdocs/crewai.md),
+  [Google ADK](mkdocs/google_adk.md).
 - [Quick start](mkdocs/quickstart.md) and the generated API reference in
   `mkdocs/`.
 
