@@ -237,11 +237,27 @@ def test_no_heavy_import_at_module_scope() -> None:
                     )
                 ):
                     continue
-                names: list[str] = []
+                dotted: list[str] = []
                 if isinstance(stmt, ast.Import):
-                    names = [alias.name.split(".")[0] for alias in stmt.names]
+                    dotted = [alias.name for alias in stmt.names]
                 elif isinstance(stmt, ast.ImportFrom) and stmt.module:
-                    names = [stmt.module.split(".")[0]]
+                    dotted = [stmt.module]
+                # google.adk and google.genai (the latter needed for
+                # google.genai.types.Content/Part, which this adapter builds
+                # and inspects directly) are allowed at module scope in
+                # exactly one place, openbtk.integrations.google_adk -- like
+                # langchain_core above, but carved out by path+prefix rather
+                # than dropped from _HEAVY_MODULES entirely, because "google"
+                # is a shared namespace package: google.genai used at module
+                # scope anywhere else (e.g. openbtk.llms.vertex, which loads
+                # it lazily via require() instead) must stay caught by this
+                # test.
+                if path.parent.name == "google_adk" and all(
+                    d.split(".")[:2] in (["google", "adk"], ["google", "genai"])
+                    for d in dotted
+                ):
+                    continue
+                names = [d.split(".")[0] for d in dotted]
                 hit = set(names) & _HEAVY_MODULES
                 if hit:
                     offenders.append(

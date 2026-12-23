@@ -1417,6 +1417,72 @@
         "registry_key": "= 'guardrail.general.terminology'"
       }
     },
+    "openbtk.integrations.crewai.tools.OpenBTKDeidentifyTool": {
+      "fields": {
+        "args_schema": false,
+        "cache_function": false,
+        "current_usage_count": false,
+        "description": false,
+        "description_updated": false,
+        "engine": true,
+        "env_vars": false,
+        "keep_across_turns": false,
+        "max_usage_count": false,
+        "name": false,
+        "result_as_answer": false,
+        "result_schema": false,
+        "tool_failure_policy": false
+      },
+      "kind": "class",
+      "members": {
+        "model_post_init": "(_BaseTool__context: Any) -> None"
+      }
+    },
+    "openbtk.integrations.crewai.tools.OpenBTKGuardrailTool": {
+      "fields": {
+        "args_schema": false,
+        "cache_function": false,
+        "current_usage_count": false,
+        "description": false,
+        "description_updated": false,
+        "env_vars": false,
+        "keep_across_turns": false,
+        "max_usage_count": false,
+        "name": false,
+        "pipeline": true,
+        "result_as_answer": false,
+        "result_schema": false,
+        "tool_failure_policy": false
+      },
+      "kind": "class",
+      "members": {
+        "model_post_init": "(_BaseTool__context: Any) -> None"
+      }
+    },
+    "openbtk.integrations.google_adk.llms.OpenBTKLlm": {
+      "fields": {
+        "model": true,
+        "provider": true
+      },
+      "kind": "class",
+      "members": {
+        "generate_content_async": "(llm_request: LlmRequest, stream: bool = False) -> AsyncGenerator[LlmResponse, None]"
+      }
+    },
+    "openbtk.integrations.google_adk.tools.OpenBTKDeidentifyTool": {
+      "init": "(*, engine: DeidEngine) -> None",
+      "kind": "class",
+      "members": {
+        "deidentify_clinical_text": "(text: str, patient_id: str, tool_context: ToolContext) -> dict[str, Any]"
+      }
+    },
+    "openbtk.integrations.google_adk.tools.OpenBTKGuardrailTool": {
+      "init": "(*, pipeline: GuardrailPipeline) -> None",
+      "kind": "class",
+      "members": {
+        "check_guardrails": "(payload: str, tool_context: ToolContext) -> dict[str, Any]"
+      }
+    },
     "openbtk.integrations.langchain.chat_models.OpenBTKChatModel": {
       "fields": {
         "cache": false,
@@ -1477,6 +1543,87 @@
         "similarity_search": "(query: str, k: int = 4, **kwargs: Any) -> list[Document]",
         "similarity_search_by_vector": "(embedding: list[float], k: int = 4, **kwargs: Any) -> list[Document]",
         "similarity_search_with_score": "(query: str, k: int = 4, **kwargs: Any) -> list[tuple[Document, float]]",
+        "store": "property"
+      }
+    },
+    "openbtk.integrations.llama_index.embeddings.OpenBTKEmbedding": {
+      "fields": {
+        "callback_manager": false,
+        "embed_batch_size": false,
+        "embeddings_cache": false,
+        "model_name": false,
+        "num_workers": false,
+        "provider": true,
+        "rate_limiter": false
+      },
+      "kind": "class",
+      "members": {
+        "class_name": "class() -> str",
+        "from_registry": "class(key: str, *, policy: PolicyConfig | None = None, **params: Any) -> OpenBTKEmbedding"
+      }
+    },
+    "openbtk.integrations.llama_index.llms.OpenBTKLLM": {
+      "fields": {
+        "callback_manager": false,
+        "completion_to_prompt": false,
+        "messages_to_prompt": false,
+        "output_parser": false,
+        "provider": true,
+        "pydantic_program_mode": false,
+        "query_wrapper_prompt": false,
+        "rate_limiter": false,
+        "system_prompt": false
+      },
+      "kind": "class",
+      "members": {
+        "chat": "(_self, messages: Sequence[ChatMessage], **kwargs: Any) -> ChatResponse",
+        "class_name": "class() -> str",
+        "complete": "(_self, *args, **kwargs: Any) -> CompletionResponse",
+        "metadata": "property",
+        "stream_complete": "(_self, *args, **kwargs: Any) -> CompletionResponseGen"
+      }
+    },
+    "openbtk.integrations.llama_index.node_parser.OpenBTKNodeParser": {
+      "fields": {
+        "callback_manager": false,
+        "chunker": true,
+        "id_func": false,
+        "include_metadata": false,
+        "include_prev_next_rel": false
+      },
+      "kind": "class",
+      "members": {
+        "class_name": "class() -> str"
+      }
+    },
+    "openbtk.integrations.llama_index.nodes.chunk_to_node": {
+      "kind": "function",
+      "signature": "(chunk: ClinicalTextChunk) -> TextNode"
+    },
+    "openbtk.integrations.llama_index.nodes.document_to_record": {
+      "kind": "function",
+      "signature": "(document: Document, *, source: str | None = None) -> ClinicalTextRecord"
+    },
+    "openbtk.integrations.llama_index.nodes.node_to_chunk": {
+      "kind": "function",
+      "signature": "(node: TextNode, *, record_id: str | None = None, token_counter: Callable[[str], int] | None = None) -> ClinicalTextChunk"
+    },
+    "openbtk.integrations.llama_index.nodes.record_to_document": {
+      "kind": "function",
+      "signature": "(record: ClinicalTextRecord) -> Document"
+    },
+    "openbtk.integrations.llama_index.readers.OpenBTKReader": {
+      "init": "(loader: BaseLoader[Any, ClinicalTextRecord]) -> None",
+      "kind": "class",
+      "members": {
+        "lazy_load_data": "(source: Any, **load_kwargs: Any) -> Iterable[Document]",
+        "loader": "property"
+      }
+    },
+    "openbtk.integrations.llama_index.retrievers.OpenBTKRetriever": {
+      "init": "(store: BaseVectorStore, embed_model: BaseEmbedding, *, text_key: str = 'text', similarity_top_k: int = 4) -> None",
+      "kind": "class",
+      "members": {
         "store": "property"
       }
     },

@@ -40,6 +40,9 @@ EXTRA_MODULES: dict[str, tuple[str, ...]] = {
     "vertex": ("google.genai",),
     "langchain": ("langchain_core",),
     "langgraph": ("langgraph",),
+    "llama_index": ("llama_index.core",),
+    "crewai": ("crewai",),
+    "google_adk": ("google.adk",),
 }
 
 CORE_DEPENDENCIES = (
