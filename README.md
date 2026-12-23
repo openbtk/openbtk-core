@@ -72,9 +72,8 @@ CrewAI and Google ADK.
 > corpus — a regression gate, not evidence of real-world accuracy. The default
 > recognizer does not detect names. See [Benchmarks](mkdocs/benchmarks.md).
 >
-> A previous attempt (`legacy/v1-snapshot`) produced ~5,200 lines that were
-> never executable. Every claim below is backed by a test that runs in CI —
-> see [CHANGELOG.md](CHANGELOG.md) for the full, dated record.
+> Every claim below is backed by a test that runs in CI — see
+> [CHANGELOG.md](CHANGELOG.md) for the full, dated record.
 
 ---
 
