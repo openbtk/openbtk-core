@@ -1,6 +1,6 @@
 # Tutorials
 
-Eight Jupyter notebooks, in order. Each one runs **offline**, downloads no model,
+Eleven Jupyter notebooks, in order. Each one runs **offline**, downloads no model,
 uses only synthetic data, and is **executed in CI on every change** — a tutorial
 that stopped working would fail the build.
 
@@ -24,6 +24,9 @@ jupyter lab notebooks/
 | 6 | [Guardrails and terminology](https://github.com/openbtk/openbtk-core/blob/main/notebooks/06_guardrails_and_terminology.ipynb) | check output for PHI and unsupported claims, and see what a partial vocabulary can and cannot say |
 | 7 | [Evaluation](https://github.com/openbtk/openbtk-core/blob/main/notebooks/07_evaluation.ipynb) | measure retrieval, clinical QA accuracy and groundedness, and check the checker |
 | 8 | [LangChain and LangGraph](https://github.com/openbtk/openbtk-core/blob/main/notebooks/08_langchain_and_langgraph.ipynb) | use Openbtk components as Runnables, a vector store and a graph node |
+| 9 | [LlamaIndex](https://github.com/openbtk/openbtk-core/blob/main/notebooks/09_llama_index.ipynb) | convert chunks and records, wrap a loader and a chunker, and retrieve and answer through LlamaIndex's own interfaces |
+| 10 | [CrewAI](https://github.com/openbtk/openbtk-core/blob/main/notebooks/10_crewai.ipynb) | expose de-identification and guardrails as tools a crew's agent can call |
+| 11 | [Google ADK](https://github.com/openbtk/openbtk-core/blob/main/notebooks/11_google_adk.ipynb) | run an agent on an Openbtk LLM provider, and add de-identification and guardrails as ADK tools |
 
 The notebooks stand in for real models with two tiny offline providers (a hashing
 "encoder" and an extractive "LLM") that implement Openbtk's real interfaces, so

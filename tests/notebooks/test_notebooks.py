@@ -2,7 +2,7 @@
 
 Two layers:
 
-* **Structure** (always runs, needs only the standard library): eight notebooks
+* **Structure** (always runs, needs only the standard library): eleven notebooks
   exist; each was executed before it was committed (its outputs are stored and
   none is an error); none leaks a machine-specific path; each says its data is
   fictitious; relative links between notebooks resolve.
@@ -36,6 +36,15 @@ _REQUIRES: dict[str, tuple[str, ...]] = {
     "03_ehr_to_text.ipynb": ("fhir.resources", "pyarrow"),
     "05_rag_with_provenance.ipynb": ("faiss",),
     "08_langchain_and_langgraph.ipynb": ("langchain_core", "langgraph"),
+    "09_llama_index.ipynb": ("llama_index.core",),
+    # Imported via the adapter module, not the raw package: crewai's and
+    # google-adk's own import chains emit upstream warnings on first import
+    # that openbtk's adapter __init__ already scopes a filter around (see
+    # openbtk/integrations/{crewai,google_adk}/__init__.py) -- importing the
+    # raw package here instead would hit this suite's own
+    # filterwarnings = ["error", ...] before that filter is ever installed.
+    "10_crewai.ipynb": ("openbtk.integrations.crewai",),
+    "11_google_adk.ipynb": ("openbtk.integrations.google_adk",),
 }
 
 
@@ -49,10 +58,30 @@ def _source(cell: dict[str, Any]) -> str:
     return "".join(src) if isinstance(src, list) else str(src)
 
 
-def test_there_are_eight_numbered_tutorials() -> None:
+def _require_or_skip(module: str) -> None:
+    """Like ``pytest.importorskip``, but also treats Openbtk's own
+    ``MissingDependencyError`` as "absent".
+
+    ``openbtk.integrations.{crewai,google_adk}`` raise that (not a bare
+    ``ImportError``) when their framework is genuinely missing -- importing
+    one of those adapter modules, rather than the raw framework package, is
+    also what keeps a first-ever raw ``import crewai`` / ``import google.adk``
+    in this pytest process (which turns every warning into an error) from
+    hitting the upstream deprecation warnings those adapters' own ``__init__``
+    already scopes a filter around.
+    """
+    from openbtk.core.errors import MissingDependencyError
+
+    try:
+        __import__(module)
+    except (ImportError, MissingDependencyError) as exc:
+        pytest.skip(f"could not import {module!r}: {exc}")
+
+
+def test_there_are_eleven_numbered_tutorials() -> None:
     names = [p.name for p in _NOTEBOOKS]
-    assert len(names) == 8, names
-    assert [n[:2] for n in names] == [f"{i:02d}" for i in range(1, 9)]
+    assert len(names) == 11, names
+    assert [n[:2] for n in names] == [f"{i:02d}" for i in range(1, 12)]
 
 
 @pytest.mark.parametrize("path", _NOTEBOOKS, ids=lambda p: p.name)
@@ -127,7 +156,7 @@ def test_notebook_runs_top_to_bottom(
     nbclient = pytest.importorskip("nbclient")
     pytest.importorskip("ipykernel")
     for module in _REQUIRES.get(path.name, ()):
-        pytest.importorskip(module)
+        _require_or_skip(module)
 
     notebook = nbformat.read(path, as_version=4)
     # A fresh kernel inherits this environment; make sure it does not inherit a
