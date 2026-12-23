@@ -42,6 +42,16 @@ recorded here. From `1.0`, a breaking change needs a major
   `google` namespace package with `google.genai` (already used
   unconditionally by `openbtk.llms.vertex`) — so it is enforced by a runtime
   import-blocking test and the new `test-no-google-adk` CI job instead.
+- Three tutorial notebooks covering the new agent-framework adapters,
+  joining the eight already published: `09_llama_index.ipynb` (chunk/node
+  and record/document round trips, a reader and node parser over Openbtk
+  loaders/chunkers, and retrieval through a real FAISS store ending in an
+  answer from an `OpenBTKLLM`), `10_crewai.ipynb` (de-identification and
+  guardrails as `crewai.tools.BaseTool`s, wired into an `Agent`), and
+  `11_google_adk.ipynb` (an `OpenBTKLlm`-backed agent turn, plus both
+  tools wired into an `LlmAgent`). Same discipline as the first eight: run
+  offline on synthetic data, executed top to bottom in CI
+  (`test-notebooks`), no model download.
 
 ## [1.0.2] — 2026-12-20
 
