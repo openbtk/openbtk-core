@@ -733,6 +733,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="llama_index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LlamaIndex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="crewai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CrewAI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="google_adk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google ADK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -755,6 +839,33 @@
     
   
     Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="technique-survey/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technique survey
   
 
     
@@ -841,10 +952,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
         
           
-          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="">
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
             
   
   
@@ -862,8 +973,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1181,6 +1292,90 @@
 
               
             
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="api/llama_index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LlamaIndex adapter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="api/crewai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CrewAI adapter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="api/google_adk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google ADK adapter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
           </ul>
         </nav>
       
@@ -1286,21 +1481,25 @@ every pipeline execution emits automatically. It runs on your laptop or
 behind your firewall, works with any LLM provider, and streams corpora far
 larger than memory.</p>
 <div class="admonition note">
-<p class="admonition-title">Status: v0.7 — pre-1.0, real, and honestly scoped</p>
-<p>Milestones <strong>M1–M10</strong> and most of <strong>M11</strong> are built, tested, and released: core
-framework, de-identification, clinical text, EHR loading, providers and
-retrieval, guardrails and terminology, benchmarks, LangChain interop, the CLI,
-clinical-QA and groundedness evaluation, an API freeze, a security review, and
-twelve further v1.0 requirements. <code>pip install openbtk</code> gives you <code>0.7.2</code>. See
-<a href="quickstart/">Quick start</a>. v1.0 itself is not yet claimed -- see the
-<a href="https://github.com/openbtk/openbtk-core/blob/main/CHANGELOG.md">CHANGELOG</a>
-for what remains and why.</p>
+<p class="admonition-title">Status: v1.0 — stable, real, and honestly scoped</p>
+<p>Milestones <strong>M1–M11</strong> are built, tested, and released: core framework,
+de-identification, clinical text, EHR loading, providers and retrieval,
+guardrails and terminology, benchmarks, LangChain interop, the CLI,
+clinical-QA and groundedness evaluation, an API freeze, a security review,
+and twelve further v1.0 requirements. <code>pip install openbtk</code> gives you the
+latest 1.x release, with every feature in one install, on Python 3.12. From
+1.0 the public API follows the <a href="stability/">stability policy</a>. Three v1.0
+gates were skipped by maintainer decision -- see the
+<a href="https://github.com/openbtk/openbtk-core/blob/main/CHANGELOG.md">CHANGELOG</a>.
+See <a href="quickstart/">Quick start</a>.</p>
 </div>
 <div class="admonition warning">
 <p class="admonition-title">The i2b2/n2c2 benchmark has not been run</p>
-<p>The harness exists and is tested, but that corpus is
-Data-Use-Agreement-restricted. The published figures are on a synthetic
-corpus, and the default recognizer does not detect names. See
+<p>Registration for that corpus has been closed to new applicants since
+2024-09-06; the harness exists and is tested. v1.0 publishes a reproducible
+result on the open MEDDOCAN corpus instead, which is Spanish text, so it is
+not an English accuracy claim. The other published figures are on a
+synthetic corpus, and the default recognizer does not detect names. See
 <a href="benchmarks/">Benchmarks</a>.</p>
 </div>
 <h2 id="why">Why<a class="headerlink" href="#why" title="Permanent link">&para;</a></h2>
@@ -1359,7 +1558,7 @@ for the full, dated record of what has shipped.</p>
 <h2 id="where-to-go-next">Where to go next<a class="headerlink" href="#where-to-go-next" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="quickstart/">Quick start</a> — install and run a real pipeline.</li>
-<li><a href="tutorials/">Tutorials</a> — eight notebooks, run offline and executed in CI.</li>
+<li><a href="tutorials/">Tutorials</a> — eleven notebooks, run offline and executed in CI.</li>
 <li>Guides — <a href="guides/clinical-text/">clinical text</a>,
   <a href="guides/deidentification/">de-identification</a>, <a href="guides/ehr/">EHR</a>,
   <a href="guides/evaluation/">evaluation</a>, the <a href="guides/cli/">command line</a> and

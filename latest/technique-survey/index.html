@@ -1,0 +1,1972 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="openbtk is an open-source Python library for biomedical AI and clinical NLP: PHI de-identification, FHIR R4, HL7 v2 and OMOP CDM ingestion, clinical RAG with source attribution, LLM guardrails and a provenance record for every run.">
+      
+      
+      
+        <link rel="canonical" href="https://www.openbtk.ai/openbtk-core/latest/technique-survey/">
+      
+      
+        <link rel="prev" href="../benchmarks/">
+      
+      
+        <link rel="next" href="../stability/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.3">
+    
+    
+      
+        <title>Technique survey - Openbtk</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce((e,_)=>(e<<5)-e+_.charCodeAt(0),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#technique-survey-roadmap-1211" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden>
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Openbtk" class="md-header__button md-logo" aria-label="Openbtk" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Openbtk
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Technique survey
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Switch to dark mode"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a4 4 0 0 0-4 4 4 4 0 0 0 4 4 4 4 0 0 0 4-4 4 4 0 0 0-4-4m0 10a6 6 0 0 1-6-6 6 6 0 0 1 6-6 6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="indigo"  aria-label="Switch to light mode"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 18c-.89 0-1.74-.2-2.5-.55C11.56 16.5 13 14.42 13 12s-1.44-4.5-3.5-5.45C10.26 6.2 11.11 6 12 6a6 6 0 0 1 6 6 6 6 0 0 1-6 6m8-9.31V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/openbtk/openbtk-core" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    openbtk/openbtk-core
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Openbtk" class="md-nav__button md-logo" aria-label="Openbtk" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Openbtk
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/openbtk/openbtk-core" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
+  </div>
+  <div class="md-source__repository">
+    openbtk/openbtk-core
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quick start
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../tutorials/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guides
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Guides
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/clinical-text/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clinical text
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/deidentification/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    De-identification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/ehr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EHR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/guardrails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guardrails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/retrieval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retrieval
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/terminology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terminology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/evaluation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/cli/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Command line
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../langchain/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LangChain & LangGraph
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../llama_index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LlamaIndex
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../crewai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CrewAI
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../google_adk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google ADK
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../benchmarks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Benchmarks
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technique survey
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Technique survey
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chunkers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chunkers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tokenizers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tokenizers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preprocessors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preprocessors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feature-extraction-and-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feature extraction and analysis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nlp-algorithms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NLP algorithms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../stability/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Stability policy
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../security-review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Security review
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_9" id="__nav_9_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    API reference
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_9">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    API reference
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/core/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Core
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/deid/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    De-identification
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/clinical_text/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Clinical text
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/ehr/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    EHR
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/pipelines/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Pipelines
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/providers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Providers
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/retrieval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Retrieval
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/guardrails/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Guardrails
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/terminology/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Terminology
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/eval/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/integrations/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LangChain adapter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/llama_index/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    LlamaIndex adapter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/crewai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    CrewAI adapter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../api/google_adk/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Google ADK adapter
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#chunkers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chunkers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tokenizers" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Tokenizers
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#preprocessors" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Preprocessors
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#feature-extraction-and-analysis" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Feature extraction and analysis
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nlp-algorithms" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        NLP algorithms
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#summary" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Summary
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+  
+  
+
+
+<h1 id="technique-survey-roadmap-1211">Technique Survey (roadmap 12.1.1)<a class="headerlink" href="#technique-survey-roadmap-1211" title="Permanent link">&para;</a></h1>
+<p>A tracked shortlist of open-source implementations for each clinical-text
+processing stage M12.1 plans to make selectable by registry key, with licence
+and maintenance status recorded so a licensing or abandonment problem is
+caught before a registry key ships against it, not after. Checked 2026-12-20.</p>
+<p>Openbtk is Apache-2.0. A copyleft dependency (GPL, AGPL, LGPL, SSPL) or a
+source-available licence with usage restrictions (e.g. Elastic License 2.0)
+is a blocker unless explicitly accepted by the maintainer for a specific,
+clearly-bounded reason — never a default pick. "Net-new" below means the
+technique has no adequate existing package to wrap (rule 7); the
+implementation is still thin, over an existing lower-level dependency
+(numpy, an embedding provider, a tokenizer), not reinvented from scratch.</p>
+<h2 id="chunkers">Chunkers<a class="headerlink" href="#chunkers" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Library / reference design</th>
+<th>Licence</th>
+<th>Maintenance</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recursive-character</td>
+<td>Algorithm reference: <code>langchain-text-splitters</code> <code>RecursiveCharacterTextSplitter</code></td>
+<td>MIT (reference only)</td>
+<td>Actively maintained</td>
+<td>Net-new: the separator-cascade algorithm is simple enough to reimplement directly rather than depend on a LangChain package for it</td>
+</tr>
+<tr>
+<td>Token-bounded sliding window</td>
+<td>—</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>Net-new: a windowing loop over whichever tokenizer backend is selected</td>
+</tr>
+<tr>
+<td>Sentence-window</td>
+<td>—</td>
+<td>Inherits the chosen sentence segmenter's licence</td>
+<td>Inherits segmenter's status</td>
+<td>Net-new windowing logic over a Tokenizers-section segmenter</td>
+</tr>
+<tr>
+<td>Hierarchical / parent-document</td>
+<td>Reference design: LangChain <code>ParentDocumentRetriever</code>, LlamaIndex <code>HierarchicalNodeParser</code> + <code>AutoMergingRetriever</code></td>
+<td>Both MIT (reference only)</td>
+<td>Both active</td>
+<td>Net-new: reimplement the parent/child indexing pattern; we wrap neither framework, per ADR-0001's reasoning</td>
+</tr>
+<tr>
+<td>Semantic — percentile boundary</td>
+<td>Reference design: LangChain <code>SemanticChunker</code> (<code>langchain_experimental</code>)</td>
+<td>MIT</td>
+<td><code>langchain_experimental</code> maintenance is weaker than core <code>langchain</code></td>
+<td>Net-new: reimplement the percentile-distance-threshold logic directly over any embedding provider rather than depend on <code>langchain_experimental</code></td>
+</tr>
+<tr>
+<td>Semantic — gradient boundary</td>
+<td>Same reference design, <code>breakpoint_threshold_type="gradient"</code></td>
+<td>MIT</td>
+<td>Same as above</td>
+<td>Net-new: <code>np.gradient</code> over distances, then percentile — numpy is already a core dependency</td>
+</tr>
+<tr>
+<td>Proposition-based</td>
+<td>Source paper "Dense X Retrieval" (EMNLP 2024); reference repo <code>chentong0/factoid-wiki</code></td>
+<td><strong>Unconfirmed licence</strong></td>
+<td>Academic artifact, not a maintained package</td>
+<td><strong>Needs a second look.</strong> No ready-to-use package exists; "Propositionizer" is a fine-tuned Flan-T5-large, so this is an LLM-extraction feature decision, not a thin wrap. Verify the repo's actual licence before reusing any of its code</td>
+</tr>
+<tr>
+<td>Late chunking</td>
+<td>Reference repo <code>jina-ai/late-chunking</code></td>
+<td><strong>Unconfirmed licence</strong></td>
+<td>No confirmed recent activity</td>
+<td><strong>Needs a second look.</strong> Reimplement directly over <code>transformers</code>/<code>sentence-transformers</code> (tokenize whole document, embed, pool per chunk afterward) rather than depend on the reference repo</td>
+</tr>
+<tr>
+<td>Structure-aware (Markdown/XML/CDA)</td>
+<td>Reference design: <code>langchain-text-splitters</code> <code>MarkdownHeaderTextSplitter</code></td>
+<td>MIT (reference only)</td>
+<td>Actively maintained</td>
+<td>Net-new: header-splitting is simple to reimplement; CDA (clinical XML) has no existing package at all — net-new, informed by the general XML/Markdown pattern</td>
+</tr>
+</tbody>
+</table>
+<h2 id="tokenizers">Tokenizers<a class="headerlink" href="#tokenizers" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Library to wrap</th>
+<th>Licence</th>
+<th>Maintenance</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HuggingFace fast (WordPiece/BPE/SentencePiece/Unigram)</td>
+<td><code>tokenizers</code></td>
+<td>Apache-2.0</td>
+<td>Active</td>
+<td>Clean wrap target, already an implicit dependency via <code>transformers</code></td>
+</tr>
+<tr>
+<td><code>tiktoken</code> BPE</td>
+<td><code>tiktoken</code></td>
+<td>MIT</td>
+<td>Active, slower release cadence than <code>tokenizers</code> but no abandonment signal</td>
+<td>Safe to wrap</td>
+</tr>
+<tr>
+<td>Clinical-aware</td>
+<td><code>scispacy</code></td>
+<td>Code Apache-2.0; <strong>pretrained models separately licensed</strong> (e.g. <code>en_core_sci_md</code> is CC-BY-SA-3.0)</td>
+<td>Active (already a dependency)</td>
+<td>Don't vendor models — code and model licences differ</td>
+</tr>
+<tr>
+<td>Clinical-aware</td>
+<td><code>medspacy</code></td>
+<td>MIT</td>
+<td><strong>Stale</strong>: latest release 1.3.1, Nov 2024, no confirmed activity since</td>
+<td>Already a dependency; acceptable to keep wrapping, re-check before any major version bump</td>
+</tr>
+<tr>
+<td>Biomedical sentence segmentation</td>
+<td><code>pysbd</code></td>
+<td>MIT</td>
+<td>Activity unconfirmed past 0.3.4</td>
+<td>Licence safe; confirm cadence directly before depending</td>
+</tr>
+<tr>
+<td>Biomedical sentence segmentation</td>
+<td><code>syntok</code></td>
+<td>MIT</td>
+<td>Activity unconfirmed past 1.4.1</td>
+<td>Licence safe</td>
+</tr>
+<tr>
+<td>Biomedical sentence segmentation</td>
+<td><code>PyRuSH</code></td>
+<td>MIT</td>
+<td><strong>Bus-factor flag</strong>: single-maintainer project, conflicting last-commit signals across sources</td>
+<td>Purpose-built for clinical notes (ships a spaCy/medspaCy sentencizer) — exactly the right fit, but verify activity directly before committing</td>
+</tr>
+</tbody>
+</table>
+<h2 id="preprocessors">Preprocessors<a class="headerlink" href="#preprocessors" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Library to wrap</th>
+<th>Licence</th>
+<th>Maintenance</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Abbreviation expansion</td>
+<td><code>scispacy</code> <code>AbbreviationDetector</code></td>
+<td>Apache-2.0</td>
+<td>Active (already a dependency)</td>
+<td>Thin adapter</td>
+</tr>
+<tr>
+<td>Negation (NegEx)</td>
+<td><code>negspacy</code></td>
+<td>Unconfirmed — verify LICENSE before adoption</td>
+<td>Unclear</td>
+<td>Standard NegEx as a spaCy pipe</td>
+</tr>
+<tr>
+<td>Assertion/negation (ConText)</td>
+<td><code>medspacy.context</code></td>
+<td>MIT</td>
+<td><strong>Stale</strong>, same Nov 2024 flag as medspaCy above</td>
+<td>Alternates <code>pyConTextNLP</code> (non-SPDX licence tag seen) and <code>cycontext</code> (unchecked) both need direct LICENSE verification</td>
+</tr>
+<tr>
+<td>Near-duplicate removal (MinHash/LSH)</td>
+<td><code>datasketch</code></td>
+<td>Unconfirmed from this pass</td>
+<td>Unclear</td>
+<td>Verify LICENSE file directly before adopting</td>
+</tr>
+<tr>
+<td>Unicode normalisation</td>
+<td><code>ftfy</code></td>
+<td>Apache-2.0</td>
+<td>Conflicting activity signals</td>
+<td>Verify directly</td>
+</tr>
+<tr>
+<td>Unicode normalisation (transliteration)</td>
+<td>~~<code>Unidecode</code>~~</td>
+<td><strong>GPL-2.0(+) — BLOCKED.</strong> Confirmed via <a href="https://snyk.io/advisor/python/unidecode">Snyk</a>, <a href="https://sources.debian.org/copyright/license/unidecode/1.0.23-1">Debian</a>, <a href="https://archlinux.org/packages/extra/any/python-unidecode/">Arch Linux</a></td>
+<td>—</td>
+<td>Use <code>text-unidecode</code> (Artistic License/permissive) instead — the upstream project's own README recommends it as the non-GPL option</td>
+</tr>
+<tr>
+<td>Unicode normalisation (combined)</td>
+<td><code>clean-text</code></td>
+<td>Apache-2.0</td>
+<td>—</td>
+<td>Wraps <code>ftfy</code> + optional unidecode; install <strong>without</strong> the <code>[gpl]</code> extra (falls back to stdlib <code>unicodedata.normalize</code>) to avoid pulling in GPL code</td>
+</tr>
+<tr>
+<td>Boilerplate/template stripping</td>
+<td><code>trafilatura</code></td>
+<td><strong>Apache-2.0 from v1.8.0+ only; GPLv3+ before that.</strong> Confirmed via <a href="https://pypi.org/project/trafilatura/1.8.0">PyPI</a> and project changelog</td>
+<td>Active, 2023 benchmark winner</td>
+<td><strong>Must pin <code>&gt;=1.8.0</code></strong> or the dependency is GPL</td>
+</tr>
+<tr>
+<td>Boilerplate stripping (fallback)</td>
+<td><code>jusText</code></td>
+<td>BSD-2-Clause</td>
+<td>—</td>
+<td>Used internally by trafilatura as its own fallback</td>
+</tr>
+<tr>
+<td>Boilerplate stripping (alt)</td>
+<td><code>boilerpy3</code></td>
+<td>Apache-2.0</td>
+<td>Unmaintained since Nov 2023 (a fork, <code>ripit</code>, exists citing exactly that reason)</td>
+<td>Lower priority than trafilatura</td>
+</tr>
+</tbody>
+</table>
+<h2 id="feature-extraction-and-analysis">Feature extraction and analysis<a class="headerlink" href="#feature-extraction-and-analysis" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Library to wrap</th>
+<th>Licence</th>
+<th>Maintenance</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TF-IDF</td>
+<td>scikit-learn</td>
+<td>BSD-3-Clause</td>
+<td>Excellent</td>
+<td>No concerns</td>
+</tr>
+<tr>
+<td>BM25</td>
+<td><code>bm25s</code></td>
+<td>MIT</td>
+<td>Active</td>
+<td>Prefer over <code>rank_bm25</code> (infrequently maintained). Distinct from <code>openbtk.retrieval.hybrid.BM25Index</code>, which serves RAG retrieval, not a clinical-text feature</td>
+</tr>
+<tr>
+<td>UMLS concept featurisation</td>
+<td>QuickUMLS (via the <code>medspacy-quickumls</code> fork; original <code>georgetown-ir-lab/QuickUMLS</code> stale since 2020)</td>
+<td>MIT (fork)</td>
+<td>Fork active, original stale</td>
+<td>Separately requires a UMLS licence from NLM — a data-access gate, same pattern as the project's existing UMLS usage, not a code-licence problem</td>
+</tr>
+<tr>
+<td>UMLS concept featurisation (alt)</td>
+<td>MedCAT</td>
+<td><strong>Elastic License 2.0 — source-available, not OSI-approved, restricts hosted-service offerings.</strong> Flag for a deliberate maintainer decision, never a default</td>
+<td>Active</td>
+<td>Do not depend on by default</td>
+</tr>
+<tr>
+<td>Readability metrics</td>
+<td><code>textstat</code></td>
+<td>MIT</td>
+<td>Healthy</td>
+<td>Recommended</td>
+</tr>
+<tr>
+<td>Topic modelling</td>
+<td><code>BERTopic</code></td>
+<td>MIT</td>
+<td>Healthy</td>
+<td>Recommended primary; check its own sub-dependencies (<code>umap-learn</code>, <code>hdbscan</code>) before final adoption</td>
+</tr>
+<tr>
+<td>Topic modelling (alt)</td>
+<td><code>gensim</code></td>
+<td><strong>LGPL-2.1 — copyleft.</strong> Needs an explicit maintainer sign-off, not an automatic pass</td>
+<td>Stable maintenance mode, bugfixes only</td>
+<td>Do not default to this</td>
+</tr>
+</tbody>
+</table>
+<h2 id="nlp-algorithms">NLP algorithms<a class="headerlink" href="#nlp-algorithms" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Technique</th>
+<th>Library to wrap</th>
+<th>Licence</th>
+<th>Maintenance</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NER (existing)</td>
+<td><code>scispacy</code></td>
+<td>Apache-2.0</td>
+<td>Active</td>
+<td>Already a dependency</td>
+</tr>
+<tr>
+<td>NER (clinical)</td>
+<td><code>medspacy</code></td>
+<td>MIT</td>
+<td>Stale, same Nov 2024 flag</td>
+<td>—</td>
+</tr>
+<tr>
+<td>NER (biomedical)</td>
+<td>Stanza biomedical/clinical packages</td>
+<td>Apache-2.0</td>
+<td>Active, 2026 releases</td>
+<td>Good candidate</td>
+</tr>
+<tr>
+<td>NER (zero-shot)</td>
+<td>GLiNER</td>
+<td>Apache-2.0 (framework)</td>
+<td>Active</td>
+<td><strong>Per-checkpoint licence varies</strong> — some models are CC-BY-NC-4.0 (non-commercial). Document licence at the model level, never blanket-approve at the library level</td>
+</tr>
+<tr>
+<td>Relation extraction</td>
+<td><code>kindred</code></td>
+<td>MIT</td>
+<td>Unclear/possibly stale</td>
+<td>Verify current activity before committing</td>
+</tr>
+<tr>
+<td>Relation extraction (alt)</td>
+<td>LLM-IE</td>
+<td>Unconfirmed</td>
+<td>Newer (2025 JAMIA Open paper), prompt-based</td>
+<td>Check repo licence before adoption</td>
+</tr>
+<tr>
+<td>Assertion classification</td>
+<td><code>medspacy.context</code> / <code>cycontext</code></td>
+<td>Same as ConText above</td>
+<td>Same staleness flag</td>
+<td>Same component covers assertion and negation</td>
+</tr>
+<tr>
+<td>Entity linking</td>
+<td><code>scispacy</code> <code>EntityLinker</code> (UMLS/MeSH)</td>
+<td>Apache-2.0</td>
+<td>Active</td>
+<td>Recommended primary</td>
+</tr>
+<tr>
+<td>Entity linking (alt)</td>
+<td>MedCAT</td>
+<td>Elastic License 2.0</td>
+<td>Active</td>
+<td>Same flag as above</td>
+</tr>
+</tbody>
+</table>
+<h2 id="summary">Summary<a class="headerlink" href="#summary" title="Permanent link">&para;</a></h2>
+<p><strong>Safe to proceed on now:</strong> <code>tokenizers</code>, <code>tiktoken</code>, scispaCy (abbreviation
+detection, NER, entity linking — already a dependency), Stanza biomedical NER,
+scikit-learn TF-IDF, <code>bm25s</code>, <code>textstat</code>, <code>BERTopic</code> (pending its own
+sub-dependency check), <code>trafilatura</code> pinned <code>&gt;=1.8.0</code>, <code>jusText</code>, <code>clean-text</code>
+without the <code>[gpl]</code> extra, and every LangChain/LlamaIndex-reference-design
+chunker (we reimplement the algorithm, not depend on the framework).</p>
+<p><strong>Blocked outright:</strong> <code>Unidecode</code> (GPL-2.0+) — use <code>text-unidecode</code> instead.</p>
+<p><strong>Needs a maintainer decision before use, not a default pick:</strong> <code>gensim</code>
+(LGPL-2.1), MedCAT (Elastic License 2.0).</p>
+<p><strong>Needs direct LICENSE/activity verification before a registry key ships
+against it</strong> (conflicting or unconfirmed signals this pass): <code>negspacy</code>,
+<code>pyConTextNLP</code>, <code>cycontext</code>, <code>datasketch</code>, <code>ftfy</code>, <code>pysbd</code>, <code>syntok</code>,
+<code>PyRuSH</code> (also a bus-factor flag), <code>kindred</code>, LLM-IE.</p>
+<p><strong>Needs a build decision, not a wrap decision:</strong> proposition-based chunking
+and late chunking both have no usable licensed package — either reimplement
+directly over an existing dependency (recommended) or treat as a larger,
+model-dependent feature.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.instant", "navigation.sections", "content.code.copy"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
+      
+    
+  </body>
+</html>
