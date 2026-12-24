@@ -10,7 +10,20 @@ recorded here. From `1.0`, a breaking change needs a major
 
 ## [Unreleased]
 
-### Added
+## [1.1.0] — 2026-12-24
+
+### Read this first
+
+Nothing about the limits stated for 1.0.0 has changed: **the i2b2/n2c2
+de-identification benchmark still has not been run** (registration for that
+corpus is closed), the published MEDDOCAN result is on Spanish text and is not an
+English accuracy claim, every other de-identification number is on a
+**synthetic** corpus, and the default `DeidEngine` does not detect names (enable
+the opt-in NER recognizer for those).
+
+### What is new since 1.0.1
+
+#### Added
 - `openbtk.integrations.llama_index` (M12.2.2, ADR-0011): a LlamaIndex adapter
   structurally identical to the LangChain one — `OpenBTKEmbedding`,
   `OpenBTKLLM`, `OpenBTKReader`, `OpenBTKNodeParser` and `OpenBTKRetriever`,
@@ -53,20 +66,6 @@ recorded here. From `1.0`, a breaking change needs a major
   offline on synthetic data, executed top to bottom in CI
   (`test-notebooks`), no model download.
 
-## [1.0.2] — 2026-12-20
-
-### Read this first
-
-A documentation-only patch release. **There are no code or behaviour changes.**
-Nothing about the limits stated for 1.0.0 has changed: **the i2b2/n2c2
-de-identification benchmark still has not been run** (registration for that
-corpus is closed), the published MEDDOCAN result is on Spanish text and is not an
-English accuracy claim, every other de-identification number is on a
-**synthetic** corpus, and the default `DeidEngine` does not detect names (enable
-the opt-in NER recognizer for those).
-
-### What is new since 1.0.1
-
 #### Fixed
 - **The README and the documentation home page still described the project as
   v0.7, pre-1.0.** Both said `pip install openbtk` gives `0.7.2` and that v1.0
@@ -77,6 +76,9 @@ the opt-in NER recognizer for those).
   stability promise, the three gates skipped by maintainer decision, the
   MEDDOCAN result and the Python 3.12 requirement, and no longer names a
   specific patch version, so it cannot go stale with the next release.
+- README and documentation updated to mention the LlamaIndex, CrewAI and
+  Google ADK adapters alongside LangChain/LangGraph, and the dated
+  `legacy/v1-snapshot` line-count callout dropped from the status block.
 
 ## [1.0.1] — 2026-12-20
 
