@@ -106,7 +106,10 @@ with contextlib.redirect_stdout(io.StringIO()):  # registry logging
 
 assert tool.name == "deidentify_clinical_text"
 # tool_context is excluded from the schema an LLM sees -- ADK supplies it itself.
-assert set(tool._get_declaration().parameters.properties) == {"text", "patient_id"}
+declaration = tool._get_declaration().model_dump(exclude_none=True)
+# google-adk 1.x fills "parameters"; 2.x fills "parameters_json_schema".
+schema = declaration.get("parameters") or declaration["parameters_json_schema"]
+assert set(schema["properties"]) == {"text", "patient_id"}
 ```
 
 `result["report"]` (returned by the wrapped function, and also written to
@@ -128,7 +131,9 @@ with contextlib.redirect_stdout(io.StringIO()):  # registry logging
     tool = OpenBTKGuardrailTool(pipeline=GuardrailPipeline([PHILeakageGuardrail()]))
 
 assert tool.name == "check_guardrails"
-assert set(tool._get_declaration().parameters.properties) == {"payload"}
+declaration = tool._get_declaration().model_dump(exclude_none=True)
+schema = declaration.get("parameters") or declaration["parameters_json_schema"]
+assert set(schema["properties"]) == {"payload"}
 ```
 
 Compose several guardrails in one `GuardrailPipeline` to check more than one
