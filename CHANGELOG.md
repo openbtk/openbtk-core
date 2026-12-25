@@ -10,6 +10,20 @@ recorded here. From `1.0`, a breaking change needs a major
 
 ## [Unreleased]
 
+### Added
+- Tutorial notebook `12_complete_agent.ipynb`: a whole Google ADK agent run on ADK's own
+  runner. Notes and question are de-identified before the model sees them, the answer
+  names its source, and an `after_model_callback` checks every reply for PHI and for
+  support in the retrieved passages. Runs offline on synthetic data with a scripted
+  stand-in model; executed in CI like the other eleven.
+
+### Fixed
+- Seven tutorial notebooks linked to the `dev` documentation, which describes unreleased
+  code. They now link to `latest`, and a test keeps it that way.
+- `11_google_adk.ipynb`, the Google ADK guide and two unit tests read a tool's arguments
+  from a field that google-adk 2.x no longer fills, so they failed where an installer
+  picked 2.x. They now work with both 1.x and 2.x. The adapter itself was not affected.
+
 ## [1.1.0] — 2026-12-24
 
 ### Read this first

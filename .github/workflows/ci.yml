@@ -396,7 +396,7 @@ jobs:
           print(f"{tests} docs tests, 0 skipped")
           PY
 
-  # The eight tutorial notebooks are EXECUTED, top to bottom, in fresh kernels.
+  # The tutorial notebooks are EXECUTED, top to bottom, in fresh kernels.
   # `notebooks` is the one extra ADR-0010 kept genuinely optional -- it is
   # documentation-testing tooling (nbclient/nbformat/ipykernel), not a
   # library feature -- so it is still installed explicitly; everything else

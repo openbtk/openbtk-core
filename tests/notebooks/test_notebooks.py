@@ -2,7 +2,7 @@
 
 Two layers:
 
-* **Structure** (always runs, needs only the standard library): eleven notebooks
+* **Structure** (always runs, needs only the standard library): twelve notebooks
   exist; each was executed before it was committed (its outputs are stored and
   none is an error); none leaks a machine-specific path; each says its data is
   fictitious; relative links between notebooks resolve.
@@ -45,6 +45,7 @@ _REQUIRES: dict[str, tuple[str, ...]] = {
     # filterwarnings = ["error", ...] before that filter is ever installed.
     "10_crewai.ipynb": ("openbtk.integrations.crewai",),
     "11_google_adk.ipynb": ("openbtk.integrations.google_adk",),
+    "12_complete_agent.ipynb": ("faiss", "openbtk.integrations.google_adk"),
 }
 
 
@@ -78,10 +79,10 @@ def _require_or_skip(module: str) -> None:
         pytest.skip(f"could not import {module!r}: {exc}")
 
 
-def test_there_are_eleven_numbered_tutorials() -> None:
+def test_there_are_twelve_numbered_tutorials() -> None:
     names = [p.name for p in _NOTEBOOKS]
-    assert len(names) == 11, names
-    assert [n[:2] for n in names] == [f"{i:02d}" for i in range(1, 12)]
+    assert len(names) == 12, names
+    assert [n[:2] for n in names] == [f"{i:02d}" for i in range(1, 13)]
 
 
 @pytest.mark.parametrize("path", _NOTEBOOKS, ids=lambda p: p.name)
@@ -118,6 +119,11 @@ class TestStructure:
                 continue
             for target in re.findall(r"\]\(([\w./-]+\.ipynb)\)", _source(cell)):
                 assert (path.parent / target).is_file(), f"{path.name} -> {target}"
+
+    def test_docs_links_point_at_the_latest_release_not_dev(self, path: Path) -> None:
+        """``dev`` documents unreleased code; a tutorial's reader has a release."""
+        text = path.read_text(encoding="utf-8")
+        assert "openbtk.ai/openbtk-core/dev/" not in text, path.name
 
     def test_it_leaves_no_files_next_to_itself_by_working_in_a_scratch_folder(
         self, path: Path
