@@ -110,14 +110,25 @@ jobs:
         # TestPyPI's index can lag an upload by a minute: v0.6.0's first run failed here
         # ten seconds after the upload and installed fine on a later attempt. Retry for
         # a few minutes; a wheel that is genuinely broken still fails, just later.
+        #
+        # Download openbtk itself from TestPyPI with --no-deps, then install it and
+        # every dependency with --index-url pointed only at real PyPI. v1.1.0 showed why
+        # the two indexes can't mix for a normal resolve: TestPyPI is a separate,
+        # unmoderated namespace, and it has its own unrelated "fastapi" project at
+        # version 1.0 (a broken, ancient sdist) that numerically satisfied google-adk's
+        # "fastapi<1.119.0,>=0.115.0" constraint and got picked over the real framework
+        # on PyPI because --index-url outranks --extra-index-url for every package in
+        # the tree, not just openbtk.
         run: |
+          mkdir -p dist-testpypi
           for attempt in 1 2 3 4 5 6 7 8 9 10; do
-            if pip install --index-url https://test.pypi.org/simple/ \
-                           --extra-index-url https://pypi.org/simple/ \
-                           "openbtk==$VERSION"; then
-              exit 0
+            if pip download --no-deps --index-url https://test.pypi.org/simple/ \
+                            -d dist-testpypi "openbtk==$VERSION"; then
+              pip install --find-links dist-testpypi --index-url https://pypi.org/simple/ \
+                          "openbtk==$VERSION"
+              exit $?
             fi
-            echo "::warning::openbtk==$VERSION not installable from TestPyPI yet (attempt $attempt of 10); waiting for the index"
+            echo "::warning::openbtk==$VERSION not downloadable from TestPyPI yet (attempt $attempt of 10); waiting for the index"
             sleep 20
           done
           echo "::error::openbtk==$VERSION could not be installed from TestPyPI after 10 attempts"
