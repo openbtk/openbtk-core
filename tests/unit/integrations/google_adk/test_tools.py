@@ -85,14 +85,22 @@ def _deid_tool(**kwargs: Any) -> OpenBTKDeidentifyTool:
     return OpenBTKDeidentifyTool(engine=engine)
 
 
+def _declared_arguments(tool: FunctionTool) -> set[str]:
+    """The argument names an LLM is shown. google-adk 1.x declares them in
+    ``parameters``; 2.x declares them in ``parameters_json_schema``."""
+    declaration = tool._get_declaration()
+    assert declaration is not None
+    declared = declaration.model_dump(exclude_none=True)
+    schema = declared.get("parameters") or declared["parameters_json_schema"]
+    return set(schema["properties"])
+
+
 class TestOpenBTKDeidentifyTool:
     def test_is_a_google_adk_function_tool(self) -> None:
         assert isinstance(_deid_tool(), FunctionTool)
 
     def test_tool_context_is_excluded_from_the_llm_visible_schema(self) -> None:
-        declaration = _deid_tool()._get_declaration()
-        assert declaration is not None
-        assert set(declaration.parameters.properties) == {"text", "patient_id"}
+        assert _declared_arguments(_deid_tool()) == {"text", "patient_id"}
 
     def test_run_async_returns_deidentified_text_and_a_report(self) -> None:
         tool = _deid_tool(mode=DeidMode.TAG)
@@ -143,9 +151,7 @@ class TestOpenBTKGuardrailTool:
 
     def test_tool_context_is_excluded_from_the_llm_visible_schema(self) -> None:
         tool = _guardrail_tool(GuardrailPipeline([_passing()]))
-        declaration = tool._get_declaration()
-        assert declaration is not None
-        assert set(declaration.parameters.properties) == {"payload"}
+        assert _declared_arguments(tool) == {"payload"}
 
     def test_a_passing_pipeline_reports_passed(self) -> None:
         tool = _guardrail_tool(GuardrailPipeline([_passing()]))

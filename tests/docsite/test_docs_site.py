@@ -168,6 +168,6 @@ def test_navigation_and_files_agree() -> None:
 def test_tutorial_links_point_at_real_notebooks() -> None:
     text = (_DOCS / "tutorials.md").read_text(encoding="utf-8")
     linked = re.findall(r"/notebooks/([\w-]+\.ipynb)\)", text)
-    assert len(linked) == 11, linked
+    assert len(linked) == 12, linked
     for name in linked:
         assert (_ROOT / "notebooks" / name).is_file(), name
