@@ -17,6 +17,7 @@ from hypothesis import strategies as st
 
 from openbtk.core.schemas import TextSpan
 from openbtk.data.clinical_text.chunking import FixedTokenChunker, SectionAwareChunker
+from openbtk.data.clinical_text.preprocessing import SectionSegmenter
 from openbtk.data.clinical_text.schemas import ClinicalTextRecord
 from openbtk.data.clinical_text.tokenization import count_tokens_approximate
 
@@ -128,6 +129,69 @@ class TestSectionAwareChunkerRespectsSectionBoundaries:
         )
         chunks = list(SectionAwareChunker(max_tokens=100).chunk(record))
         assert [c.section for c in chunks] == ["chief_complaint", "plan"]
+
+
+class TestSectionAwareChunkerKeepsUnsectionedText:
+    """Text outside every section used to be dropped without a word."""
+
+    def test_text_before_the_first_header_is_kept_without_a_section(self) -> None:
+        text = "Seen with her son. Reports a fall.\nPlan:\nadmit."
+        body = text.index("admit")
+        record = _record(text, sections={"plan": _span(body, len(text))})
+        chunks = list(SectionAwareChunker(max_tokens=100).chunk(record))
+        assert [(c.section, c.text.strip()) for c in chunks] == [
+            (None, "Seen with her son. Reports a fall."),
+            ("plan", "admit."),
+        ]
+        assert [c.chunk_id for c in chunks] == ["n1:0", "n1:1"]
+
+    def test_text_between_and_after_sections_is_kept(self) -> None:
+        text = "Plan:\nadmit.\nSigned on the ward.\nAllergies:\nnone.\nEnd note."
+        plan, allergies = text.index("admit"), text.index("none")
+        record = _record(
+            text,
+            sections={
+                "plan": _span(plan, plan + 7),
+                "allergies": _span(allergies, allergies + 6),
+            },
+        )
+        chunks = list(SectionAwareChunker(max_tokens=100).chunk(record))
+        assert [(c.section, c.text.strip()) for c in chunks] == [
+            ("plan", "admit."),
+            (None, "Signed on the ward."),
+            ("allergies", "none."),
+            (None, "End note."),
+        ]
+
+    def test_an_earlier_section_with_a_repeated_header_is_not_lost(self) -> None:
+        """``sections`` maps a label to one span, so the second "Plan:" replaces
+        the first there. Its text still has to be chunked."""
+        text = "Plan:\nstart aspirin.\nPlan:\ndischarge home."
+        segmented = SectionSegmenter().process(_record(text))
+        chunks = list(SectionAwareChunker(max_tokens=100).chunk(segmented))
+        joined = " ".join(c.text for c in chunks)
+        assert "start aspirin." in joined
+        assert "discharge home." in joined
+
+    @given(
+        st.lists(
+            st.sampled_from(
+                ["HPI:", "Plan:", "Odd header:", "fever for two days.", "", "ok"]
+            ),
+            max_size=12,
+        )
+    )
+    def test_no_content_line_is_ever_dropped(self, lines: list[str]) -> None:
+        numbered = [
+            f"{line} n{i}" if line and not line.endswith(":") else line
+            for i, line in enumerate(lines)
+        ]
+        segmented = SectionSegmenter().process(_record("\n".join(numbered)))
+        chunks = list(SectionAwareChunker(max_tokens=5).chunk(segmented))
+        joined = " ".join(c.text for c in chunks).split()
+        for line in numbered:
+            if line and not line.endswith(":"):
+                assert line.split()[-1] in joined
 
 
 class TestSectionAwareChunkerSentenceBoundaries:

@@ -78,13 +78,24 @@ _KNOWN_SECTIONS: dict[str, str] = {
     "hospital course": "hospital_course",
     "follow-up": "follow_up",
     "followup": "follow_up",
+    # The abbreviations clinicians write for the same headers.
+    "cc": "chief_complaint",
+    "hpi": "history_of_present_illness",
+    "hopi": "history_of_present_illness",
+    "pmh": "past_medical_history",
+    "psh": "past_surgical_history",
+    "ros": "review_of_systems",
+    "a/p": "assessment_and_plan",
+    "a&p": "assessment_and_plan",
+    "assessment & plan": "assessment_and_plan",
+    "assessment/plan": "assessment_and_plan",
 }
 """Header phrase (lowercase, no trailing colon) -> snake_case section
 label. Labels deliberately match medspacy's own naming convention where
 they overlap, so a caller comparing output across backends sees the same
 vocabulary for the sections both happen to find."""
 
-_HEADER_LINE_RE = re.compile(r"^[A-Za-z][A-Za-z /\-]{1,45}:[ \t]*$")
+_HEADER_LINE_RE = re.compile(r"^[A-Za-z][A-Za-z /&\-]{1,45}:[ \t]*$")
 
 
 def _rule_based_sections(text: str) -> dict[str, TextSpan]:

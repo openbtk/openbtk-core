@@ -102,6 +102,23 @@ class TestRuleBackend:
         assert b.sections is not None
         assert set(a.sections) == set(b.sections) == {"physical_exam"}
 
+    @pytest.mark.parametrize(
+        ("header", "label"),
+        [
+            ("CC:", "chief_complaint"),
+            ("HPI:", "history_of_present_illness"),
+            ("PMH:", "past_medical_history"),
+            ("ROS:", "review_of_systems"),
+            ("A/P:", "assessment_and_plan"),
+            ("A&P:", "assessment_and_plan"),
+            ("Assessment & Plan:", "assessment_and_plan"),
+        ],
+    )
+    def test_common_abbreviations_are_headers(self, header: str, label: str) -> None:
+        result = SectionSegmenter().process(_record(f"{header}\nstable"))
+        assert result.sections is not None
+        assert set(result.sections) == {label}
+
 
 class TestMedspacyBackendMissingModel:
     def test_missing_model_raises_processing_error(

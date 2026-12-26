@@ -8,7 +8,10 @@ wrapped library -- the spec calls it "the part that matters."
 suite:**
 
 1. If ``record.sections`` is populated, chunk each section independently
-   -- no chunk ever spans a section boundary.
+   -- no chunk ever spans a section boundary. Text that belongs to no
+   section (a line before the first header, or an earlier section whose
+   header is repeated later) is chunked too, with ``section=None``; only the
+   header lines themselves are left out.
 2. Within a section, split at sentence boundaries where possible, falling
    back to token boundaries.
 3. ``token_count`` is exact when a real tokenizer is configured
@@ -112,6 +115,7 @@ rule-based approximation the module docstring already names as such."""
 
 _SENTENCE_BOUNDARY_RE = re.compile(r"[.!?]+(?=\s|$)")
 _WORD_RE = re.compile(r"\S+\s*")
+_MAX_HEADER_CHARS = 80
 
 
 def _word_before(text: str, start: int, end: int) -> str:
@@ -245,6 +249,42 @@ def _apply_overlap(
     return result
 
 
+def _without_trailing_header(text: str, start: int, end: int) -> int:
+    """Where ``text[start:end]`` ends once a header on its last line is removed.
+
+    The gap in front of a section normally holds that section's own header and
+    nothing else, and a header is not content."""
+    stop = end
+    while stop > start and text[stop - 1].isspace():
+        stop -= 1
+    if stop == start or text[stop - 1] != ":":
+        return end
+    line_start = max(text.rfind("\n", start, stop) + 1, start)
+    return line_start if stop - line_start <= _MAX_HEADER_CHARS else end
+
+
+def _regions(
+    text: str, sections: dict[str, TextSpan]
+) -> list[tuple[str | None, int, int]]:
+    """Every stretch of ``text`` to chunk, in order: each section, and between
+    them whatever no section covers (label ``None``)."""
+    regions: list[tuple[str | None, int, int]] = []
+    cursor = 0
+
+    def add_gap(start: int, end: int) -> None:
+        if any(ch.isalnum() for ch in text[start:end]):
+            regions.append((None, start, end))
+
+    for label, span in sorted(sections.items(), key=lambda item: item[1].start):
+        if span.start > cursor:
+            add_gap(cursor, _without_trailing_header(text, cursor, span.start))
+        regions.append((label, span.start, span.end))
+        cursor = max(cursor, span.end)
+    if cursor < len(text):
+        add_gap(cursor, len(text))
+    return regions
+
+
 @CHUNKER_REGISTRY.register("chunker.clinical_text.fixed_token")
 class FixedTokenChunker(BaseChunker[ClinicalTextRecord, ClinicalTextChunk]):
     """Fixed-size, token-bounded chunks -- no sentence or section
@@ -339,11 +379,9 @@ class SectionAwareChunker(BaseChunker[ClinicalTextRecord, ClinicalTextChunk]):
             return
 
         index = 0
-        for label, span in sorted(
-            record.sections.items(), key=lambda item: item[1].start
-        ):
-            sentences = _split_sentences(record.text[span.start : span.end])
-            abs_sentences = [(span.start + s, span.start + e) for s, e in sentences]
+        for label, region_start, region_end in _regions(record.text, record.sections):
+            sentences = _split_sentences(record.text[region_start:region_end])
+            abs_sentences = [(region_start + s, region_start + e) for s, e in sentences]
             boundaries = _pack_sentences(
                 record.text, abs_sentences, self._max_tokens, self._count_tokens
             )

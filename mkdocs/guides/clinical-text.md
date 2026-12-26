@@ -56,10 +56,12 @@ notes.cleanup()
    text's length, so a section span computed on the original would point at the
    wrong characters afterwards.
 3. **Segment** finds section headers (`Chief Complaint:`, `Assessment:`, `Plan:` ...)
+   and common abbreviations (`HPI:`, `PMH:`, `A/P:` ...) on a line of their own,
    and records each section's span on the record.
 4. **Chunk.** `SectionAwareChunker` never splits across a section boundary, so
    an Assessment is not cut off from its Plan. A section longer than
-   `max_tokens` is split inside itself.
+   `max_tokens` is split inside itself. Text outside every section, such as a line
+   before the first header, is chunked with `section=None`, never dropped.
 
 ## The same thing as a pipeline
 
