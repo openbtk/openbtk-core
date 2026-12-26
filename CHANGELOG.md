@@ -10,6 +10,51 @@ recorded here. From `1.0`, a breaking change needs a major
 
 ## [Unreleased]
 
+## [1.1.1] — 2026-12-26
+
+### Read this first
+
+**If you de-identified text with an earlier version and the default rule
+recognizer, check it again.** It recognized one written format for most
+identifiers. A phone number was found as `(555) 010-2345` but not as
+`555-010-2345`, and a date as `03/14/2024` but not as `14 March 2024` or
+`2024-03-14`. Those values stayed in the output text.
+
+Nothing about the limits stated for 1.0.0 has changed: **the i2b2/n2c2
+de-identification benchmark still has not been run** (registration for that
+corpus is closed), the published MEDDOCAN result is on Spanish text and is not an
+English accuracy claim, every other de-identification number is on a
+**synthetic** corpus, and the default `DeidEngine` does not detect names (enable
+the opt-in NER recognizer for those).
+
+### What is new since 1.1.0
+
+#### Fixed
+- `RuleRecognizer` now finds the common ways the same identifiers are written:
+  North American phone numbers with dashes, dots, spaces, a country code or an
+  extension; Indian mobile and landline numbers; numbers in international form;
+  dates with dashes or dots, ISO dates, two-digit years and month names; record
+  numbers after a label (`MRN:`, `UHID No.`, `Medical Record Number:`,
+  `Patient ID:` ...); spaced, masked and unspaced SSNs; and the Indian Aadhaar
+  number, ABHA number and ABHA address, reported as `other_unique_identifier`.
+  The de-identification guide lists every format, and what is still missed.
+- `Fax Number: ...` is reported as a fax number, not a phone number.
+- `DATE_SHIFT` parses every full date the recognizer finds. A date that does not
+  name one certain day (`March 2024`, `3/14/24`) is redacted. Before, a date such
+  as `25/12/2020` raised `DeidError` and failed the whole document. All-digit
+  dates are still read month first, unless another date in the same text can only
+  be day first.
+- `SectionAwareChunker` no longer drops text that no section covers: a line before
+  the first header, or an earlier section whose header is repeated. Such text is
+  chunked with `section=None`, so a note can now yield more chunks than before.
+- `SectionSegmenter`'s rule backend recognizes `CC:`, `HPI:`, `HOPI:`, `PMH:`,
+  `PSH:`, `ROS:`, `A/P:`, `A&P:`, `Assessment & Plan:` and `Assessment/Plan:`.
+
+#### Added
+- `tests/fixtures/varied_phi_formats.py`, a synthetic set that writes identifiers
+  in 38 common shapes, and a gate that requires each to be redacted end to end.
+  The older corpus uses one shape per category, which is why this went unnoticed.
+
 ## [1.1.0] — 2026-12-24
 
 ### Read this first

@@ -24,6 +24,14 @@ what has **not** been measured.
     `DeidEngine` runs only the rule recognizer, so *names are not removed by
     default* — enable the NER recognizer (`recognizers=["rule", "ner"]`).
 
+A second synthetic set, `tests/fixtures/varied_phi_formats.py`, writes the same
+identifiers in 38 other common ways. It was added in v1.1.1, because the seeded
+corpus uses one fixed shape per category and so could score 1.000 while
+`555-010-2345` went undetected. `tests/accuracy/test_deid_varied_formats.py`
+requires every sample to be covered end to end, and a list of clinical sentences
+without identifiers to be left untouched. It is a pass/fail gate, so no accuracy
+figure is quoted from it.
+
 ## Matching rule
 
 Scoring is **relaxed entity-level overlap**, not the stricter boundary-exact
@@ -191,6 +199,10 @@ Regenerate (downloads the corpus — see the command below):
 
 1198 ground-truth annotations had no Safe Harbor category and were not scored.
 <!-- benchmark:meddocan:end -->
+
+!!! note "Measured before v1.1.1"
+    This table was produced with the v1.1.0 rules. v1.1.1 recognizes more phone,
+    date and record-number formats, and the table has not been regenerated yet.
 
 ### Read the number for what it is
 

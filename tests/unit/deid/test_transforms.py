@@ -190,6 +190,74 @@ class TestDateShift:
         with pytest.raises(DeidError):
             Transform(DeidMode.DATE_SHIFT, key=_KEY).apply(text, [det], patient_id="p1")
 
+    @pytest.mark.parametrize(
+        ("written", "actual"),
+        [
+            ("14 March 2021", date(2021, 3, 14)),
+            ("14th Mar, 2021", date(2021, 3, 14)),
+            ("14-MAR-2021", date(2021, 3, 14)),
+            ("14MAR2021", date(2021, 3, 14)),
+            ("1st of April 2020", date(2020, 4, 1)),
+            ("March 14, 2021", date(2021, 3, 14)),
+            ("Sept 5 2020", date(2020, 9, 5)),
+            ("2021/3/14", date(2021, 3, 14)),
+            ("03-14-2021", date(2021, 3, 14)),
+            ("14.03.2021", date(2021, 3, 14)),
+            ("25/12/2020", date(2020, 12, 25)),
+        ],
+    )
+    def test_every_full_date_format_shifts_by_the_same_amount(
+        self, written: str, actual: date
+    ) -> None:
+        transform = Transform(DeidMode.DATE_SHIFT, key=_KEY)
+        reference = transform.apply(
+            "2000-01-01", [_det(PHICategory.DATE, 0, 10)], patient_id="p1"
+        )
+        shifted = transform.apply(
+            written, [_det(PHICategory.DATE, 0, len(written))], patient_id="p1"
+        )
+        assert date.fromisoformat(shifted) - actual == (
+            date.fromisoformat(reference) - date(2000, 1, 1)
+        )
+
+    def test_one_day_first_date_settles_how_the_others_are_read(self) -> None:
+        """03/04/2020 alone is read as March 4. Next to 25/12/2020 it can only
+        be 3 April, and reading it the other way would shift the interval."""
+        text = "03/04/2020 25/12/2020"
+        dets = [_det(PHICategory.DATE, 0, 10), _det(PHICategory.DATE, 11, 21)]
+        first, second = (
+            Transform(DeidMode.DATE_SHIFT, key=_KEY)
+            .apply(text, dets, patient_id="p1")
+            .split()
+        )
+        assert date.fromisoformat(second) - date.fromisoformat(first) == (
+            date(2020, 12, 25) - date(2020, 4, 3)
+        )
+
+    def test_month_first_is_kept_when_the_dates_disagree(self) -> None:
+        text = "03/04/2020 12/25/2020 25/12/2020"
+        dets = [_det(PHICategory.DATE, i, i + 10) for i in (0, 11, 22)]
+        first, second, third = (
+            Transform(DeidMode.DATE_SHIFT, key=_KEY)
+            .apply(text, dets, patient_id="p1")
+            .split()
+        )
+        assert date.fromisoformat(second) - date.fromisoformat(first) == (
+            date(2020, 12, 25) - date(2020, 3, 4)
+        )
+        assert third == "[REDACTED]"
+
+    @pytest.mark.parametrize(
+        "written", ["March 2021", "03/2021", "14 March", "3/14/21", "45/99/2020"]
+    )
+    def test_a_date_that_names_no_certain_day_is_redacted(self, written: str) -> None:
+        result = Transform(DeidMode.DATE_SHIFT, key=_KEY).apply(
+            f"Seen {written}.",
+            [_det(PHICategory.DATE, 5, 5 + len(written))],
+            patient_id="p1",
+        )
+        assert result == "Seen [REDACTED]."
+
     def test_same_patient_gets_the_same_shift_amount_every_time(self) -> None:
         transform = Transform(DeidMode.DATE_SHIFT, key=_KEY)
         det1 = _det(PHICategory.DATE, 0, 10)

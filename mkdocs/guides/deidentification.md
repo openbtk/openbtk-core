@@ -49,6 +49,27 @@ assert "010-2345" not in report.model_dump_json()
 `patient_id` should already be a hashed or pseudonymous identifier; the engine
 has no way to enforce that.
 
+## Formats the default recognizer knows
+
+| Identifier | Written as |
+|---|---|
+| Phone and fax, North America | `(555) 010-2345`, `555-010-2345`, `555.010.2345`, `+1 555 010 2345`, with or without an extension |
+| Phone, India | `+91 98765 43210`, `098765 43210`, `98765 43210`, `020-25671234`, or ten digits after a label such as `Mob:` |
+| Phone, elsewhere | international form, starting with `+` |
+| Dates | `03/14/2024`, `14-03-2024`, `14.03.2024`, `3/14/24`, `2024-03-14`, `14 March 2024`, `Mar 14, 2024`, `March 2024`, `14 March` |
+| Record numbers | `MRN-4821093`, or a value after a label: `MRN:`, `UHID No.`, `Medical Record Number:`, `Hospital No.`, `Patient ID:`, `IP No.`, `OPD No.` |
+| US social security number | `123-45-6789`, with spaces, masked (`xxx-xx-6789`), or nine digits after `SSN` |
+| Aadhaar (India) | `4-4-4` digits, masked, or twelve digits with a label or a valid check digit |
+| ABHA (India) | the 14-digit number as `2-4-4-4` or after a label, and the `name@abdm` address |
+
+Aadhaar and ABHA are not Safe Harbor categories, so they are reported as
+`other_unique_identifier`.
+
+**Still missed**, because the shape is ambiguous in clinical text: a day and month
+in digits with no year (`3/14`), a record number or a 7-digit phone number with no
+label, and anything written in words. Your own hospital's formats may differ:
+[measure it on your notes](#measure-it-on-your-own-data) before you rely on it.
+
 ## Transform modes
 
 | Mode | Replaces a span with | Use when |
@@ -58,6 +79,11 @@ has no way to enforce that.
 | `HASH` | a keyed hash | you need to tell two occurrences apart |
 | `SURROGATE` | realistic fake data, consistent per patient | you want text that still reads naturally |
 | `DATE_SHIFT` | each date moved by one per-patient offset (other identifiers are redacted) | intervals between events must survive |
+
+`DATE_SHIFT` moves only dates that name one certain day. `March 2024`, `14 March`
+and two-digit years are redacted instead, because shifting a guess would put a
+wrong interval in the record. `03/04/2024` is read month first, unless another
+date in the same text can only be day first (`25/12/2024`).
 
 ```python
 import contextlib

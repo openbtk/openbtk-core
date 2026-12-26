@@ -29,7 +29,11 @@ Five modes:
     to the same patient shifts by the same amount, so the *interval*
     between any two of a patient's dates is preserved exactly --
     docs/07_TEST_CHARTER.md section 3.4's named property.
-    Every non-date identifier found alongside them is redacted (``[REDACTED]``).
+    Every non-date identifier found alongside them is redacted (``[REDACTED]``),
+    and so is a date that does not name one certain day: no day or year
+    (``March 2021``), a two-digit year, or digits that fit no reading. All-digit
+    dates are read month first, or day first when another date in the same text
+    can only be day first (``25/12/2020``).
 """
 
 from __future__ import annotations
@@ -37,6 +41,7 @@ from __future__ import annotations
 import hashlib
 import hmac
 import os
+import re
 from datetime import date, datetime, timedelta
 from typing import TYPE_CHECKING
 
@@ -54,11 +59,21 @@ _MAX_SHIFT_DAYS = 365
 [-365, 365] days. No significance beyond "large enough that the shift
 itself carries no information about the original date"."""
 
-_DATE_FORMATS: tuple[str, ...] = ("%m/%d/%Y", "%Y-%m-%d")
-"""Formats this transform can parse for DATE_SHIFT. A real-world diversity
-problem, same as RuleRecognizer's phone pattern -- these two cover the
-synthetic corpus's own format (%m/%d/%Y) plus ISO 8601, and extending this
-list is a config-level concern, not an architectural one."""
+_MONTH_FIRST: tuple[str, ...] = ("%m/%d/%Y",)
+_DAY_FIRST: tuple[str, ...] = ("%d/%m/%Y",)
+_FIXED_ORDER: tuple[str, ...] = (
+    "%Y/%m/%d",
+    "%d %b %Y",
+    "%d %B %Y",
+    "%b %d %Y",
+    "%B %d %Y",
+)
+"""Formats this transform can parse for DATE_SHIFT, after ``_normalise_date``
+has reduced separators, ordinals and case. They cover every full date
+``RuleRecognizer`` detects; extending this list is a config-level concern, not
+an architectural one."""
+
+_ALL_DIGIT_DATE_RE = re.compile(r"(\d{1,2})[-/.](\d{1,2})[-/.]\d{4}")
 
 
 def _hmac_digest(key: bytes, *parts: str) -> bytes:
@@ -74,18 +89,52 @@ def _hash_token(key: bytes, category: PHICategory, original: str) -> str:
     return f"[{category.value.upper()}_HASH_{digest[:8]}]"
 
 
-def _parse_date(value: str) -> date:
-    for fmt in _DATE_FORMATS:
+def _normalise_date(value: str) -> str:
+    """``14th Mar, 2021`` / ``14-MAR-2021`` -> ``14 Mar 2021``;
+    ``14.03.2021`` -> ``14/03/2021``."""
+    if not any(ch.isalpha() for ch in value):
+        return re.sub(r"[-.]", "/", value)
+    text = re.sub(r"(?<=\d)(?:st|nd|rd|th)\b", "", value, flags=re.IGNORECASE)
+    text = re.sub(r"\bof\b", " ", text, flags=re.IGNORECASE)
+    parts = re.findall(r"\d+|[A-Za-z]+", text)
+    # strptime knows "Sep", not "Sept".
+    return " ".join("Sep" if p.lower() == "sept" else p.capitalize() for p in parts)
+
+
+def _is_day_first(dates: Sequence[str]) -> bool:
+    """Whether the all-digit dates in one text are written day first.
+
+    Only when at least one of them can be nothing else and none of them must be
+    month first; otherwise month first, as before."""
+    orders = {
+        "day" if int(m[1]) > 12 else "month"
+        for m in map(_ALL_DIGIT_DATE_RE.fullmatch, dates)
+        if m is not None and (int(m[1]) > 12) != (int(m[2]) > 12)
+    }
+    return orders == {"day"}
+
+
+def _parse_date(value: str, *, day_first: bool = False) -> date | None:
+    """The day ``value`` names, or ``None`` if it does not name one for certain.
+
+    Raises:
+        DeidError: If ``value`` holds no digit at all, so it was never a date
+            and whatever detected it is wrong.
+    """
+    normalised = _normalise_date(value)
+    for fmt in (*(_DAY_FIRST if day_first else _MONTH_FIRST), *_FIXED_ORDER):
         try:
             # .date() immediately discards any time/tz component -- these
-            # formats are calendar dates (MM/DD/YYYY, YYYY-MM-DD), which
-            # have no timezone concept to begin with.
-            return datetime.strptime(value, fmt).date()  # noqa: DTZ007
+            # formats are calendar dates, which have no timezone concept to
+            # begin with.
+            return datetime.strptime(normalised, fmt).date()  # noqa: DTZ007
         except ValueError:
             continue
+    if any(ch.isdigit() for ch in value):
+        return None
     raise DeidError(
         "DATE_SHIFT could not parse a detected date in any known format.",
-        context={"formats_tried": list(_DATE_FORMATS)},
+        context={"formats_tried": [*_MONTH_FIRST, *_DAY_FIRST, *_FIXED_ORDER]},
     )
 
 
@@ -151,9 +200,16 @@ class Transform:
 
         Raises:
             DeidError: If two detections overlap, or (DATE_SHIFT only) a
-                detected date cannot be parsed in any known format.
+                detected "date" holds no digits at all.
         """
         ordered = sorted(detections, key=lambda d: d.span.start)
+        day_first = self._mode is DeidMode.DATE_SHIFT and _is_day_first(
+            [
+                text[d.span.start : d.span.end]
+                for d in ordered
+                if d.category is PHICategory.DATE
+            ]
+        )
         pieces: list[str] = []
         cursor = 0
         for detection in ordered:
@@ -166,13 +222,22 @@ class Transform:
                 )
             pieces.append(text[cursor : span.start])
             original = text[span.start : span.end]
-            pieces.append(self._replacement(original, detection.category, patient_id))
+            pieces.append(
+                self._replacement(
+                    original, detection.category, patient_id, day_first=day_first
+                )
+            )
             cursor = span.end
         pieces.append(text[cursor:])
         return "".join(pieces)
 
     def _replacement(
-        self, original: str, category: PHICategory, patient_id: str
+        self,
+        original: str,
+        category: PHICategory,
+        patient_id: str,
+        *,
+        day_first: bool = False,
     ) -> str:
         if self._mode is DeidMode.REDACT:
             return "[REDACTED]"
@@ -194,9 +259,13 @@ class Transform:
         # was fed to the date parser and the whole document failed.)
         if category is not PHICategory.DATE:
             return "[REDACTED]"
+        parsed = _parse_date(original, day_first=day_first)
+        if parsed is None:
+            # "March 2021" or "14/3/21": still an identifier, but shifting a
+            # guess would put a wrong interval in the record.
+            return "[REDACTED]"
         shift = _patient_shift_days(self._key, patient_id)
-        shifted = _parse_date(original) + timedelta(days=shift)
-        return shifted.isoformat()
+        return (parsed + timedelta(days=shift)).isoformat()
 
     def _next_surrogate(self, category: PHICategory) -> str:
         self._surrogate_counters[category] = (

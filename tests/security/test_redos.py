@@ -62,6 +62,32 @@ _ADVERSARIAL_UNITS = [
     "SN-",  # prefixed identifiers
     "MRN-",
     " ",
+    # the variant patterns: separators, labels and month names
+    "1-",
+    "1 ",
+    "12 ",
+    "(1",
+    "+1",
+    "+9 ",
+    "+44 ",
+    "1.1/",
+    "Mar ",
+    "14 Mar ",
+    "14 March 2",
+    "MRN ",
+    "MRN: A",
+    "MRN: A-",
+    "Patient ID ",
+    "Phone ",
+    "Phone: 1",
+    "Aadhaar card no ",
+    "ABHA ",
+    "a@abdm",
+    "a.b_",
+    "xxx",
+    "*",
+    "2345 ",
+    "234567890124 ",
 ]
 
 
@@ -69,6 +95,21 @@ _ADVERSARIAL_UNITS = [
 def test_the_rule_recognizer_is_linear_on_adversarial_text(unit: str) -> None:
     text = _repeat(unit)
     _within_budget(lambda: RuleRecognizer().detect(text))
+
+
+@pytest.mark.parametrize("unit", ["A:\n", "a\n", "word ", ":", "\n"])
+def test_chunking_the_text_between_sections_is_linear(unit: str) -> None:
+    text = _repeat(unit)
+    record = ClinicalTextRecord(
+        record_id="r1",
+        source="synthetic",
+        text=text,
+        sections={
+            "plan": TextSpan(start=SIZE - 5, end=SIZE, label="plan", confidence=1.0)
+        },
+    )
+    chunker = SectionAwareChunker(max_tokens=10_000_000)
+    _within_budget(lambda: list(chunker.chunk(record)))
 
 
 def test_a_very_long_dotted_local_part_is_still_matched_whole() -> None:

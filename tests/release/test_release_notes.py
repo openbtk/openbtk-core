@@ -23,6 +23,7 @@ _RELEASES = [
     ("0.7.1", "### What is new since 0.7.0"),
     ("0.7.2", "### What is new since 0.7.1"),
     ("1.1.0", "### What is new since 1.0.1"),
+    ("1.1.1", "### What is new since 1.1.0"),
 ]
 
 
