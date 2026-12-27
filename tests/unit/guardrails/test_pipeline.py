@@ -2,9 +2,13 @@
 
 from __future__ import annotations
 
-from typing import Any
+from typing import Any, ClassVar
+
+import pytest
 
 from openbtk.core.base import BaseGuardrail
+from openbtk.core.config import PolicyConfig
+from openbtk.core.errors import PolicyError
 from openbtk.core.schemas import GuardrailResult, GuardrailSeverity
 from openbtk.guardrails.pipeline import GuardrailPipeline
 
@@ -27,6 +31,17 @@ class _FixedGuardrail(BaseGuardrail):
             severity=self._severity,
             guardrail_key=self.registry_key,
             message="ok" if self._passed else "failed",
+        )
+
+
+class _OffsiteGuardrail(_FixedGuardrail):
+    """Stands in for a guardrail that calls an outside service."""
+
+    sends_data_offsite: ClassVar[bool] = True
+
+    def __init__(self) -> None:
+        super().__init__(
+            "guardrail.general.offsite", passed=True, severity=GuardrailSeverity.INFO
         )
 
 
@@ -90,6 +105,33 @@ class TestRegistryStringResolution:
         pipeline = GuardrailPipeline(["guardrail.general.phi_leakage"])
         result = pipeline.run("clean text")
         assert result.results[0].guardrail_key == "guardrail.general.phi_leakage"
+
+
+class TestOffsitePolicy:
+    """A policy passed to the pipeline applies to instances as well as keys."""
+
+    @pytest.mark.parametrize("policy", [None, PolicyConfig()])
+    def test_an_offsite_instance_is_refused_by_default(
+        self, policy: PolicyConfig | None
+    ) -> None:
+        guardrail = _OffsiteGuardrail()
+        with pytest.raises(PolicyError, match="_OffsiteGuardrail sends data offsite"):
+            GuardrailPipeline([guardrail], policy=policy)
+        assert guardrail.call_count == 0
+
+    def test_one_offsite_instance_among_local_ones_is_refused(self) -> None:
+        with pytest.raises(PolicyError):
+            GuardrailPipeline([_passing(), _OffsiteGuardrail()])
+
+    def test_an_offsite_instance_runs_when_the_policy_allows_it(self) -> None:
+        guardrail = _OffsiteGuardrail()
+        policy = PolicyConfig(allow_offsite_providers=True)
+        result = GuardrailPipeline([guardrail], policy=policy).run("payload")
+        assert result.passed is True
+        assert guardrail.call_count == 1
+
+    def test_a_local_instance_needs_no_policy(self) -> None:
+        assert GuardrailPipeline([_passing()]).run("payload").passed is True
 
 
 class TestToGuardrailOutcomes:

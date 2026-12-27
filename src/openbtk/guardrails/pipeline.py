@@ -27,6 +27,7 @@ from typing import TYPE_CHECKING, Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from openbtk.core.errors import PolicyError
 from openbtk.core.provenance import GuardrailOutcome
 from openbtk.core.registry import GUARDRAIL_REGISTRY
 from openbtk.core.schemas import GuardrailResult, GuardrailSeverity
@@ -100,13 +101,20 @@ class GuardrailPipeline:
         guardrails: Each entry is either a real ``BaseGuardrail`` instance
             or a registry key string (constructed via
             ``GUARDRAIL_REGISTRY.create``).
-        policy: Forwarded to ``GUARDRAIL_REGISTRY.create`` for any
-            string entries -- irrelevant for guardrails that don't send
-            data offsite (true of every guardrail this project ships).
+        policy: Decides whether a guardrail that sends data offsite may
+            run. Applied to every entry, whether it is a registry key or an
+            instance. ``None`` means the safe default: offsite guardrails
+            are refused. Irrelevant for guardrails that don't send data
+            offsite (true of every guardrail this project ships).
         short_circuit: When True (the default), stop running further
             guardrails once one returns a failed BLOCK-severity result.
             When False, every guardrail always runs, for a complete
             diagnostic report rather than a fail-fast check.
+
+    Raises:
+        PolicyError: If an entry sends data offsite and ``policy`` does not
+            allow offsite providers. Raised on construction, before any
+            payload is read.
 
     Example:
         >>> import contextlib, io
@@ -156,4 +164,18 @@ def _resolve(
 ) -> BaseGuardrail:
     if isinstance(guardrail, str):
         return GUARDRAIL_REGISTRY.create(guardrail, policy=policy)
+    # The registry only sees entries named by key. An instance was built
+    # elsewhere, so the same check has to happen here: otherwise a policy
+    # passed to this pipeline would be ignored for it.
+    if getattr(guardrail, "sends_data_offsite", False) and not (
+        policy is not None and policy.allow_offsite_providers
+    ):
+        cls_name = type(guardrail).__qualname__
+        raise PolicyError(
+            f"{cls_name} sends data offsite (sends_data_offsite=True), but the "
+            "active policy does not allow offsite providers. Pass "
+            "policy=PolicyConfig(allow_offsite_providers=True) to permit this "
+            "explicitly.",
+            context={"registry": "guardrail", "class_name": cls_name},
+        )
     return guardrail
