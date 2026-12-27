@@ -1697,6 +1697,20 @@
         "structured": "(messages: list[Message], schema: type[BaseModel], **kwargs: Any) -> BaseModel"
       }
     },
+    "openbtk.llms.openai_compatible.LocalOpenAICompatibleProvider": {
+      "init": "(*, base_url: str, model: str, api_key: str | None = None, max_retries: int = 5, timeout: float = 60.0) -> None",
+      "kind": "class",
+      "members": {
+        "chat": "(messages: list[Message], **kwargs: Any) -> LLMResponse",
+        "generate": "(prompt: str, **kwargs: Any) -> LLMResponse",
+        "model_identity": "() -> ModelIdentity",
+        "provenance": "() -> ComponentProvenance",
+        "registry_key": "= 'llm.general.openai_compatible_local'",
+        "sends_data_offsite": "= False",
+        "stream": "(prompt: str, **kwargs: Any) -> Iterator[str]",
+        "structured": "(messages: list[Message], schema: type[BaseModel], **kwargs: Any) -> BaseModel"
+      }
+    },
     "openbtk.llms.openai_compatible.OpenAICompatibleProvider": {
       "init": "(*, base_url: str, model: str, api_key: str | None = None, max_retries: int = 5, timeout: float = 60.0) -> None",
       "kind": "class",
