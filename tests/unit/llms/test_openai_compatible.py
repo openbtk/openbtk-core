@@ -11,14 +11,25 @@ than mocking it away.
 from __future__ import annotations
 
 import json
+import socket
 from typing import Any
 
 import httpx
 import pytest
 
-from openbtk.core.errors import AuthenticationError, ProviderError, RateLimitError
+from openbtk.core.config import PolicyConfig
+from openbtk.core.errors import (
+    AuthenticationError,
+    PolicyError,
+    ProviderError,
+    RateLimitError,
+)
+from openbtk.core.registry import LLM_REGISTRY
 from openbtk.core.schemas import LLMResponse, Message
-from openbtk.llms.openai_compatible import OpenAICompatibleProvider
+from openbtk.llms.openai_compatible import (
+    LocalOpenAICompatibleProvider,
+    OpenAICompatibleProvider,
+)
 
 
 def _chat_completion_payload(
@@ -251,3 +262,155 @@ class TestDeclaredAttributes:
 
     def test_registered_under_the_expected_key(self) -> None:
         assert OpenAICompatibleProvider.registry_key == "llm.general.openai_compatible"
+
+
+_LOCAL_KEY = "llm.general.openai_compatible_local"
+
+
+def _fake_lookup(monkeypatch: pytest.MonkeyPatch, *addresses: str) -> None:
+    def lookup(*_: Any, **__: Any) -> list[tuple[Any, ...]]:
+        return [(socket.AF_INET, None, None, "", (a, 0)) for a in addresses]
+
+    monkeypatch.setattr(socket, "getaddrinfo", lookup)
+
+
+class TestLocalProviderAddress:
+    @pytest.mark.parametrize(
+        "base_url",
+        [
+            "http://localhost:11434/v1",
+            "http://LOCALHOST:11434/v1",
+            "http://127.0.0.1:8000/v1",
+            "http://127.5.0.9/v1",
+            "http://[::1]:8000/v1",
+        ],
+    )
+    def test_accepts_an_address_on_this_machine(self, base_url: str) -> None:
+        provider = LocalOpenAICompatibleProvider(base_url=base_url, model="m")
+        assert provider.sends_data_offsite is False
+
+    @pytest.mark.parametrize(
+        "base_url",
+        [
+            "https://api.example.com/v1",
+            "http://10.0.0.5:8000/v1",
+            "http://192.168.1.20:8000/v1",
+            "http://0.0.0.0:8000/v1",
+            "http://localhost.example.com/v1",
+            "http://localhost@example.com/v1",  # phi-fixture-ok: a URL, not an email
+            "http://127.0.0.1@example.com/v1",  # phi-fixture-ok: a URL, not an email
+            "http://127.0.0.1.example.com/v1",
+            "http://example.com/localhost",
+            "http://example.com#@localhost/v1",
+            "localhost:8000/v1",
+            "/v1",
+        ],
+    )
+    def test_refuses_every_other_address(self, base_url: str) -> None:
+        with pytest.raises(PolicyError, match="only accepts an address on this"):
+            LocalOpenAICompatibleProvider(base_url=base_url, model="m")
+
+    def test_refuses_an_invalid_url(self) -> None:
+        with pytest.raises(ValueError, match="not a valid URL"):
+            LocalOpenAICompatibleProvider(base_url="http://[::1/v1", model="m")
+
+    def test_refuses_an_empty_url(self) -> None:
+        with pytest.raises(ValueError, match="base_url is required"):
+            LocalOpenAICompatibleProvider(base_url="", model="m")
+
+
+class TestLocalProviderPolicy:
+    def test_the_registry_builds_it_under_the_default_policy(self) -> None:
+        provider = LLM_REGISTRY.create(
+            _LOCAL_KEY,
+            policy=PolicyConfig(),
+            base_url="http://localhost:8000/v1",
+            model="m",
+        )
+        assert isinstance(provider, LocalOpenAICompatibleProvider)
+
+    def test_the_general_provider_is_still_refused_for_localhost(self) -> None:
+        with pytest.raises(PolicyError):
+            LLM_REGISTRY.create(
+                "llm.general.openai_compatible",
+                policy=PolicyConfig(),
+                base_url="http://localhost:8000/v1",
+                model="m",
+            )
+
+
+class TestLocalProviderRequests:
+    def test_proxies_from_the_environment_are_ignored(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        for name in ("HTTP_PROXY", "http_proxy", "ALL_PROXY", "all_proxy"):
+            monkeypatch.setenv(name, "http://proxy.example.com:3128")
+        for name in ("NO_PROXY", "no_proxy"):
+            monkeypatch.delenv(name, raising=False)
+        url = "http://127.0.0.1:8000/v1"
+        general = OpenAICompatibleProvider(base_url=url, model="m")._get_client()
+        local = LocalOpenAICompatibleProvider(base_url=url, model="m")._get_client()
+        # The general provider shows the proxy would otherwise have been used.
+        assert any(t is not None for t in general._mounts.values())
+        assert not any(t is not None for t in local._mounts.values())
+
+    def test_a_redirect_is_not_followed(self) -> None:
+        seen: list[str] = []
+
+        def handler(request: httpx.Request) -> httpx.Response:
+            seen.append(request.url.host)
+            return httpx.Response(
+                307, headers={"location": "https://api.example.com/v1"}
+            )
+
+        provider = LocalOpenAICompatibleProvider(
+            base_url="http://127.0.0.1:8000/v1", model="m", max_retries=1
+        )
+        provider._get_client()._transport = httpx.MockTransport(handler)
+        with pytest.raises(ProviderError):
+            provider.generate("Patient note")
+        assert seen == ["127.0.0.1"]
+
+    def test_generates_and_sends_the_api_key(self) -> None:
+        def handler(request: httpx.Request) -> httpx.Response:
+            assert request.headers["authorization"] == "Bearer local-key"
+            return httpx.Response(200, json=_chat_completion_payload("hi!"))
+
+        provider = LocalOpenAICompatibleProvider(
+            base_url="http://127.0.0.1:8000/v1", model="m", api_key="local-key"
+        )
+        provider._get_client()._transport = httpx.MockTransport(handler)
+        assert provider.generate("hello").text == "hi!"
+
+    def test_localhost_pointing_at_this_machine_is_used(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        _fake_lookup(monkeypatch, "127.0.0.1", "::1")
+        provider = LocalOpenAICompatibleProvider(
+            base_url="http://localhost:8000/v1", model="m"
+        )
+        client = provider._get_client()
+        assert provider._get_client() is client
+
+    def test_localhost_pointing_elsewhere_is_refused_before_any_request(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        _fake_lookup(monkeypatch, "127.0.0.1", "203.0.113.7")
+        provider = LocalOpenAICompatibleProvider(
+            base_url="http://localhost:8000/v1", model="m"
+        )
+        with pytest.raises(PolicyError, match=r"203\.0\.113\.7"):
+            provider.generate("Patient note")
+
+    def test_a_failed_lookup_is_a_provider_error(
+        self, monkeypatch: pytest.MonkeyPatch
+    ) -> None:
+        def fail(*_: Any, **__: Any) -> Any:
+            raise OSError("no such name")
+
+        monkeypatch.setattr(socket, "getaddrinfo", fail)
+        provider = LocalOpenAICompatibleProvider(
+            base_url="http://localhost:8000/v1", model="m"
+        )
+        with pytest.raises(ProviderError, match="Could not look up"):
+            provider.generate("hello")

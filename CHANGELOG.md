@@ -10,6 +10,14 @@ recorded here. From `1.0`, a breaking change needs a major
 
 ## [Unreleased]
 
+#### Added
+- `LocalOpenAICompatibleProvider` (`llm.general.openai_compatible_local`): talk to a
+  model served on the same machine by Ollama, vLLM, LM Studio or a similar server,
+  under a policy that forbids off-site providers. It accepts only `localhost` or a
+  loopback address, ignores proxy settings and does not follow redirects.
+  `OpenAICompatibleProvider` is unchanged and still counts as off-site for every
+  address.
+
 ## [1.1.0] — 2026-12-24
 
 ### Read this first

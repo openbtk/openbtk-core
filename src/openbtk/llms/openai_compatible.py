@@ -20,17 +20,29 @@ registry cannot tell them apart before ``base_url`` is even known. Treating
 every instance as offsite is the safe default this project always takes
 when it cannot prove otherwise (docs/06_SECURITY_COMPLIANCE.md section
 3.3) -- a real, disclosed conservatism, not an oversight.
+
+:class:`LocalOpenAICompatibleProvider` is the answer for a model on the same
+machine: a separate class, and so a separate registry key, that only accepts
+an address on this machine and can therefore declare
+``sends_data_offsite = False``.
 """
 
 from __future__ import annotations
 
+import ipaddress
 import json
+import socket
 from typing import TYPE_CHECKING, Any, ClassVar
 
 import httpx
 
 from openbtk.core.base import BaseLLMProvider
-from openbtk.core.errors import AuthenticationError, ProviderError, RateLimitError
+from openbtk.core.errors import (
+    AuthenticationError,
+    PolicyError,
+    ProviderError,
+    RateLimitError,
+)
 from openbtk.core.logging import get_logger
 from openbtk.core.provenance import ComponentProvenance, ModelIdentity
 from openbtk.core.registry import LLM_REGISTRY
@@ -199,3 +211,115 @@ class OpenAICompatibleProvider(BaseLLMProvider):
                 }
             )
         )
+
+
+@LLM_REGISTRY.register("llm.general.openai_compatible_local")
+class LocalOpenAICompatibleProvider(OpenAICompatibleProvider):
+    """Generate text from an OpenAI-compatible server on this same machine.
+
+    Use it for Ollama, vLLM, LM Studio or a similar server when a policy
+    forbids off-site providers. The address must be ``localhost`` or a
+    loopback IP address (``127.0.0.0/8`` or ``::1``). Anything else is
+    refused, including other machines on the same network: Openbtk cannot
+    tell whether those belong to you.
+
+    Proxy environment variables are ignored and redirects are not followed,
+    so a request goes to this machine and nowhere else. What the local server
+    does next is outside Openbtk's control: do not point this at a gateway or
+    a tunnel that forwards requests to an outside service.
+
+    Args:
+        base_url: The server's address, e.g. ``"http://localhost:11434/v1"``.
+        model: The model name the server expects.
+        api_key: As for :class:`OpenAICompatibleProvider`.
+        max_retries: As for :class:`OpenAICompatibleProvider`.
+        timeout: As for :class:`OpenAICompatibleProvider`.
+
+    Raises:
+        PolicyError: If ``base_url`` is not an address on this machine. For
+            ``localhost``, the name is also looked up on the first call, which
+            raises if it points anywhere else.
+
+    Example:
+        >>> provider = LocalOpenAICompatibleProvider(
+        ...     base_url="http://localhost:11434/v1", model="a-local-model"
+        ... )
+        >>> provider.sends_data_offsite
+        False
+    """
+
+    sends_data_offsite: ClassVar[bool] = False
+
+    def __init__(
+        self,
+        *,
+        base_url: str,
+        model: str,
+        api_key: str | None = None,
+        max_retries: int = 5,
+        timeout: float = _DEFAULT_TIMEOUT,
+    ) -> None:
+        super().__init__(
+            base_url=base_url,
+            model=model,
+            api_key=api_key,
+            max_retries=max_retries,
+            timeout=timeout,
+        )
+        # httpx's own parser, not urllib's: the host checked here must be the
+        # host the client later connects to.
+        self._host = _parse_host(self._base_url)
+        if self._host != "localhost" and not _is_loopback(self._host):
+            raise _not_local(self._host)
+
+    def _get_client(self) -> httpx.Client:
+        if self._client is None:
+            if self._host == "localhost":
+                _check_localhost_is_loopback()
+            headers = {}
+            if self._api_key:
+                headers["Authorization"] = f"Bearer {self._api_key}"
+            self._client = httpx.Client(
+                base_url=self._base_url,
+                headers=headers,
+                timeout=self._timeout,
+                trust_env=False,
+                follow_redirects=False,
+            )
+        return self._client
+
+
+def _parse_host(url: str) -> str:
+    try:
+        return httpx.URL(url).host
+    except httpx.InvalidURL as e:
+        raise ValueError(f"base_url is not a valid URL: {e}") from e
+
+
+def _is_loopback(host: str) -> bool:
+    try:
+        address = ipaddress.ip_address(host)
+    except ValueError:
+        return False
+    return address.is_loopback
+
+
+def _check_localhost_is_loopback() -> None:
+    """``localhost`` is only a name; a hosts file can point it elsewhere."""
+    try:
+        found = {str(info[4][0]) for info in socket.getaddrinfo("localhost", None)}
+    except OSError as e:
+        raise ProviderError(f"Could not look up 'localhost': {e}") from e
+    for host in sorted(found):
+        if not _is_loopback(host):
+            raise _not_local(host)
+
+
+def _not_local(host: str) -> PolicyError:
+    return PolicyError(
+        f"LocalOpenAICompatibleProvider only accepts an address on this machine "
+        f"(localhost or a loopback IP address), got {host!r}. For a server "
+        "elsewhere, use OpenAICompatibleProvider with a policy that allows "
+        "offsite providers.",
+        context={"host": host},
+    )

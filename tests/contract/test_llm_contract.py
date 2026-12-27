@@ -80,6 +80,10 @@ _CONSTRUCTOR_KWARGS_BY_KEY: dict[str, dict[str, Any]] = {
         "base_url": "http://localhost:8000/v1",
         "model": "local-model",
     },
+    "llm.general.openai_compatible_local": {
+        "base_url": "http://localhost:8000/v1",
+        "model": "local-model",
+    },
 }
 
 # Real-call requirement per key: an env var name means it must be set
@@ -95,6 +99,7 @@ _REAL_CALL_ENV_VAR_BY_KEY: dict[str, str | None] = {
     "llm.general.bedrock": "AWS_ACCESS_KEY_ID",
     "llm.general.vertex": "GOOGLE_APPLICATION_CREDENTIALS",
     "llm.general.openai_compatible": _OPENAI_COMPATIBLE_BASE_URL_ENV_VAR,
+    "llm.general.openai_compatible_local": _OPENAI_COMPATIBLE_BASE_URL_ENV_VAR,
     "llm.general.huggingface_local": None,
 }
 

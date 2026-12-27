@@ -29,6 +29,7 @@
     "llm.general.huggingface_local",
     "llm.general.openai",
     "llm.general.openai_compatible",
+    "llm.general.openai_compatible_local",
     "llm.general.vertex"
   ],
   "loader": [

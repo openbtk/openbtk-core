@@ -15,6 +15,8 @@ or models.
 
 ::: openbtk.llms.openai_compatible.OpenAICompatibleProvider
 
+::: openbtk.llms.openai_compatible.LocalOpenAICompatibleProvider
+
 ### Cloud providers
 
 Azure OpenAI, AWS Bedrock and Google Vertex AI. Each is tested against a mocked SDK
