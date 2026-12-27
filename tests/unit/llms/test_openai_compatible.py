@@ -297,8 +297,8 @@ class TestLocalProviderAddress:
             "http://192.168.1.20:8000/v1",
             "http://0.0.0.0:8000/v1",
             "http://localhost.example.com/v1",
-            "http://localhost@example.com/v1",
-            "http://127.0.0.1@example.com/v1",
+            "http://localhost@example.com/v1",  # phi-fixture-ok: a URL, not an email
+            "http://127.0.0.1@example.com/v1",  # phi-fixture-ok: a URL, not an email
             "http://127.0.0.1.example.com/v1",
             "http://example.com/localhost",
             "http://example.com#@localhost/v1",
