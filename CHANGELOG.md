@@ -10,6 +10,14 @@ recorded here. From `1.0`, a breaking change needs a major
 
 ## [Unreleased]
 
+#### Security
+- `GuardrailPipeline` now applies its off-site policy to guardrails passed as
+  instances. Before, a guardrail with `sends_data_offsite = True` was refused when
+  named by registry key but ran when passed as an object, even under a policy that
+  forbids off-site providers. No guardrail shipped with Openbtk sends data off-site,
+  so this only affected guardrails you wrote yourself. If you have one, pass
+  `policy=PolicyConfig(allow_offsite_providers=True)` to keep using it.
+
 ## [1.1.0] — 2026-12-24
 
 ### Read this first

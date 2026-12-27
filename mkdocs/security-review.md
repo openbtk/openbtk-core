@@ -118,6 +118,7 @@ and trusted publishing (no long-lived token).
 - **No secrets in the repository.** `detect-secrets` over every tracked file.
 - **Off-site policy.** A component that would send text off the machine is refused
   by config validation unless the policy allows it; this is tested.
+  `GuardrailPipeline` applies the same rule to guardrails passed as objects.
 - **Constructors do no I/O**, so `openbtk validate` and config checks cannot trigger a
   download or a network call.
 
