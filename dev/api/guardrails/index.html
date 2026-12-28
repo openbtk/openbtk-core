@@ -3078,9 +3078,11 @@ or a registry key string (constructed via
             </td>
             <td>
               <div class="doc-md-description">
-                <p>Forwarded to <code>GUARDRAIL_REGISTRY.create</code> for any
-string entries -- irrelevant for guardrails that don't send
-data offsite (true of every guardrail this project ships).</p>
+                <p>Decides whether a guardrail that sends data offsite may
+run. Applied to every entry, whether it is a registry key or an
+instance. <code>None</code> means the safe default: offsite guardrails
+are refused. Irrelevant for guardrails that don't send data
+offsite (true of every guardrail this project ships).</p>
               </div>
             </td>
             <td>
@@ -3104,6 +3106,31 @@ diagnostic report rather than a fail-fast check.</p>
             </td>
             <td>
                   <code>True</code>
+            </td>
+          </tr>
+      </tbody>
+    </table>
+
+
+<p><span class="doc-section-title">Raises:</span></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Description</th>
+        </tr>
+      </thead>
+      <tbody>
+          <tr class="doc-section-item">
+            <td>
+                  <code><a class="autorefs autorefs-internal" title="openbtk.core.errors.PolicyError" href="../core/#openbtk.core.errors.PolicyError">PolicyError</a></code>
+            </td>
+            <td>
+              <div class="doc-md-description">
+                <p>If an entry sends data offsite and <code>policy</code> does not
+allow offsite providers. Raised on construction, before any
+payload is read.</p>
+              </div>
             </td>
           </tr>
       </tbody>
@@ -3137,15 +3164,15 @@ len(result.results)
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>src/openbtk/guardrails/pipeline.py</code></summary>
-                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">123</span>
-<span class="normal">124</span>
-<span class="normal">125</span>
-<span class="normal">126</span>
-<span class="normal">127</span>
-<span class="normal">128</span>
-<span class="normal">129</span>
-<span class="normal">130</span>
-<span class="normal">131</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+                    <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">131</span>
+<span class="normal">132</span>
+<span class="normal">133</span>
+<span class="normal">134</span>
+<span class="normal">135</span>
+<span class="normal">136</span>
+<span class="normal">137</span>
+<span class="normal">138</span>
+<span class="normal">139</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
     <span class="bp">self</span><span class="p">,</span>
     <span class="n">guardrails</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">BaseGuardrail</span> <span class="o">|</span> <span class="nb">str</span><span class="p">],</span>
     <span class="o">*</span><span class="p">,</span>
@@ -3291,8 +3318,7 @@ executor's own guardrail attachment.</p>
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>src/openbtk/guardrails/pipeline.py</code></summary>
-              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">69</span>
-<span class="normal">70</span>
+              <div class="highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal">70</span>
 <span class="normal">71</span>
 <span class="normal">72</span>
 <span class="normal">73</span>
@@ -3315,7 +3341,8 @@ executor's own guardrail attachment.</p>
 <span class="normal">90</span>
 <span class="normal">91</span>
 <span class="normal">92</span>
-<span class="normal">93</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_guardrail_outcomes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">at</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">GuardrailOutcome</span><span class="p">]:</span>
+<span class="normal">93</span>
+<span class="normal">94</span></pre></div></td><td class="code"><div><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">to_guardrail_outcomes</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">at</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">GuardrailOutcome</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""Reshape each result into a ``GuardrailOutcome`` (``checked_count=1``</span>
 <span class="sd">    each, since this pipeline checks one payload, not a whole</span>
 <span class="sd">    streamed run) for attaching to a ``RunManifest``.</span>
